@@ -134,8 +134,8 @@
 
     <string name="profile_goal">Цель</string>
     <string name="profile_goal_lose">Похудение</string>
-    <string name="profile_goal_maintain">Поддержание веса</string>
-    <string name="profile_goal_gain">Набор массы</string>
+    <string name="profile_goal_maintain">Поддержание</string>
+    <string name="profile_goal_gain">Набор</string>
 
     <string name="profile_activity">Активность</string>
     <string name="profile_activity_level">Уровень активности</string>
