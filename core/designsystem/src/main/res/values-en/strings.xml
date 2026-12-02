@@ -131,9 +131,9 @@
     <string name="profile_gender_female">Female</string>
 
     <string name="profile_goal">Goal</string>
-    <string name="profile_goal_lose">Lose weight</string>
-    <string name="profile_goal_maintain">Maintain weight</string>
-    <string name="profile_goal_gain">Gain weight</string>
+    <string name="profile_goal_lose">Loss</string>
+    <string name="profile_goal_maintain">Maintenance</string>
+    <string name="profile_goal_gain">Gain</string>
 
     <string name="profile_activity">Activity</string>
     <string name="profile_activity_level">Activity level</string>
