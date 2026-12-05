@@ -45,8 +45,8 @@ fun SettingsCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
-                    horizontal = 12.dp,
-                    vertical = 16.dp
+                    horizontal = 16.dp,
+                    vertical = 12.dp
                 ),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
