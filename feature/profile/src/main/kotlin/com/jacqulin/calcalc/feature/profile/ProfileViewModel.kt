@@ -9,6 +9,9 @@ import com.jacqulin.calcalc.core.domain.model.UserProfile
 import com.jacqulin.calcalc.core.domain.repository.UserPreferencesRepository
 import com.jacqulin.calcalc.core.domain.usecase.DismissMacrosHintUseCase
 import com.jacqulin.calcalc.core.domain.usecase.ObserveMacrosHintDismissedUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.GetLanguageUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.SetLanguageUseCase
+import com.jacqulin.taskmanager.core.model.AppLanguage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,7 +38,8 @@ data class ProfileUiState(
     ),
     val isParamsSheetOpen: Boolean = false,
     val isMacrosSheetOpen: Boolean = false,
-    val isMacrosHintDismissed: Boolean = false
+    val isMacrosHintDismissed: Boolean = false,
+    val lang: AppLanguage = AppLanguage.ENGLISH
 )
 
 sealed interface ProfileEvent {
@@ -52,26 +56,33 @@ sealed interface ProfileEvent {
         val carbs: Int, val fat: Int
     ) : ProfileEvent
     data object DismissMacrosHint : ProfileEvent
+    data class OnLanguageSelected(val language: AppLanguage) : ProfileEvent
 }
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
     private val userPreferencesRepository: UserPreferencesRepository,
     observeMacrosHintDismissedUseCase: ObserveMacrosHintDismissedUseCase,
-    private val dismissMacrosHintUseCase: DismissMacrosHintUseCase
+    private val dismissMacrosHintUseCase: DismissMacrosHintUseCase,
+    getLanguageUseCase: GetLanguageUseCase,
+    private val setLanguageUseCase: SetLanguageUseCase
 ) : ViewModel() {
 
     private val localState = MutableStateFlow(ProfileUiState())
 
+    private val selectedLanguage = MutableStateFlow(getLanguageUseCase())
+
     val uiState: StateFlow<ProfileUiState> = combine(
         userPreferencesRepository.observeUserProfile(),
         localState,
+        selectedLanguage,
         observeMacrosHintDismissedUseCase()
-    ) { profile, local, hintDismissed ->
+    ) { profile, local, lang, hintDismissed ->
         local.copy(
             isLoading = false,
             userProfile = profile,
-            isMacrosHintDismissed = hintDismissed
+            isMacrosHintDismissed = hintDismissed,
+            lang = lang
         )
     }.stateIn(
         viewModelScope,
@@ -88,7 +99,13 @@ class ProfileViewModel @Inject constructor(
             ProfileEvent.DismissMacrosHint -> viewModelScope.launch { dismissMacrosHintUseCase() }
             is ProfileEvent.SaveParams     -> saveParams(event)
             is ProfileEvent.SaveMacros     -> saveMacros(event)
+            is ProfileEvent.OnLanguageSelected -> onLanguageSelected(event.language)
         }
+    }
+
+    private fun onLanguageSelected(language: AppLanguage) {
+        setLanguageUseCase(language)
+        selectedLanguage.value = language
     }
 
     private fun saveParams(event: ProfileEvent.SaveParams) {

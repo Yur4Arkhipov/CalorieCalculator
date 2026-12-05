@@ -7,5 +7,5 @@ import javax.inject.Inject
 class GetLanguageUseCaseImpl @Inject constructor(
     private val repository: LanguageRepository
 ): GetLanguageUseCase {
-    override suspend operator fun invoke() = repository.getLanguage()
+    override operator fun invoke() = repository.getLanguage()
 }

@@ -240,4 +240,8 @@
     <string name="favorites_remove">Remove from favorites</string>
     <string name="favorites_no_meals">No favorite meals</string>
 
+    // Language
+    <string name="language_russian">Russian</string>
+    <string name="language_english">English</string>
+
 </resources>

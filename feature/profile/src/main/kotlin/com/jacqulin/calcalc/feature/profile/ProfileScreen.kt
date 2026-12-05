@@ -101,7 +101,14 @@ fun ProfileScreenContent(
                             onDismissHint = { onEvent(ProfileEvent.DismissMacrosHint) }
                         )
                     }
-                    item { SettingsCard() }
+                    item {
+                        SettingsCard(
+                            selectedLanguage = uiState.lang,
+                            onLanguageSelected = { language ->
+                                onEvent(ProfileEvent.OnLanguageSelected(language))
+                            }
+                        )
+                    }
                 }
             }
         }

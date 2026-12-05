@@ -242,4 +242,8 @@
     <string name="favorites_remove">Убрать из избранного</string>
     <string name="favorites_no_meals">Нет избранных блюд</string>
 
+    // Language
+    <string name="language_russian">Русский</string>
+    <string name="language_english">Английский</string>
+
 </resources>
