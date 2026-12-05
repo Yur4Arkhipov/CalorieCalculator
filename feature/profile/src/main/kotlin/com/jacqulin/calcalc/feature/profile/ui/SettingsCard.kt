@@ -12,7 +12,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
@@ -60,7 +59,7 @@ fun SettingsCard(
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             SectionHeader(
-                title = stringResource(R.string.profile_daily_norms),
+                title = stringResource(R.string.profile_settings),
                 isEditable = false,
                 onEditClick = { }
             )
@@ -72,16 +71,12 @@ fun SettingsCard(
                 onClick = { }
             )
 
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .55f))
-
             SettingsRow(
                 icon = painterResource(R.drawable.ic_info_about),
                 title = stringResource(R.string.profile_about),
                 subtitle = stringResource(R.string.profile_about_version),
                 onClick = { showVersionDialog = true }
             )
-
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .55f))
 
             SettingsRow(
                 icon = painterResource(R.drawable.ic_language),

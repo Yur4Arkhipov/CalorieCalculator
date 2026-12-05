@@ -1,7 +1,6 @@
 package com.jacqulin.calcalc.feature.profile.ui
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -92,10 +91,7 @@ fun NutriGoalsCard(
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
+            Row(modifier = Modifier.fillMaxWidth()) {
                 MacroItem(
                     label = stringResource(R.string.proteins),
                     value = profile.proteinGoal,
