@@ -5,12 +5,14 @@ import com.jacqulin.calcalc.core.data.onboarding.UserPreferencesRepositoryImpl
 import com.jacqulin.calcalc.core.data.repository.AiAccessRepositoryImpl
 import com.jacqulin.calcalc.core.data.repository.AiRepositoryImpl
 import com.jacqulin.calcalc.core.data.repository.ImageRepositoryImpl
+import com.jacqulin.calcalc.core.data.repository.LanguageRepositoryImpl
 import com.jacqulin.calcalc.core.data.repository.MealRepositoryImpl
 import com.jacqulin.calcalc.core.data.repository.SelectedDateHolderImpl
 import com.jacqulin.calcalc.core.data.repository.UiPreferencesRepositoryImpl
 import com.jacqulin.calcalc.core.domain.repository.AiAccessRepository
 import com.jacqulin.calcalc.core.domain.repository.AiRepository
 import com.jacqulin.calcalc.core.domain.repository.ImageRepository
+import com.jacqulin.calcalc.core.domain.repository.LanguageRepository
 import com.jacqulin.calcalc.core.domain.repository.MealRepository
 import com.jacqulin.calcalc.core.domain.repository.OnboardingRepository
 import com.jacqulin.calcalc.core.domain.repository.SelectedDateHolder
@@ -20,6 +22,7 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -64,4 +67,10 @@ interface RepositoryModule {
     fun bindUiPreferencesRepository(
         impl: UiPreferencesRepositoryImpl
     ): UiPreferencesRepository
+
+    @Binds
+    @Singleton
+    fun bindLanguageRepository(
+        impl: LanguageRepositoryImpl
+    ): LanguageRepository
 }

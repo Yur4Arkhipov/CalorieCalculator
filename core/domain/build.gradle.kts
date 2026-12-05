@@ -32,6 +32,7 @@ android {
 
 dependencies {
     implementation(project(":core:util"))
+    implementation(project(":core:model"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

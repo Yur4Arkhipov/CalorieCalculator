@@ -34,10 +34,14 @@ android {
 
 dependencies {
     implementation(project(":core:domain"))
+    implementation(project(":core:model"))
 
     // Dagger hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
+
+    // For App Compat
+    implementation(libs.androidx.appcompat)
 
     // Okhttp
     implementation(libs.okhttp.logging.interceptor)
