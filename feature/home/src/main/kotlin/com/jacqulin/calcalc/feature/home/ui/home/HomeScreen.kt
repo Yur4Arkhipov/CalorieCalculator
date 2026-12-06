@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -117,50 +116,6 @@ fun HomeScreen(
         }
     }
 
-//    val isAtBottom by remember {
-//        derivedStateOf {
-//            val layoutInfo = lazyListState.layoutInfo
-//            val lastVisibleItem = layoutInfo.visibleItemsInfo.lastOrNull()
-//            lastVisibleItem != null &&
-//                    lastVisibleItem.index == layoutInfo.totalItemsCount - 1 &&
-//                    lastVisibleItem.offset + lastVisibleItem.size <= layoutInfo.viewportEndOffset
-//        }
-//    }
-//    var fabHeight by remember { mutableFloatStateOf(0f) }
-//    var fabOffsetY by remember { mutableFloatStateOf(0f) }
-//    val nestedScrollConnection = remember {
-//        object : NestedScrollConnection {
-//            override fun onPreScroll(
-//                available: Offset,
-//                source: NestedScrollSource
-//            ): Offset {
-//                val delta = available.y
-//                if (isAtBottom) {
-//                    fabOffsetY = (fabOffsetY - delta)
-//                        .coerceIn(0f, fabHeight)
-//                }
-//
-//                return Offset.Zero
-//            }
-//
-//            override suspend fun onPostFling(
-//                consumed: Velocity,
-//                available: Velocity
-//            ): Velocity {
-//                if (fabOffsetY > 0f) {
-//                    animate(
-//                        initialValue = fabOffsetY,
-//                        targetValue = 0f
-//                    ) { value, _ ->
-//                        fabOffsetY = value
-//                    }
-//                }
-//
-//                return Velocity.Zero
-//            }
-//        }
-//    }
-
     LaunchedEffect(Unit) {
         viewModel.uiEvents.collect { event ->
             when (event) {
@@ -233,19 +188,19 @@ fun HomeScreen(
         }
     } else {
         Scaffold(
-            containerColor = MaterialTheme.colorScheme.background
+            containerColor = MaterialTheme.colorScheme.background,
+            floatingActionButton = {
+                FloatingActionButton(
+                    icon = painterResource(R.drawable.ic_add),
+                    contentDescription = stringResource(R.string.home_add_meal),
+                    onClick = { showAddFoodSheet = true },
+                    modifier = Modifier.padding(bottom = 40.dp)
+                )
+            }
         ) { paddingValues ->
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-//                    .background(
-//                        Brush.verticalGradient(
-//                            colors = listOf(
-//                                Color(0xFFFCFCFD),                    // верх
-//                                AppPrimaryContainer.copy(alpha = 0.2f) // низ, очень прозрачный
-//                            )
-//                        )
-//                    )
                     .padding(
                         top = paddingValues.calculateTopPadding(),
                         bottom = paddingValues.calculateBottomPadding(),
@@ -258,7 +213,6 @@ fun HomeScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(MaterialTheme.colorScheme.background),
-//                        .nestedScroll(nestedScrollConnection),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(
                         bottom = FloatingBottomBarScrollPadding
@@ -299,30 +253,6 @@ fun HomeScreen(
                         )
                     }
                 }
-
-//                AnimatedVisibility(
-//                    visible = true,
-//                    modifier = Modifier
-//                        .align(Alignment.BottomEnd)
-//                        .padding(bottom = 60.dp, end = 12.dp)
-//                        .navigationBarsPadding()
-//                        .onGloballyPositioned {
-//                            fabHeight = it.size.height.toFloat()
-//                        }
-//                        .graphicsLayer {
-//                            translationY = fabOffsetY
-//                        }
-//                ) {
-                    FloatingActionButton(
-                        icon = painterResource(R.drawable.ic_add),
-                        contentDescription = stringResource(R.string.home_add_meal),
-                        onClick = { showAddFoodSheet = true },
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .padding(bottom = 40.dp, end = 12.dp)
-                            .navigationBarsPadding()
-                    )
-//                }
 
                 if (showAddFoodSheet) {
                     AddMealBottomSheet(
