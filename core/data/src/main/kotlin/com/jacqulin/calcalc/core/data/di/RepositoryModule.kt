@@ -4,6 +4,7 @@ import com.jacqulin.calcalc.core.data.onboarding.OnboardingRepositoryImpl
 import com.jacqulin.calcalc.core.data.onboarding.UserPreferencesRepositoryImpl
 import com.jacqulin.calcalc.core.data.repository.AiAccessRepositoryImpl
 import com.jacqulin.calcalc.core.data.repository.AiRepositoryImpl
+import com.jacqulin.calcalc.core.data.repository.AiTokensRepositoryImpl
 import com.jacqulin.calcalc.core.data.repository.ImageRepositoryImpl
 import com.jacqulin.calcalc.core.data.repository.LanguageRepositoryImpl
 import com.jacqulin.calcalc.core.data.repository.MealRepositoryImpl
@@ -11,6 +12,7 @@ import com.jacqulin.calcalc.core.data.repository.SelectedDateHolderImpl
 import com.jacqulin.calcalc.core.data.repository.UiPreferencesRepositoryImpl
 import com.jacqulin.calcalc.core.domain.repository.AiAccessRepository
 import com.jacqulin.calcalc.core.domain.repository.AiRepository
+import com.jacqulin.calcalc.core.domain.repository.AiTokensRepository
 import com.jacqulin.calcalc.core.domain.repository.ImageRepository
 import com.jacqulin.calcalc.core.domain.repository.LanguageRepository
 import com.jacqulin.calcalc.core.domain.repository.MealRepository
@@ -47,6 +49,11 @@ interface RepositoryModule {
     fun bindOnboardingRepository(
         impl: OnboardingRepositoryImpl
     ): OnboardingRepository
+
+    @Binds
+    fun bindAiTokensRepository(
+        impl: AiTokensRepositoryImpl
+    ): AiTokensRepository
 
     @Binds
     fun bindAiRepository(

@@ -1,6 +1,6 @@
 package com.jacqulin.calcalc.feature.profile.model
 
-import com.jacqulin.calcalc.feature.profile.AiApiProvider
+import com.jacqulin.taskmanager.core.model.AiApiProvider
 
 sealed interface AiSettingsEvent {
 
@@ -16,6 +16,6 @@ sealed interface AiSettingsEvent {
 
     data class OnBaseUrlChanged(val baseUrl: String) : AiSettingsEvent
 
-    data object OnCheckConnection: AiSettingsEvent
+    data class OnSaveTokens(val token: String, val baseUrl: String): AiSettingsEvent
 
 }

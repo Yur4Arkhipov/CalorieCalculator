@@ -18,9 +18,11 @@ import com.jacqulin.calcalc.core.data.usecase.settings.GetLanguageUseCaseImpl
 import com.jacqulin.calcalc.core.data.usecase.settings.InitializeAppLanguageUseCaseImpl
 import com.jacqulin.calcalc.core.data.usecase.settings.IsAiSettingsHintDismissedUseCaseImpl
 import com.jacqulin.calcalc.core.data.usecase.settings.IsProfileHintDismissedUseCaseImpl
+import com.jacqulin.calcalc.core.data.usecase.settings.SaveAiTokensUseCaseImpl
 import com.jacqulin.calcalc.core.data.usecase.settings.SetLanguageUseCaseImpl
 import com.jacqulin.calcalc.core.domain.repository.AiAccessRepository
 import com.jacqulin.calcalc.core.domain.repository.AiRepository
+import com.jacqulin.calcalc.core.domain.repository.AiTokensRepository
 import com.jacqulin.calcalc.core.domain.repository.ImageRepository
 import com.jacqulin.calcalc.core.domain.repository.LanguageRepository
 import com.jacqulin.calcalc.core.domain.repository.MealRepository
@@ -45,6 +47,7 @@ import com.jacqulin.calcalc.core.domain.usecase.settings.GetLanguageUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.InitializeAppLanguageUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.IsAiSettingsHintDismissedUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.IsProfileHintDismissedUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.SaveAiTokensUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.SetLanguageUseCase
 import dagger.Module
 import dagger.Provides
@@ -180,4 +183,15 @@ object UseCaseModule {
     ): InitializeAppLanguageUseCase {
         return InitializeAppLanguageUseCaseImpl(repository)
     }
+    /*@Provides
+    fun provideGetAiTokensUseCase(repository: AiTokensRepository): GetAiTokensUseCase =
+        GetAiTokensUseCaseImpl(repository)*/
+
+    @Provides
+    fun provideSaveAiTokensUseCase(repository: AiTokensRepository): SaveAiTokensUseCase =
+        SaveAiTokensUseCaseImpl(repository)
+
+    /*@Provides
+    fun provideClearAiTokensUseCase(repository: AiTokensRepository): ClearAiTokensUseCase =
+        ClearAiTokensUseCaseImpl(repository)*/
 }

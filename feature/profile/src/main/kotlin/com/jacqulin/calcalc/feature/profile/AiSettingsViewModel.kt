@@ -4,9 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jacqulin.calcalc.core.domain.usecase.settings.DismissAiSettingsHintUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.IsAiSettingsHintDismissedUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.SaveAiTokensUseCase
+import com.jacqulin.calcalc.core.util.Result
+import com.jacqulin.calcalc.core.util.errors.ErrorUiMapper
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsEffect
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsEvent
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsUiState
+import com.jacqulin.taskmanager.core.model.AiApiProvider
+import com.jacqulin.taskmanager.core.model.AiData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.Dispatchers
@@ -18,33 +23,12 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.net.HttpURLConnection
-import java.net.URL
-
-enum class AiApiProvider {
-    OPENAI,
-    COMPATIBLE
-}
-
-sealed interface AiConnectionResult {
-    data object NotChecked : AiConnectionResult
-    data object Checking : AiConnectionResult
-    data object Success : AiConnectionResult
-    data class Failure(val reason: AiConnectionFailure) : AiConnectionResult
-}
-
-enum class AiConnectionFailure {
-    MissingToken,
-    InvalidEndpoint,
-    InvalidToken,
-    ServerError,
-    NetworkError
-}
 
 @HiltViewModel
 class AiSettingsViewModel @Inject constructor(
-    isAiSettingsHintDismissedUseCase: IsAiSettingsHintDismissedUseCase,
-    private val dismissAiSettingsHintUseCase: DismissAiSettingsHintUseCase
+    private val isAiSettingsHintDismissedUseCase: IsAiSettingsHintDismissedUseCase,
+    private val dismissAiSettingsHintUseCase: DismissAiSettingsHintUseCase,
+    private val saveAiTokensUseCase: SaveAiTokensUseCase
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(AiSettingsUiState())
     val uiState: StateFlow<AiSettingsUiState> = _uiState.asStateFlow()
@@ -64,7 +48,7 @@ class AiSettingsViewModel @Inject constructor(
     fun onEvent(event: AiSettingsEvent) {
         when (event) {
             AiSettingsEvent.DismissHint -> dismissHint()
-            
+
             is AiSettingsEvent.OnProviderSelected -> selectProvider(event.provider)
 
             AiSettingsEvent.OnBackClicked -> onBackClicked()
@@ -75,14 +59,12 @@ class AiSettingsViewModel @Inject constructor(
 
             is AiSettingsEvent.OnBaseUrlChanged -> onBaseUrlChanged(event.baseUrl)
 
-            AiSettingsEvent.OnCheckConnection -> checkConnection()
+            is AiSettingsEvent.OnSaveTokens -> saveTokens()
         }
     }
 
     private fun dismissHint() {
-        _uiState.update {
-            it.copy(isHintVisible = false)
-        }
+        _uiState.update { it.copy(isHintVisible = false) }
         viewModelScope.launch {
             dismissAiSettingsHintUseCase()
         }
@@ -96,13 +78,13 @@ class AiSettingsViewModel @Inject constructor(
 
     private fun selectProvider(provider: AiApiProvider) {
         _uiState.update {
-            it.copy(provider = provider, connectionResult = AiConnectionResult.NotChecked)
+            it.copy(provider = provider)
         }
     }
 
     private fun onApiTokenChanged(token: String) {
         _uiState.update {
-            it.copy(apiToken = token, connectionResult = AiConnectionResult.NotChecked)
+            it.copy(apiToken = token)
         }
     }
 
@@ -112,60 +94,36 @@ class AiSettingsViewModel @Inject constructor(
 
     private fun onBaseUrlChanged(baseUrl: String) {
         _uiState.update {
-            it.copy(baseUrl = baseUrl, connectionResult = AiConnectionResult.NotChecked)
+            it.copy(baseUrl = baseUrl)
         }
     }
 
-    private fun checkConnection() {
+    private fun saveTokens() {
         val current = _uiState.value
-        if (current.apiToken.isBlank()) {
-            _uiState.update {
-                it.copy(connectionResult = AiConnectionResult.Failure(AiConnectionFailure.MissingToken))
-            }
+        if (current.apiToken.isBlank() || current.baseUrl.isBlank()) {
             return
         }
 
-        val endpoint = when (current.provider) {
-            AiApiProvider.OPENAI -> "https://api.openai.com/v1"
-            AiApiProvider.COMPATIBLE -> current.baseUrl.trim().trimEnd('/')
-        }
-        if (!endpoint.startsWith("https://", ignoreCase = true)) {
-            _uiState.update {
-                it.copy(connectionResult = AiConnectionResult.Failure(AiConnectionFailure.InvalidEndpoint))
-            }
-            return
-        }
-
-        _uiState.update { it.copy(connectionResult = AiConnectionResult.Checking) }
         viewModelScope.launch {
+            val aiData = AiData(current.apiToken, current.baseUrl)
             val result = withContext(Dispatchers.IO) {
-                requestModels(endpoint, current.apiToken.trim())
+                saveAiTokensUseCase(aiData)
             }
-            _uiState.update { it.copy(connectionResult = result) }
-        }
-    }
 
-    private fun requestModels(endpoint: String, token: String): AiConnectionResult {
-        val connection = try {
-            URL("${endpoint.trimEnd('/')}/models").openConnection() as HttpURLConnection
-        } catch (_: Exception) {
-            return AiConnectionResult.Failure(AiConnectionFailure.InvalidEndpoint)
-        }
+            when (result) {
+                is Result.Success -> {
+                    _uiState.update { state ->
+                        state.copy(
+                            isTokensSaved = state.isTokensSaved
+                        )
+                    }
+                }
 
-        return try {
-            connection.requestMethod = "GET"
-            connection.connectTimeout = 10_000
-            connection.readTimeout = 10_000
-            connection.setRequestProperty("Authorization", "Bearer $token")
-            when (connection.responseCode) {
-                in 200..299 -> AiConnectionResult.Success
-                401, 403 -> AiConnectionResult.Failure(AiConnectionFailure.InvalidToken)
-                else -> AiConnectionResult.Failure(AiConnectionFailure.ServerError)
+                is Result.Error -> {
+                    val message = ErrorUiMapper.toMessage(result.error)
+                    _effects.send(AiSettingsEffect.ShowSnackbar(message))
+                }
             }
-        } catch (_: Exception) {
-            AiConnectionResult.Failure(AiConnectionFailure.NetworkError)
-        } finally {
-            connection.disconnect()
         }
     }
 }

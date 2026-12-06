@@ -4,6 +4,9 @@ import android.util.Log
 import androidx.datastore.core.DataStore
 import com.jacqulin.calcalc.core.datastore.model.AiTokens
 import com.jacqulin.calcalc.core.datastore.model.toAiData
+import com.jacqulin.calcalc.core.util.Result
+import com.jacqulin.calcalc.core.util.errors.AppError
+import com.jacqulin.calcalc.core.util.errors.ErrorHandler
 import com.jacqulin.taskmanager.core.model.AiData
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
@@ -11,15 +14,20 @@ import javax.inject.Inject
 class AiTokensDataStore @Inject constructor(
     private val dataStore: DataStore<AiTokens>
 ) {
-
     suspend fun getAiTokens(): AiData =
         dataStore.data.first().toAiData()
 
-    suspend fun saveAiTokens(aiData: AiData) {
-        dataStore.updateData {
-            AiTokens(aiData.token, aiData.url)
+    suspend fun saveAiTokens(aiData: AiData): Result<Unit, AppError> {
+        return try {
+            dataStore.updateData {
+                AiTokens(aiData.token, aiData.url)
+            }
+            Log.d("TokenDataStore", "Tokens saved successfully")
+            Result.Success(Unit)
+        } catch (e: Exception) {
+            Log.e("TokenDataStore", "Error saving tokens", e)
+            Result.Error(ErrorHandler.mapError(e))
         }
-        Log.d("TokenDataStore", "Tokens saved successfully")
     }
 
 
