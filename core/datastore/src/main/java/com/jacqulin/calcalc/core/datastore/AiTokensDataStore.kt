@@ -30,6 +30,14 @@ class AiTokensDataStore @Inject constructor(
         }
     }
 
+    suspend fun checkAiTokensSaved(): Result<Boolean, AppError> =
+        try {
+            val areTokensSaved = dataStore.data.first().token.isNotBlank()
+//                dataStore.data.first().url.isNotEmpty()
+            Result.Success(areTokensSaved)
+        } catch (e: Exception) {
+            Result.Error(ErrorHandler.mapError(e))
+        }
 
     suspend fun clearAiTokens() {
         dataStore.updateData {

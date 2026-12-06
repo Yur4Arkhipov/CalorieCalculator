@@ -18,6 +18,9 @@ class AiTokensRepositoryImpl @Inject constructor(
     override suspend fun saveAiTokens(aiData: AiData): Result<Unit, AppError> =
         aiTokensDataStore.saveAiTokens(aiData)
 
+    override suspend fun checkAiTokensSaved(): Result<Boolean, AppError> =
+        aiTokensDataStore.checkAiTokensSaved()
+
     override suspend fun clearAiTokens() =
         aiTokensDataStore.clearAiTokens()
 }

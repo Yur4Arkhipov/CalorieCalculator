@@ -2,6 +2,7 @@ package com.jacqulin.calcalc.feature.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.jacqulin.calcalc.core.domain.usecase.settings.CheckAiTokensSavedUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.DismissAiSettingsHintUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.IsAiSettingsHintDismissedUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.SaveAiTokensUseCase
@@ -28,7 +29,8 @@ import kotlinx.coroutines.withContext
 class AiSettingsViewModel @Inject constructor(
     private val isAiSettingsHintDismissedUseCase: IsAiSettingsHintDismissedUseCase,
     private val dismissAiSettingsHintUseCase: DismissAiSettingsHintUseCase,
-    private val saveAiTokensUseCase: SaveAiTokensUseCase
+    private val saveAiTokensUseCase: SaveAiTokensUseCase,
+    private val checkAiTokensSavedUseCase: CheckAiTokensSavedUseCase
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(AiSettingsUiState())
     val uiState: StateFlow<AiSettingsUiState> = _uiState.asStateFlow()
@@ -38,9 +40,25 @@ class AiSettingsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            val isDismissed = isAiSettingsHintDismissedUseCase()
+            val isHintDismissed = isAiSettingsHintDismissedUseCase()
+            var areTokensSaved = false
+
+            when (val result = checkAiTokensSavedUseCase()) {
+                is Result.Success -> {
+                    areTokensSaved = result.data
+
+                }
+                is Result.Error -> {
+                    val message = ErrorUiMapper.toMessage(result.error)
+                    _effects.send(AiSettingsEffect.ShowSnackbar(message))
+                }
+            }
+
             _uiState.update {
-                it.copy(isHintVisible = !isDismissed)
+                it.copy(
+                    isHintVisible = !isHintDismissed,
+                    areTokensSaved = areTokensSaved
+                )
             }
         }
     }

@@ -12,6 +12,7 @@ import com.jacqulin.calcalc.core.data.usecase.RefineMealUseCaseImpl
 import com.jacqulin.calcalc.core.data.usecase.SaveManualAddMealDBUseCaseImpl
 import com.jacqulin.calcalc.core.data.usecase.SetSelectedDateUseCaseImpl
 import com.jacqulin.calcalc.core.data.usecase.UpdateMealUseCaseImpl
+import com.jacqulin.calcalc.core.data.usecase.settings.CheckAiTokensSavedUseCaseImpl
 import com.jacqulin.calcalc.core.data.usecase.settings.DismissAiSettingsHintUseCaseImpl
 import com.jacqulin.calcalc.core.data.usecase.settings.DismissProfileHintUseCaseImpl
 import com.jacqulin.calcalc.core.data.usecase.settings.GetLanguageUseCaseImpl
@@ -41,6 +42,7 @@ import com.jacqulin.calcalc.core.domain.usecase.RefineMealUseCase
 import com.jacqulin.calcalc.core.domain.usecase.SaveManualAddMealDBUseCase
 import com.jacqulin.calcalc.core.domain.usecase.SetSelectedDateUseCase
 import com.jacqulin.calcalc.core.domain.usecase.UpdateMealUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.CheckAiTokensSavedUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.DismissAiSettingsHintUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.DismissProfileHintUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.GetLanguageUseCase
@@ -190,6 +192,10 @@ object UseCaseModule {
     @Provides
     fun provideSaveAiTokensUseCase(repository: AiTokensRepository): SaveAiTokensUseCase =
         SaveAiTokensUseCaseImpl(repository)
+
+    @Provides
+    fun provideCheckAiTokensUseCase(repository: AiTokensRepository): CheckAiTokensSavedUseCase =
+        CheckAiTokensSavedUseCaseImpl(repository)
 
     /*@Provides
     fun provideClearAiTokensUseCase(repository: AiTokensRepository): ClearAiTokensUseCase =
