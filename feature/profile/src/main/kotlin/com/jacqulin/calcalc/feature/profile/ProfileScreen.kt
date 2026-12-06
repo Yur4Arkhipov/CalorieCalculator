@@ -113,7 +113,9 @@ fun ProfileScreenContent(
         if (uiState.isParamsSheetOpen) {
             ModalBottomSheet(
                 onDismissRequest = { onEvent(ProfileEvent.CloseParamsSheet) },
-                sheetState = paramsSheetState
+                sheetState = paramsSheetState,
+                sheetGesturesEnabled = false,
+                dragHandle = null
             ) {
                 EditParamsSheet(
                     profile = uiState.userProfile,
@@ -136,7 +138,9 @@ fun ProfileScreenContent(
         if (uiState.isMacrosSheetOpen) {
             ModalBottomSheet(
                 onDismissRequest = { onEvent(ProfileEvent.CloseMacrosSheet) },
-                sheetState = macrosSheetState
+                sheetState = macrosSheetState,
+                sheetGesturesEnabled = false,
+                dragHandle = null
             ) {
                 EditMacrosSheet(
                     profile = uiState.userProfile,
