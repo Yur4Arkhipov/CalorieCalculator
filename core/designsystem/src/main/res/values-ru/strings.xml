@@ -166,6 +166,8 @@
     <string name="profile_lang_desc">Настроить язык приложения</string>
     <string name="profile_about_version">Версия</string>
     <string name="profile_about_dialog_text">Версия приложения: %1$s</string>
+    <string name="profile_ai_settings">ИИ и API</string>
+    <string name="profile_ai_settings_desc">Подключение и распознавание</string>
 
     // Onboarding
     <string name="onboarding_back">Назад</string>

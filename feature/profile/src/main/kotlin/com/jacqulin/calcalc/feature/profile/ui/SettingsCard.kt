@@ -36,7 +36,8 @@ import com.jacqulin.taskmanager.core.model.AppLanguage
 @Composable
 fun SettingsCard(
     selectedLanguage: AppLanguage,
-    onLanguageSelected: (AppLanguage) -> Unit
+    onLanguageSelected: (AppLanguage) -> Unit,
+    onAiSettingsClicked: () -> Unit
 ) {
     var showVersionDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
@@ -65,11 +66,20 @@ fun SettingsCard(
             )
 
             SettingsRow(
+                icon = painterResource(R.drawable.ic_auto_awesome),
+                title = stringResource(R.string.profile_ai_settings),
+                subtitle = stringResource(R.string.profile_ai_settings_desc),
+                onClick = onAiSettingsClicked
+            )
+
+/*
+            SettingsRow(
                 icon = painterResource(R.drawable.ic_bell),
                 title = stringResource(R.string.profile_notifications),
                 subtitle = stringResource(R.string.profile_notifications_desc),
                 onClick = { }
             )
+*/
 
             SettingsRow(
                 icon = painterResource(R.drawable.ic_info_about),

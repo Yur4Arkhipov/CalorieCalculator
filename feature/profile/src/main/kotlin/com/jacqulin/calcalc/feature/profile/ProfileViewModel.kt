@@ -11,13 +11,16 @@ import com.jacqulin.calcalc.core.domain.usecase.DismissMacrosHintUseCase
 import com.jacqulin.calcalc.core.domain.usecase.ObserveMacrosHintDismissedUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.GetLanguageUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.SetLanguageUseCase
+import com.jacqulin.calcalc.feature.profile.model.ProfileEffect
 import com.jacqulin.taskmanager.core.model.AppLanguage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -57,6 +60,7 @@ sealed interface ProfileEvent {
     ) : ProfileEvent
     data object DismissMacrosHint : ProfileEvent
     data class OnLanguageSelected(val language: AppLanguage) : ProfileEvent
+    data object OnAiSettingsClicked : ProfileEvent
 }
 
 @HiltViewModel
@@ -71,6 +75,9 @@ class ProfileViewModel @Inject constructor(
     private val localState = MutableStateFlow(ProfileUiState())
 
     private val selectedLanguage = MutableStateFlow(getLanguageUseCase())
+
+    private val _effects = Channel<ProfileEffect>(Channel.BUFFERED)
+    val effects = _effects.receiveAsFlow()
 
     val uiState: StateFlow<ProfileUiState> = combine(
         userPreferencesRepository.observeUserProfile(),
@@ -100,6 +107,11 @@ class ProfileViewModel @Inject constructor(
             is ProfileEvent.SaveParams     -> saveParams(event)
             is ProfileEvent.SaveMacros     -> saveMacros(event)
             is ProfileEvent.OnLanguageSelected -> onLanguageSelected(event.language)
+            ProfileEvent.OnAiSettingsClicked -> {
+                viewModelScope.launch {
+                    _effects.send(ProfileEffect.NavigateToAiSettings)
+                }
+            }
         }
     }
 

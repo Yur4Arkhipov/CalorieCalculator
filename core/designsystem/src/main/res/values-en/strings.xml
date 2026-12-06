@@ -164,6 +164,8 @@
     <string name="profile_lang_desc">Set up app language</string>
     <string name="profile_about_version">Version</string>
     <string name="profile_about_dialog_text">App version: %1$s</string>
+    <string name="profile_ai_settings">AI and API</string>
+    <string name="profile_ai_settings_desc">Connection and recognition</string>
 
     // Onboarding
     <string name="onboarding_back">Go back</string>

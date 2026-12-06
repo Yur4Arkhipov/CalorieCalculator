@@ -12,6 +12,7 @@ import com.jacqulin.calcalc.feature.home.navigation.navigateToManualAddMeal
 import com.jacqulin.calcalc.feature.home.navigation.navigateToMealDetail
 import com.jacqulin.calcalc.feature.home.navigation.navigateToMealReview
 import com.jacqulin.calcalc.feature.profile.navigation.profileScreen
+import com.jacqulin.calcalc.feature.profile.navigation.navigateToAiSettings
 import com.jacqulin.calcalc.feature.statistics.navigation.statisticsScreen
 import com.jacqulin.calcalc.main.AppState
 
@@ -51,6 +52,9 @@ fun AppNavHost(
 
         statisticsScreen()
 
-        profileScreen()
+        profileScreen(
+            onNavigateToAiSettings = navController::navigateToAiSettings,
+            onBackClick = navController::popBackStack
+        )
     }
 }
