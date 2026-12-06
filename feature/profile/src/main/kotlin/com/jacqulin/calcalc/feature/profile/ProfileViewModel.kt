@@ -12,6 +12,8 @@ import com.jacqulin.calcalc.core.domain.usecase.ObserveMacrosHintDismissedUseCas
 import com.jacqulin.calcalc.core.domain.usecase.settings.GetLanguageUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.SetLanguageUseCase
 import com.jacqulin.calcalc.feature.profile.model.ProfileEffect
+import com.jacqulin.calcalc.feature.profile.model.ProfileEvent
+import com.jacqulin.calcalc.feature.profile.model.ProfileUiState
 import com.jacqulin.taskmanager.core.model.AppLanguage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
@@ -24,44 +26,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
-data class ProfileUiState(
-    val isLoading: Boolean = true,
-    val userProfile: UserProfile = UserProfile(
-        age = 20,
-        height = 165,
-        weight = 65,
-        gender = Gender.MALE,
-        goal = Goal.MAINTAIN,
-        activityLevel = ActivityLevel.MODERATE,
-        caloriesGoal = 2000,
-        proteinGoal = 150,
-        carbsGoal = 250,
-        fatGoal = 70
-    ),
-    val isParamsSheetOpen: Boolean = false,
-    val isMacrosSheetOpen: Boolean = false,
-    val isMacrosHintDismissed: Boolean = false,
-    val lang: AppLanguage = AppLanguage.ENGLISH
-)
-
-sealed interface ProfileEvent {
-    data object OpenParamsSheet : ProfileEvent
-    data object CloseParamsSheet : ProfileEvent
-    data class SaveParams(
-        val age: Int, val height: Int, val weight: Int,
-        val gender: Gender, val goal: Goal, val activityLevel: ActivityLevel
-    ) : ProfileEvent
-    data object OpenMacrosSheet : ProfileEvent
-    data object CloseMacrosSheet : ProfileEvent
-    data class SaveMacros(
-        val calories: Int, val protein: Int,
-        val carbs: Int, val fat: Int
-    ) : ProfileEvent
-    data object DismissMacrosHint : ProfileEvent
-    data class OnLanguageSelected(val language: AppLanguage) : ProfileEvent
-    data object OnAiSettingsClicked : ProfileEvent
-}
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(

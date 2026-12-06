@@ -30,6 +30,8 @@ import com.jacqulin.calcalc.core.domain.model.Gender
 import com.jacqulin.calcalc.core.domain.model.Goal
 import com.jacqulin.calcalc.core.domain.model.UserProfile
 import com.jacqulin.calcalc.feature.profile.model.ProfileEffect
+import com.jacqulin.calcalc.feature.profile.model.ProfileEvent
+import com.jacqulin.calcalc.feature.profile.model.ProfileUiState
 import com.jacqulin.calcalc.feature.profile.ui.EditMacrosSheet
 import com.jacqulin.calcalc.feature.profile.ui.EditParamsSheet
 import com.jacqulin.calcalc.feature.profile.ui.NutriGoalsCard
