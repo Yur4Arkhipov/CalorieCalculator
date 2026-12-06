@@ -8,6 +8,7 @@ data class AiSettingsUiState(
     val apiToken: String = "",
     val isTokenVisible: Boolean = false,
     val baseUrl: String = "",
+    val isHintVisible: Boolean = false,
     val connectionResult: AiConnectionResult = AiConnectionResult.NotChecked,
     // Will be derived from DataStore when credential persistence is implemented.
     val isConnected: Boolean = false

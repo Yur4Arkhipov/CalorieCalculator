@@ -276,4 +276,7 @@
     <string name="ai_text_feature">Add food from text</string>
     <string name="ai_text_feature_desc">For example: oatmeal with banana</string>
     <string name="ai_screen_title">Connect AI</string>
+    <string name="ai_hint_title">Choose a model that supports images</string>
+    <string name="ai_hint_message">To recognize food from photos, use a multimodal vision model that accepts image input. Text-only models can process text prompts only.</string>
+
 </resources>

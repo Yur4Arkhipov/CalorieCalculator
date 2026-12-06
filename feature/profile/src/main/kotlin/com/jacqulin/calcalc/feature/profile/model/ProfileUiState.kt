@@ -22,6 +22,6 @@ data class ProfileUiState(
     ),
     val isParamsSheetOpen: Boolean = false,
     val isMacrosSheetOpen: Boolean = false,
-    val isMacrosHintDismissed: Boolean = false,
+    val isProfileHintDismissed: Boolean = false,
     val lang: AppLanguage = AppLanguage.ENGLISH
 )

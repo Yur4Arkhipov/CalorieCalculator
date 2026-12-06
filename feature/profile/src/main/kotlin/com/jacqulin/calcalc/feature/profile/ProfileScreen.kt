@@ -109,8 +109,8 @@ fun ProfileScreenContent(
                     NutriGoalsCard(
                         profile = uiState.userProfile,
                         onEditClick = { onEvent(ProfileEvent.OpenMacrosSheet) },
-                        isHintDismissed = uiState.isMacrosHintDismissed,
-                        onDismissHint = { onEvent(ProfileEvent.DismissMacrosHint) }
+                        isHintDismissed = uiState.isProfileHintDismissed,
+                        onDismissHint = { onEvent(ProfileEvent.DismissProfileHint) }
                     )
                 }
                 item {

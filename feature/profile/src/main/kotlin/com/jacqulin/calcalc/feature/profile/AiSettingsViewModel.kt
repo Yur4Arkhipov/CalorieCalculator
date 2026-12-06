@@ -2,7 +2,11 @@ package com.jacqulin.calcalc.feature.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.jacqulin.calcalc.core.domain.usecase.settings.DismissAiSettingsHintUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.IsAiSettingsHintDismissedUseCase
+import com.jacqulin.calcalc.feature.profile.model.AiSettingsEvent
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsUiState
+import com.jacqulin.calcalc.feature.profile.model.ProfileEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import java.net.HttpURLConnection
@@ -36,9 +40,34 @@ enum class AiConnectionFailure {
 }
 
 @HiltViewModel
-class AiSettingsViewModel @Inject constructor() : ViewModel() {
+class AiSettingsViewModel @Inject constructor(
+    isAiSettingsHintDismissedUseCase: IsAiSettingsHintDismissedUseCase,
+    private val dismissAiSettingsHintUseCase: DismissAiSettingsHintUseCase
+) : ViewModel() {
     private val mutableUiState = MutableStateFlow(AiSettingsUiState())
     val uiState: StateFlow<AiSettingsUiState> = mutableUiState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val isDismissed = isAiSettingsHintDismissedUseCase()
+            mutableUiState.update {
+                it.copy(isHintVisible = !isDismissed)
+            }
+        }
+    }
+
+    fun onEvent(event: AiSettingsEvent) {
+        when (event) {
+            AiSettingsEvent.DismissHint -> {
+                mutableUiState.update {
+                    it.copy(isHintVisible = false)
+                }
+                viewModelScope.launch {
+                    dismissAiSettingsHintUseCase()
+                }
+            }
+        }
+    }
 
     fun onProviderSelected(provider: AiApiProvider) {
         mutableUiState.update {

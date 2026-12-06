@@ -30,12 +30,15 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
+import com.jacqulin.calcalc.feature.profile.model.AiSettingsEvent
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsUiState
 import com.jacqulin.calcalc.feature.profile.ui.ai.AiApiConfigurationCard
 import com.jacqulin.calcalc.feature.profile.ui.ai.AiConnectionFeedback
 import com.jacqulin.calcalc.feature.profile.ui.ai.AiConnectionStatusCard
 import com.jacqulin.calcalc.feature.profile.ui.ai.AiRecognitionOptionsCard
 import com.jacqulin.calcalc.feature.profile.ui.ai.AiSettingsHeader
+import com.jacqulin.calcalc.feature.profile.ui.ai.AiSettingsHintCard
+
 @Composable
 fun AiSettingsScreen(
     onBackClick: () -> Unit,
@@ -44,6 +47,7 @@ fun AiSettingsScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     AiSettingsScreenContent(
         uiState = uiState,
+        onEvent = viewModel::onEvent,
         onBackClick = onBackClick,
         onProviderSelected = viewModel::onProviderSelected,
         onApiTokenChanged = viewModel::onApiTokenChanged,
@@ -56,6 +60,7 @@ fun AiSettingsScreen(
 @Composable
 fun AiSettingsScreenContent(
     uiState: AiSettingsUiState,
+    onEvent: (AiSettingsEvent) -> Unit,
     onBackClick: () -> Unit,
     onProviderSelected: (AiApiProvider) -> Unit,
     onApiTokenChanged: (String) -> Unit,
@@ -93,6 +98,16 @@ fun AiSettingsScreenContent(
 
             AiConnectionStatusCard(isConnected = uiState.isConnected)
 
+            if (uiState.isHintVisible) {
+                AiSettingsHintCard(
+                    title = stringResource(R.string.ai_hint_title),
+                    message = stringResource(R.string.ai_hint_message),
+                    onDismiss = {
+                        onEvent(AiSettingsEvent.DismissHint)
+                    },
+                )
+            }
+
             AiApiConfigurationCard(
                 provider = uiState.provider,
                 apiToken = uiState.apiToken,
@@ -119,7 +134,7 @@ fun AiSettingsScreenContent(
                         strokeWidth = 2.dp
                     )
                     Spacer(Modifier.size(8.dp))
-                    Text(stringResource(com.jacqulin.calcalc.core.designsystem.R.string.ai_checking_connection))
+                    Text(stringResource(R.string.ai_checking_connection))
                 } else {
                     Text(
                         text = stringResource(R.string.ai_check_connection),
@@ -143,6 +158,7 @@ private fun AiSettingsScreenContentPreview() {
     CalorieCalculatorTheme {
         AiSettingsScreenContent(
             uiState = AiSettingsUiState(),
+            onEvent = {},
             onBackClick = {},
             onProviderSelected = {},
             onApiTokenChanged = {},

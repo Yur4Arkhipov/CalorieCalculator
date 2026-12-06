@@ -278,4 +278,7 @@
     <string name="ai_text_feature">Добавить по тексту</string>
     <string name="ai_text_feature_desc">Например: овсянка с бананом</string>
     <string name="ai_screen_title">Подключение ИИ</string>
+    <string name="ai_hint_title">Выберите модель с поддержкой изображений</string>
+    <string name="ai_hint_message">Для распознавания еды по фото нужна мультимодальная vision-модель, которая принимает изображения. Обычная текстовая модель сможет обрабатывать только текстовые запросы.</string>
+
 </resources>

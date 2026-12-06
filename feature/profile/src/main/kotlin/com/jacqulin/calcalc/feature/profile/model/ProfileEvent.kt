@@ -18,7 +18,7 @@ sealed interface ProfileEvent {
         val calories: Int, val protein: Int,
         val carbs: Int, val fat: Int
     ) : ProfileEvent
-    data object DismissMacrosHint : ProfileEvent
+    data object DismissProfileHint : ProfileEvent
     data class OnLanguageSelected(val language: AppLanguage) : ProfileEvent
     data object OnAiSettingsClicked : ProfileEvent
 }
