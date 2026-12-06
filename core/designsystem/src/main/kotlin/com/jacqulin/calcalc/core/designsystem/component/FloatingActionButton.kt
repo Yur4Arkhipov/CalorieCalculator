@@ -21,7 +21,7 @@ fun FloatingActionButton(
         onClick = onClick,
         modifier = modifier.size(60.dp),
         shape = CircleShape,
-        containerColor = MaterialTheme.colorScheme.primaryContainer
+        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.9f)
     ) {
         Icon(
             painter = icon,
