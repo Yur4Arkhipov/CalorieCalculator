@@ -85,6 +85,8 @@
     <string name="kcal_over">Превышено на %1$d ккал</string>
     <string name="g_left">Осталось %1$d г</string>
     <string name="g_over">Превышено на %1$d г</string>
+    <string name="g_amount">%1$d г</string>
+    <string name="g_of">из %1$d г</string>
 
     // Home -> edit meal bottom sheet
     <string name="edit_meal_bottom_sheet_remove">Убрать из избранного</string>

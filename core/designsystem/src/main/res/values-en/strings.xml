@@ -84,6 +84,8 @@
     <string name="kcal_over">%1$d kcal over</string>
     <string name="g_left">%1$d g left</string>
     <string name="g_over">%1$d g over</string>
+    <string name="g_amount">%1$d g</string>
+    <string name="g_of">of %1$d g</string>
 
     // Home -> edit meal bottom sheet
     <string name="edit_meal_bottom_sheet_remove">Remove from favorites</string>
