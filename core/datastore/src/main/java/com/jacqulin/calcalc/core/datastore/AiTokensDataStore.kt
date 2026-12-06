@@ -20,7 +20,7 @@ class AiTokensDataStore @Inject constructor(
     suspend fun saveAiTokens(aiData: AiData): Result<Unit, AppError> {
         return try {
             dataStore.updateData {
-                AiTokens(aiData.token, aiData.url)
+                AiTokens(aiData.token, aiData.folderId)
             }
             Log.d("TokenDataStore", "Tokens saved successfully")
             Result.Success(Unit)

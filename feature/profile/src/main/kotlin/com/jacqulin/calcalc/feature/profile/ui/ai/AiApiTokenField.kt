@@ -22,15 +22,18 @@ import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
 fun AiApiTokenField(
     value: String,
     isVisible: Boolean,
+    modifier: Modifier = Modifier,
+    isToken: Boolean = true,
     onValueChange: (String) -> Unit,
-    onVisibilityChange: () -> Unit,
-    modifier: Modifier = Modifier
+    onVisibilityChange: () -> Unit
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth(),
-        placeholder = { Text("sk-••••••••••••••") },
+        placeholder = {
+            if (isToken) Text("sk-••••••••••••••")
+            else Text("a1••••••••••••••") },
         singleLine = true,
         shape = MaterialTheme.shapes.large,
         visualTransformation = if (isVisible) VisualTransformation.None

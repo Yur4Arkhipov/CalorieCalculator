@@ -12,7 +12,11 @@ sealed interface AiSettingsEvent {
 
     data class OnApiTokenChanged(val token: String) : AiSettingsEvent
 
+    data class OnFolderIdChanged(val folderId: String): AiSettingsEvent
+
     data object OnTokenVisibilityChanged: AiSettingsEvent
+
+    data object OnFolderIdVisibilityChanged: AiSettingsEvent
 
     data class OnBaseUrlChanged(val baseUrl: String) : AiSettingsEvent
 

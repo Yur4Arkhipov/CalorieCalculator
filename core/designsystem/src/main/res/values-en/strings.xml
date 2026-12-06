@@ -279,5 +279,6 @@
     <string name="ai_hint_title">Choose a model that supports images</string>
     <string name="ai_hint_message">To recognize food from photos, use a multimodal vision model that accepts image input. Text-only models can process text prompts only.</string>
     <string name="ai_save_tokens">Save</string>
+    <string name="ai_folder_id">Yandex Folder ID</string>
 
 </resources>

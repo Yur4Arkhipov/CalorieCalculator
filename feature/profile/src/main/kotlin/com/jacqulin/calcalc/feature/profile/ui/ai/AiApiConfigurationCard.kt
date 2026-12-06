@@ -23,12 +23,16 @@ fun AiApiConfigurationCard(
     provider: AiApiProvider,
     apiToken: String,
     isTokenVisible: Boolean,
-    baseUrl: String,
+    folderId: String,
+    isFolderIdVisible: Boolean,
+    modifier: Modifier = Modifier,
+    baseUrl: String = "",
     onProviderSelected: (AiApiProvider) -> Unit,
     onApiTokenChanged: (String) -> Unit,
+    onFolderIdChanged: (String) -> Unit,
     onTokenVisibilityChanged: () -> Unit,
+    onFolderIdVisibilityChanged: () -> Unit,
     onBaseUrlChanged: (String) -> Unit,
-    modifier: Modifier = Modifier
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -75,7 +79,22 @@ fun AiApiConfigurationCard(
                 )
             }
 
-            if (provider == AiApiProvider.OPENAI_COMPATIBLE) {
+            if (provider == AiApiProvider.YANDEX) {
+                Text(
+                    text = stringResource(R.string.ai_folder_id),
+                    modifier = modifier,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+
+                AiApiTokenField(
+                    value = folderId,
+                    isVisible = isFolderIdVisible,
+                    isToken = false,
+                    onValueChange = onFolderIdChanged,
+                    onVisibilityChange = onFolderIdVisibilityChanged
+                )
+            } else if (provider == AiApiProvider.OPENAI_COMPATIBLE) {
                 Text(
                     text = stringResource(R.string.ai_base_url),
                     modifier = modifier,
@@ -97,14 +116,18 @@ fun AiApiConfigurationCard(
 private fun AiApiConfigurationCardPreview() {
     CalorieCalculatorTheme {
         AiApiConfigurationCard(
-            provider = AiApiProvider.OPENAI_COMPATIBLE,
+            provider = AiApiProvider.YANDEX,
             apiToken = "sk-example-token",
             isTokenVisible = false,
+            folderId = "",
+            isFolderIdVisible = false,
             baseUrl = "",
             onProviderSelected = {},
             onApiTokenChanged = {},
             onTokenVisibilityChanged = {},
-            onBaseUrlChanged = {}
+            onBaseUrlChanged = {},
+            onFolderIdChanged = {},
+            onFolderIdVisibilityChanged = {}
         )
     }
 }

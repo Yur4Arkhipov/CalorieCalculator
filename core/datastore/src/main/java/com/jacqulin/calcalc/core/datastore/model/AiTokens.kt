@@ -6,10 +6,10 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class AiTokens(
     val token: String,
-    val url: String
+    val folderId: String
 )
 
 internal fun AiTokens.toAiData() = AiData(
     token = token,
-    url = url
+    folderId = folderId
 )

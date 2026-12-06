@@ -128,15 +128,22 @@ fun AiSettingsScreenContent(
             provider = uiState.provider,
             apiToken = uiState.apiToken,
             isTokenVisible = uiState.isTokenVisible,
-            baseUrl = uiState.baseUrl,
+            folderId = uiState.folderId,
+            isFolderIdVisible = uiState.isFolderIdVisible,
             onProviderSelected = { provider ->
                 onEvent(AiSettingsEvent.OnProviderSelected(provider))
             },
             onApiTokenChanged = { token ->
                 onEvent(AiSettingsEvent.OnApiTokenChanged(token))
             },
+            onFolderIdChanged = { folderId ->
+                onEvent(AiSettingsEvent.OnFolderIdChanged(folderId))
+            },
             onTokenVisibilityChanged = {
                 onEvent(AiSettingsEvent.OnTokenVisibilityChanged)
+            },
+            onFolderIdVisibilityChanged = {
+                onEvent(AiSettingsEvent.OnFolderIdVisibilityChanged)
             },
             onBaseUrlChanged = { baseUrl ->
                 onEvent(AiSettingsEvent.OnBaseUrlChanged(baseUrl))

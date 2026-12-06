@@ -73,7 +73,11 @@ class AiSettingsViewModel @Inject constructor(
 
             is AiSettingsEvent.OnApiTokenChanged -> onApiTokenChanged(event.token)
 
+            is AiSettingsEvent.OnFolderIdChanged -> onFolderIdChanged(event.folderId)
+
             AiSettingsEvent.OnTokenVisibilityChanged -> onTokenVisibilityChanged()
+
+            AiSettingsEvent.OnFolderIdVisibilityChanged -> onFolderIdVisibilityChanged()
 
             is AiSettingsEvent.OnBaseUrlChanged -> onBaseUrlChanged(event.baseUrl)
 
@@ -106,8 +110,18 @@ class AiSettingsViewModel @Inject constructor(
         }
     }
 
+    private fun onFolderIdChanged(folderId: String) {
+        _uiState.update {
+            it.copy(folderId = folderId)
+        }
+    }
+
     private fun onTokenVisibilityChanged() {
         _uiState.update { it.copy(isTokenVisible = !it.isTokenVisible) }
+    }
+
+    private fun onFolderIdVisibilityChanged() {
+        _uiState.update { it.copy(isFolderIdVisible = !it.isFolderIdVisible) }
     }
 
     private fun onBaseUrlChanged(baseUrl: String) {
@@ -118,12 +132,15 @@ class AiSettingsViewModel @Inject constructor(
 
     private fun saveYandexTokens() {
         val state = _uiState.value
-        if (state.apiToken.isBlank()) {
+        if (state.apiToken.isBlank() || state.folderId.isBlank()) {
             return
         }
 
         viewModelScope.launch {
-            val aiData = AiData(state.apiToken, state.baseUrl)
+            val aiData = AiData(
+                token = state.apiToken,
+                folderId = state.folderId,
+            )
             val result = withContext(Dispatchers.IO) {
                 saveAiTokensUseCase(aiData)
             }

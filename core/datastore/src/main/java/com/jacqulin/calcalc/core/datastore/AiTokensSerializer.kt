@@ -14,7 +14,7 @@ object AiTokensSerializer : Serializer<AiTokens> {
 
     override val defaultValue: AiTokens = AiTokens(
         token = "",
-        url = ""
+        folderId = ""
     )
 
     override suspend fun readFrom(input: InputStream): AiTokens {
