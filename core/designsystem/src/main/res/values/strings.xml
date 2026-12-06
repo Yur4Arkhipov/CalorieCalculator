@@ -85,6 +85,8 @@
     <string name="kcal_over">Превышено на %1$d ккал</string>
     <string name="g_left">Осталось %1$d г</string>
     <string name="g_over">Превышено на %1$d г</string>
+    <string name="g_amount">%1$d г</string>
+    <string name="g_of">из %1$d г</string>
 
     // Home -> edit meal bottom sheet
     <string name="edit_meal_bottom_sheet_remove">Убрать из избранного</string>
@@ -134,8 +136,8 @@
 
     <string name="profile_goal">Цель</string>
     <string name="profile_goal_lose">Похудение</string>
-    <string name="profile_goal_maintain">Поддержание веса</string>
-    <string name="profile_goal_gain">Набор массы</string>
+    <string name="profile_goal_maintain">Поддержание</string>
+    <string name="profile_goal_gain">Набор</string>
 
     <string name="profile_activity">Активность</string>
     <string name="profile_activity_level">Уровень активности</string>
@@ -241,5 +243,9 @@
     <string name="favorites_title">Избранное</string>
     <string name="favorites_remove">Убрать из избранного</string>
     <string name="favorites_no_meals">Нет избранных блюд</string>
+
+    // Language
+    <string name="language_russian">Русский</string>
+    <string name="language_english">Английский</string>
 
 </resources>

@@ -15,6 +15,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
+/** Extra scrollable space needed to move the last item above the floating bar. */
+val FloatingBottomBarScrollPadding = 60.dp
+
 data class BottomBarItem(
     val iconRes: Int,
     val contentDescription: Int,

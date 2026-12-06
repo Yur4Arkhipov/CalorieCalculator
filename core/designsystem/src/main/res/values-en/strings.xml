@@ -84,6 +84,8 @@
     <string name="kcal_over">%1$d kcal over</string>
     <string name="g_left">%1$d g left</string>
     <string name="g_over">%1$d g over</string>
+    <string name="g_amount">%1$d g</string>
+    <string name="g_of">of %1$d g</string>
 
     // Home -> edit meal bottom sheet
     <string name="edit_meal_bottom_sheet_remove">Remove from favorites</string>
@@ -131,9 +133,9 @@
     <string name="profile_gender_female">Female</string>
 
     <string name="profile_goal">Goal</string>
-    <string name="profile_goal_lose">Lose weight</string>
-    <string name="profile_goal_maintain">Maintain weight</string>
-    <string name="profile_goal_gain">Gain weight</string>
+    <string name="profile_goal_lose">Loss</string>
+    <string name="profile_goal_maintain">Maintenance</string>
+    <string name="profile_goal_gain">Gain</string>
 
     <string name="profile_activity">Activity</string>
     <string name="profile_activity_level">Activity level</string>
@@ -239,5 +241,9 @@
     <string name="favorites_title">Favorites</string>
     <string name="favorites_remove">Remove from favorites</string>
     <string name="favorites_no_meals">No favorite meals</string>
+
+    // Language
+    <string name="language_russian">Russian</string>
+    <string name="language_english">English</string>
 
 </resources>

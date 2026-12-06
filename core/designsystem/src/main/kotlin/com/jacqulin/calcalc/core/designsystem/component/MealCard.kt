@@ -30,17 +30,20 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.extensions.displayName
 import com.jacqulin.calcalc.core.designsystem.theme.AppColors
+import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
 import com.jacqulin.calcalc.core.designsystem.theme.CaloriesDark
 import com.jacqulin.calcalc.core.designsystem.theme.TextSecondary
 import com.jacqulin.calcalc.core.designsystem.theme.TextTertiary
 import com.jacqulin.calcalc.core.designsystem.theme.White
 import com.jacqulin.calcalc.core.domain.model.Meal
+import com.jacqulin.calcalc.core.domain.model.MealType
 import java.io.File
 
 @Composable
@@ -73,7 +76,10 @@ fun MealCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp),
+                .padding(
+                    vertical = 8.dp,
+                    horizontal = 10.dp
+                ),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -92,7 +98,7 @@ fun MealCard(
                     contentDescription = "Placeholder",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
-                        .size(100.dp)
+                        .size(80.dp)
                         .clip(RoundedCornerShape(12.dp))
                 )
             }
@@ -202,6 +208,25 @@ fun MacroBadge(label: String, value: Int, color: Color) {
             color = MaterialTheme.colorScheme.onSurface,
             fontWeight = FontWeight.Normal,
             fontSize = 11.sp
+        )
+    }
+}
+
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun MealCardPreview() {
+    CalorieCalculatorTheme {
+        MealCard(
+            meal = Meal(
+                name = "Овсяная каша с ягодами",
+                calories = 320,
+                proteins = 12,
+                fats = 8,
+                carbs = 48,
+                time = "08:30",
+                type = MealType.BREAKFAST
+            )
         )
     }
 }

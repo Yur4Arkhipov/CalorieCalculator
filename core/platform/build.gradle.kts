@@ -1,8 +1,5 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
@@ -35,17 +32,16 @@ android {
     }
 }
 
-kotlin {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_11)
-    }
-}
 dependencies {
     implementation(project(":core:domain"))
+    implementation(project(":core:model"))
 
     // Dagger hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
+
+    // For App Compat
+    implementation(libs.androidx.appcompat)
 
     // Okhttp
     implementation(libs.okhttp.logging.interceptor)

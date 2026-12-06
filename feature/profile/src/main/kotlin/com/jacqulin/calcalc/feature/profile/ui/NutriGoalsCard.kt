@@ -1,8 +1,9 @@
 package com.jacqulin.calcalc.feature.profile.ui
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -10,11 +11,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,11 +20,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.jacqulin.calcalc.core.designsystem.R
-import com.jacqulin.calcalc.core.designsystem.theme.AppColors
-import com.jacqulin.calcalc.core.designsystem.theme.Bulb
+import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
+import com.jacqulin.calcalc.core.domain.model.ActivityLevel
+import com.jacqulin.calcalc.core.domain.model.Gender
+import com.jacqulin.calcalc.core.domain.model.Goal
 import com.jacqulin.calcalc.core.domain.model.UserProfile
+import com.jacqulin.calcalc.feature.profile.ui.components.SectionHeader
 
 @Composable
 fun NutriGoalsCard(
@@ -39,103 +42,106 @@ fun NutriGoalsCard(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f)
         ),
         elevation = CardDefaults.cardElevation(0.dp)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(
+                    horizontal = 16.dp,
+                    vertical = 12.dp
+            )
         ) {
+            SectionHeader(
+                title = stringResource(R.string.profile_daily_norms),
+                onEditClick = onEditClick
+            )
+
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(
+                    top = 2.dp,
+                    bottom = 12.dp
+                )
             ) {
                 Text(
-                    text = stringResource(R.string.profile_daily_norms),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
+                    text = "${profile.caloriesGoal}",
+                    fontSize = 38.sp,
+                    lineHeight = 42.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
                 )
-                TextButton(onClick = onEditClick) {
+
+                Column(
+                    modifier = Modifier.padding(start = 10.dp)
+                ) {
                     Text(
-                        text = stringResource(R.string.profile_edit),
-                        style = MaterialTheme.typography.labelMedium
+                        text = stringResource(R.string.calories_suffix),
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+
+                    Text(
+                        text = stringResource(R.string.calories),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelSmall
                     )
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                NutriItem(
-                    label = stringResource(R.string.calories),
-                    value = "${profile.caloriesGoal}",
-                    unit = stringResource(R.string.calories_suffix),
-                    color = AppColors.proteinLight,
-                    modifier = Modifier.weight(1f)
-                )
-                NutriItem(
+            Row(modifier = Modifier.fillMaxWidth()) {
+                MacroItem(
                     label = stringResource(R.string.proteins),
-                    value = "${profile.proteinGoal}",
-                    unit = stringResource(R.string.weight_suffix),
-                    color = AppColors.proteinLight,
-                    modifier = Modifier.weight(1f)
+                    value = profile.proteinGoal,
+                    color = MaterialTheme.colorScheme.primary
                 )
-                NutriItem(
+
+                MacroItem(
                     label = stringResource(R.string.carbs),
-                    value = "${profile.carbsGoal}",
-                    unit = stringResource(R.string.weight_suffix),
-                    color = AppColors.proteinLight,
-                    modifier = Modifier.weight(1f)
+                    value = profile.carbsGoal,
+                    color = MaterialTheme.colorScheme.primary
                 )
-                NutriItem(
+
+                MacroItem(
                     label = stringResource(R.string.fats),
-                    value = "${profile.fatGoal}",
-                    unit = stringResource(R.string.weight_suffix),
-                    color = AppColors.proteinLight,
-                    modifier = Modifier.weight(1f)
+                    value = profile.fatGoal,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
 
             if (!isHintDismissed) {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        modifier = Modifier.padding(10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_bulb),
-                            contentDescription = null,
-                            tint = Bulb,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Text(
-                            text = stringResource(R.string.profile_daily_norms_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.weight(1f)
-                        )
-                        IconButton(
-                            onClick = onDismissHint,
-                            modifier = Modifier.size(28.dp)
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_cancel),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
+                    Icon(
+                        painter = painterResource(R.drawable.ic_info_about),
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Text(
+                        text = stringResource(R.string.profile_daily_norms_hint),
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(horizontal = 8.dp),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Icon(
+                        painter = painterResource(R.drawable.ic_cancel),
+                        contentDescription = stringResource(R.string.profile_ok),
+                        modifier = Modifier
+                            .size(16.dp)
+                            .clickable(onClick = onDismissHint),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         }
@@ -143,39 +149,49 @@ fun NutriGoalsCard(
 }
 
 @Composable
-private fun NutriItem(
+private fun RowScope.MacroItem(
     label: String,
-    value: String,
-    unit: String,
-    color: Color,
-    modifier: Modifier = Modifier
+    value: Int,
+    color: Color
 ) {
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(12.dp),
-        color = color.copy(alpha = 0.1f)
+    Column(
+        modifier = Modifier.weight(1f)
     ) {
-        Column(
-            modifier = Modifier.padding(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            Text(
-                text = value,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = color
-            )
-            Text(
-                text = unit,
-                style = MaterialTheme.typography.labelSmall,
-                color = color
-            )
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-            )
-        }
+        Text(
+            text = "$value ${stringResource(R.string.weight_suffix)}",
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = color
+        )
+
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun NutriGoalsCardPreview() {
+    CalorieCalculatorTheme {
+        NutriGoalsCard(
+            profile = UserProfile(
+                age = 20,
+                height = 165,
+                weight = 60,
+                gender = Gender.MALE,
+                goal = Goal.MAINTAIN,
+                activityLevel = ActivityLevel.MODERATE,
+                caloriesGoal = 2458,
+                proteinGoal = 117,
+                carbsGoal = 351,
+                fatGoal = 65
+            ),
+            onEditClick = {},
+            isHintDismissed = false,
+            onDismissHint = {}
+        )
     }
 }

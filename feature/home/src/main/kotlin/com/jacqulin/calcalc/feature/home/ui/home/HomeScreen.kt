@@ -12,18 +12,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -36,7 +31,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -48,6 +42,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.component.FloatingActionButton
+import com.jacqulin.calcalc.core.designsystem.component.FloatingBottomBarScrollPadding
 import com.jacqulin.calcalc.core.designsystem.theme.White
 import com.jacqulin.calcalc.core.domain.model.TempImage
 import com.jacqulin.calcalc.feature.home.ui.home.sections.AddMealBottomSheet
@@ -119,50 +114,6 @@ fun HomeScreen(
         }
     }
 
-//    val isAtBottom by remember {
-//        derivedStateOf {
-//            val layoutInfo = lazyListState.layoutInfo
-//            val lastVisibleItem = layoutInfo.visibleItemsInfo.lastOrNull()
-//            lastVisibleItem != null &&
-//                    lastVisibleItem.index == layoutInfo.totalItemsCount - 1 &&
-//                    lastVisibleItem.offset + lastVisibleItem.size <= layoutInfo.viewportEndOffset
-//        }
-//    }
-//    var fabHeight by remember { mutableFloatStateOf(0f) }
-//    var fabOffsetY by remember { mutableFloatStateOf(0f) }
-//    val nestedScrollConnection = remember {
-//        object : NestedScrollConnection {
-//            override fun onPreScroll(
-//                available: Offset,
-//                source: NestedScrollSource
-//            ): Offset {
-//                val delta = available.y
-//                if (isAtBottom) {
-//                    fabOffsetY = (fabOffsetY - delta)
-//                        .coerceIn(0f, fabHeight)
-//                }
-//
-//                return Offset.Zero
-//            }
-//
-//            override suspend fun onPostFling(
-//                consumed: Velocity,
-//                available: Velocity
-//            ): Velocity {
-//                if (fabOffsetY > 0f) {
-//                    animate(
-//                        initialValue = fabOffsetY,
-//                        targetValue = 0f
-//                    ) { value, _ ->
-//                        fabOffsetY = value
-//                    }
-//                }
-//
-//                return Velocity.Zero
-//            }
-//        }
-//    }
-
     LaunchedEffect(Unit) {
         viewModel.uiEvents.collect { event ->
             when (event) {
@@ -226,138 +177,104 @@ fun HomeScreen(
         )
     }
 
-    if (uiState.isLoading) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            CircularProgressIndicator()
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        floatingActionButton = {
+            FloatingActionButton(
+                icon = painterResource(R.drawable.ic_add),
+                contentDescription = stringResource(R.string.home_add_meal),
+                onClick = { showAddFoodSheet = true },
+                modifier = Modifier.padding(bottom = 40.dp)
+            )
         }
-    } else {
-        Scaffold(
-            containerColor = MaterialTheme.colorScheme.background
-        ) { paddingValues ->
-            Box(
+    ) { paddingValues ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    top = paddingValues.calculateTopPadding(),
+                    bottom = paddingValues.calculateBottomPadding(),
+                    start = paddingValues.calculateStartPadding(LocalLayoutDirection.current) + 12.dp,
+                    end = paddingValues.calculateEndPadding(LocalLayoutDirection.current) + 12.dp
+                )
+        ) {
+            LazyColumn(
+                state = lazyListState,
                 modifier = Modifier
                     .fillMaxSize()
-//                    .background(
-//                        Brush.verticalGradient(
-//                            colors = listOf(
-//                                Color(0xFFFCFCFD),                    // верх
-//                                AppPrimaryContainer.copy(alpha = 0.2f) // низ, очень прозрачный
-//                            )
-//                        )
-//                    )
-                    .padding(
-                        top = paddingValues.calculateTopPadding(),
-                        bottom = paddingValues.calculateBottomPadding(),
-                        start = paddingValues.calculateStartPadding(LocalLayoutDirection.current) + 12.dp,
-                        end = paddingValues.calculateEndPadding(LocalLayoutDirection.current) + 12.dp
-                    )
+                    .background(MaterialTheme.colorScheme.background),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = PaddingValues(
+                    bottom = FloatingBottomBarScrollPadding
+                )
             ) {
-                LazyColumn(
-                    state = lazyListState,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.background),
-//                        .nestedScroll(nestedScrollConnection),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    contentPadding = PaddingValues(
-                        bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 60.dp
+                item {
+                    CalendarSection(
+                        currentWeekIndex = uiState.currentWeekIndex,
+                        weeks = uiState.weeks,
+                        onDateSelected = viewModel::onDateSelected,
+                        onWeekChanged = viewModel::onWeekChanged
                     )
-                ) {
+                }
+                item {
+                    CaloriesSection(uiState = uiState)
+                }
+
+                Log.d("AI", "${uiState.isAiAccessAllowed}")
+                if (!uiState.isAiAccessAllowed) {
                     item {
-                        CalendarSection(
-                            currentWeekIndex = uiState.currentWeekIndex,
-                            weeks = uiState.weeks,
-                            onDateSelected = viewModel::onDateSelected,
-                            onWeekChanged = viewModel::onWeekChanged
+                        AiAccessBlockedSection(
+                            onSubscribeClick = {
+                                // пока ничего
+                            }
                         )
                     }
-                    item {
-                        CaloriesSection(uiState = uiState)
-                    }
+                }
 
-                    Log.d("AI", "${uiState.isAiAccessAllowed}")
-                    if (!uiState.isAiAccessAllowed) {
-                        item {
-                            AiAccessBlockedSection(
-                                onSubscribeClick = {
-                                    // пока ничего
-                                }
-                            )
+                item {
+                    TodayMealsSection(
+                        meals = uiState.mealsToday,
+                        selectedMealIds = uiState.selectedMealIds,
+                        onDetailClick = onNavigateToMacroDetail,
+                        onMealClick = viewModel::onMealClick,
+                        onMealLongClick = viewModel::onMealLongClick,
+                        onDeleteClick = viewModel::deleteSelected,
+                        onNavigateToMealDetail = onNavigateToMealDetail
+                    )
+                }
+            }
+
+            if (showAddFoodSheet) {
+                AddMealBottomSheet(
+                    isAiAccessAllowed = uiState.isAiAccessAllowed,
+                    onFavorite = {
+                        showAddFoodSheet = false
+                        onNavigateToAddFavoriteMeal()
+                    },
+                    onManual = {
+                        showAddFoodSheet = false
+                        onNavigateToManualAddMeal()
+                    },
+                    onAiDescription = {
+                        if (uiState.isAiAccessAllowed) {
+                            showAddFoodSheet = false
+                            onNavigateToAiMealDescription()
                         }
-                    }
-
-                    item {
-                        TodayMealsSection(
-                            meals = uiState.mealsToday,
-                            selectedMealIds = uiState.selectedMealIds,
-                            onDetailClick = onNavigateToMacroDetail,
-                            onMealClick = viewModel::onMealClick,
-                            onMealLongClick = viewModel::onMealLongClick,
-                            onDeleteClick = viewModel::deleteSelected,
-                            onNavigateToMealDetail = onNavigateToMealDetail
-                        )
-                    }
-                }
-
-//                AnimatedVisibility(
-//                    visible = true,
-//                    modifier = Modifier
-//                        .align(Alignment.BottomEnd)
-//                        .padding(bottom = 60.dp, end = 12.dp)
-//                        .navigationBarsPadding()
-//                        .onGloballyPositioned {
-//                            fabHeight = it.size.height.toFloat()
-//                        }
-//                        .graphicsLayer {
-//                            translationY = fabOffsetY
-//                        }
-//                ) {
-                    FloatingActionButton(
-                        icon = painterResource(R.drawable.ic_add),
-                        contentDescription = stringResource(R.string.home_add_meal),
-                        onClick = { showAddFoodSheet = true },
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .padding(bottom = 40.dp, end = 12.dp)
-                            .navigationBarsPadding()
-                    )
-//                }
-
-                if (showAddFoodSheet) {
-                    AddMealBottomSheet(
-                        isAiAccessAllowed = uiState.isAiAccessAllowed,
-                        onFavorite = {
+                    },
+                    onCamera = {
+                        if (uiState.isAiAccessAllowed) {
+                            viewModel.onRequestCameraPermission()
                             showAddFoodSheet = false
-                            onNavigateToAddFavoriteMeal()
-                        },
-                        onManual = {
+                        }
+                    },
+                    onGallery = {
+                        if (uiState.isAiAccessAllowed) {
+                            viewModel.onAddPhotoFromGallery()
                             showAddFoodSheet = false
-                            onNavigateToManualAddMeal()
-                        },
-                        onAiDescription = {
-                            if (uiState.isAiAccessAllowed) {
-                                showAddFoodSheet = false
-                                onNavigateToAiMealDescription()
-                            }
-                        },
-                        onCamera = {
-                            if (uiState.isAiAccessAllowed) {
-                                viewModel.onRequestCameraPermission()
-                                showAddFoodSheet = false
-                            }
-                        },
-                        onGallery = {
-                            if (uiState.isAiAccessAllowed) {
-                                viewModel.onAddPhotoFromGallery()
-                                showAddFoodSheet = false
-                            }
-                        },
-                        onDismiss = { showAddFoodSheet = false }
-                    )
-                }
+                        }
+                    },
+                    onDismiss = { showAddFoodSheet = false }
+                )
             }
         }
     }

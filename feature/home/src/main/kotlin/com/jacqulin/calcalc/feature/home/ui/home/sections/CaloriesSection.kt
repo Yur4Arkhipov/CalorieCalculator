@@ -189,24 +189,18 @@ private fun MacroCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            val remaining = goal - current
-
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    text = "$current",
+                    text = stringResource(R.string.g_amount, current),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = color
                 )
                 Text(
-                    text = if (remaining >= 0) {
-                        stringResource(id = R.string.g_left, remaining)
-                    } else {
-                        stringResource(id = R.string.g_over, -remaining)
-                    },
+                    text = stringResource(R.string.g_of, goal),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                 )
