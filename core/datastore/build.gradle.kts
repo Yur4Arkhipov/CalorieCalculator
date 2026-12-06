@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -30,5 +31,13 @@ dependencies {
     ksp(libs.hilt.android.compiler)
 
     // Datastore preferences
-    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.datastore)
+    implementation(libs.datastore.preferences)
+    implementation(libs.datastore.tink)
+
+    // Tink
+    implementation(libs.tink.android)
+
+    // Serialization
+    implementation(libs.kotlinx.serialization.json)
 }

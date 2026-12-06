@@ -50,8 +50,8 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
 
-    //Datastore
-    implementation(libs.androidx.datastore.preferences)
+    // Datastore (TODO: need remove)
+    implementation(libs.datastore.preferences)
 
     // Room
     implementation(libs.room.runtime)
