@@ -11,16 +11,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -30,6 +31,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
+import com.jacqulin.calcalc.feature.profile.model.AiSettingsEffect
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsEvent
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsUiState
 import com.jacqulin.calcalc.feature.profile.ui.ai.AiApiConfigurationCard
@@ -45,15 +47,23 @@ fun AiSettingsScreen(
     viewModel: AiSettingsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) {
+        viewModel.effects.collect { effect ->
+            when (effect) {
+                is AiSettingsEffect.ShowSnackbar ->  {
+//                    snackbarHostState.showSnackbar(
+//                        message = effect.message
+//                    )
+                }
+                is AiSettingsEffect.NavigateToBack -> onBackClick()
+            }
+        }
+    }
+
     AiSettingsScreenContent(
         uiState = uiState,
         onEvent = viewModel::onEvent,
-        onBackClick = onBackClick,
-        onProviderSelected = viewModel::onProviderSelected,
-        onApiTokenChanged = viewModel::onApiTokenChanged,
-        onTokenVisibilityChanged = viewModel::onTokenVisibilityChanged,
-        onBaseUrlChanged = viewModel::onBaseUrlChanged,
-        onCheckConnection = viewModel::checkConnection
     )
 }
 
@@ -61,15 +71,10 @@ fun AiSettingsScreen(
 fun AiSettingsScreenContent(
     uiState: AiSettingsUiState,
     onEvent: (AiSettingsEvent) -> Unit,
-    onBackClick: () -> Unit,
-    onProviderSelected: (AiApiProvider) -> Unit,
-    onApiTokenChanged: (String) -> Unit,
-    onTokenVisibilityChanged: () -> Unit,
-    onBaseUrlChanged: (String) -> Unit,
-    onCheckConnection: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val focusManager = LocalFocusManager.current
+
     Scaffold(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.background
@@ -89,11 +94,11 @@ fun AiSettingsScreenContent(
                 }
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 12.dp, vertical = 12.dp),
+                .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             AiSettingsHeader {
-                onBackClick()
+                onEvent(AiSettingsEvent.OnBackClicked)
             }
 
             AiConnectionStatusCard(isConnected = uiState.isConnected)
@@ -113,14 +118,24 @@ fun AiSettingsScreenContent(
                 apiToken = uiState.apiToken,
                 isTokenVisible = uiState.isTokenVisible,
                 baseUrl = uiState.baseUrl,
-                onProviderSelected = onProviderSelected,
-                onApiTokenChanged = onApiTokenChanged,
-                onTokenVisibilityChanged = onTokenVisibilityChanged,
-                onBaseUrlChanged = onBaseUrlChanged
+                onProviderSelected = { provider ->
+                    onEvent(AiSettingsEvent.OnProviderSelected(provider))
+                },
+                onApiTokenChanged = { token ->
+                    onEvent(AiSettingsEvent.OnApiTokenChanged(token))
+                },
+                onTokenVisibilityChanged = {
+                    onEvent(AiSettingsEvent.OnTokenVisibilityChanged)
+                },
+                onBaseUrlChanged = { baseUrl ->
+                    onEvent(AiSettingsEvent.OnBaseUrlChanged(baseUrl))
+                }
             )
 
             Button(
-                onClick = onCheckConnection,
+                onClick = {
+                    onEvent(AiSettingsEvent.OnCheckConnection)
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
@@ -159,12 +174,6 @@ private fun AiSettingsScreenContentPreview() {
         AiSettingsScreenContent(
             uiState = AiSettingsUiState(),
             onEvent = {},
-            onBackClick = {},
-            onProviderSelected = {},
-            onApiTokenChanged = {},
-            onTokenVisibilityChanged = {},
-            onBaseUrlChanged = {},
-            onCheckConnection = {}
         )
     }
 }

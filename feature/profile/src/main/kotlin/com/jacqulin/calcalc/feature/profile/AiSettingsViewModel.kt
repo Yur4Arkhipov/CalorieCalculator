@@ -4,20 +4,22 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jacqulin.calcalc.core.domain.usecase.settings.DismissAiSettingsHintUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.IsAiSettingsHintDismissedUseCase
+import com.jacqulin.calcalc.feature.profile.model.AiSettingsEffect
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsEvent
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsUiState
-import com.jacqulin.calcalc.feature.profile.model.ProfileEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
-import java.net.HttpURLConnection
-import java.net.URL
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.net.HttpURLConnection
+import java.net.URL
 
 enum class AiApiProvider {
     OPENAI,
@@ -44,13 +46,16 @@ class AiSettingsViewModel @Inject constructor(
     isAiSettingsHintDismissedUseCase: IsAiSettingsHintDismissedUseCase,
     private val dismissAiSettingsHintUseCase: DismissAiSettingsHintUseCase
 ) : ViewModel() {
-    private val mutableUiState = MutableStateFlow(AiSettingsUiState())
-    val uiState: StateFlow<AiSettingsUiState> = mutableUiState.asStateFlow()
+    private val _uiState = MutableStateFlow(AiSettingsUiState())
+    val uiState: StateFlow<AiSettingsUiState> = _uiState.asStateFlow()
+
+    private val _effects = Channel<AiSettingsEffect>(Channel.BUFFERED)
+    val effects = _effects.receiveAsFlow()
 
     init {
         viewModelScope.launch {
             val isDismissed = isAiSettingsHintDismissedUseCase()
-            mutableUiState.update {
+            _uiState.update {
                 it.copy(isHintVisible = !isDismissed)
             }
         }
@@ -58,43 +63,63 @@ class AiSettingsViewModel @Inject constructor(
 
     fun onEvent(event: AiSettingsEvent) {
         when (event) {
-            AiSettingsEvent.DismissHint -> {
-                mutableUiState.update {
-                    it.copy(isHintVisible = false)
-                }
-                viewModelScope.launch {
-                    dismissAiSettingsHintUseCase()
-                }
-            }
+            AiSettingsEvent.DismissHint -> dismissHint()
+            
+            is AiSettingsEvent.OnProviderSelected -> selectProvider(event.provider)
+
+            AiSettingsEvent.OnBackClicked -> onBackClicked()
+
+            is AiSettingsEvent.OnApiTokenChanged -> onApiTokenChanged(event.token)
+
+            AiSettingsEvent.OnTokenVisibilityChanged -> onTokenVisibilityChanged()
+
+            is AiSettingsEvent.OnBaseUrlChanged -> onBaseUrlChanged(event.baseUrl)
+
+            AiSettingsEvent.OnCheckConnection -> checkConnection()
         }
     }
 
-    fun onProviderSelected(provider: AiApiProvider) {
-        mutableUiState.update {
+    private fun dismissHint() {
+        _uiState.update {
+            it.copy(isHintVisible = false)
+        }
+        viewModelScope.launch {
+            dismissAiSettingsHintUseCase()
+        }
+    }
+
+    private fun onBackClicked() {
+        viewModelScope.launch {
+            _effects.send(AiSettingsEffect.NavigateToBack)
+        }
+    }
+
+    private fun selectProvider(provider: AiApiProvider) {
+        _uiState.update {
             it.copy(provider = provider, connectionResult = AiConnectionResult.NotChecked)
         }
     }
 
-    fun onApiTokenChanged(token: String) {
-        mutableUiState.update {
+    private fun onApiTokenChanged(token: String) {
+        _uiState.update {
             it.copy(apiToken = token, connectionResult = AiConnectionResult.NotChecked)
         }
     }
 
-    fun onTokenVisibilityChanged() {
-        mutableUiState.update { it.copy(isTokenVisible = !it.isTokenVisible) }
+    private fun onTokenVisibilityChanged() {
+        _uiState.update { it.copy(isTokenVisible = !it.isTokenVisible) }
     }
 
-    fun onBaseUrlChanged(baseUrl: String) {
-        mutableUiState.update {
+    private fun onBaseUrlChanged(baseUrl: String) {
+        _uiState.update {
             it.copy(baseUrl = baseUrl, connectionResult = AiConnectionResult.NotChecked)
         }
     }
 
-    fun checkConnection() {
-        val current = mutableUiState.value
+    private fun checkConnection() {
+        val current = _uiState.value
         if (current.apiToken.isBlank()) {
-            mutableUiState.update {
+            _uiState.update {
                 it.copy(connectionResult = AiConnectionResult.Failure(AiConnectionFailure.MissingToken))
             }
             return
@@ -105,18 +130,18 @@ class AiSettingsViewModel @Inject constructor(
             AiApiProvider.COMPATIBLE -> current.baseUrl.trim().trimEnd('/')
         }
         if (!endpoint.startsWith("https://", ignoreCase = true)) {
-            mutableUiState.update {
+            _uiState.update {
                 it.copy(connectionResult = AiConnectionResult.Failure(AiConnectionFailure.InvalidEndpoint))
             }
             return
         }
 
-        mutableUiState.update { it.copy(connectionResult = AiConnectionResult.Checking) }
+        _uiState.update { it.copy(connectionResult = AiConnectionResult.Checking) }
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
                 requestModels(endpoint, current.apiToken.trim())
             }
-            mutableUiState.update { it.copy(connectionResult = result) }
+            _uiState.update { it.copy(connectionResult = result) }
         }
     }
 
