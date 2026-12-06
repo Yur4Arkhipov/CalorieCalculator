@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -67,73 +66,69 @@ fun StatisticsScreen(
                 end = paddingValues.calculateEndPadding(LocalLayoutDirection.current) + 12.dp
             )
         ) {
-            if (uiState.isLoading) {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
-            } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(
-                        bottom = FloatingBottomBarScrollPadding
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    item {
-                        if (uiState.isSelectionMode) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.selected_count, uiState.selectedCount),
-                                    style = MaterialTheme.typography.titleLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onBackground,
-                                )
-                                Box(
-                                    modifier = Modifier
-                                        .height(28.dp)
-                                        .widthIn(min = 80.dp)
-                                        .clip(RoundedCornerShape(32.dp))
-                                        .background(SelectedToRemoveLightRed)
-                                        .clickable(onClick = viewModel::deleteSelected),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.Center,
-                                        modifier = Modifier.padding(horizontal = 12.dp)
-                                    ) {
-                                        Icon(
-                                            painter = painterResource(R.drawable.ic_cancel),
-                                            contentDescription = stringResource(R.string.favorites_remove),
-                                            tint = White,
-                                            modifier = Modifier.height(12.dp)
-                                        )
-                                    }
-                                }
-                            }
-                        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(
+                    bottom = FloatingBottomBarScrollPadding
+                ),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                item {
+                    if (uiState.isSelectionMode) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             Text(
-                                text = stringResource(R.string.favorites_title),
+                                text = stringResource(R.string.selected_count, uiState.selectedCount),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onBackground,
-                                modifier = Modifier.padding(16.dp)
                             )
+                            Box(
+                                modifier = Modifier
+                                    .height(28.dp)
+                                    .widthIn(min = 80.dp)
+                                    .clip(RoundedCornerShape(32.dp))
+                                    .background(SelectedToRemoveLightRed)
+                                    .clickable(onClick = viewModel::deleteSelected),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center,
+                                    modifier = Modifier.padding(horizontal = 12.dp)
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_cancel),
+                                        contentDescription = stringResource(R.string.favorites_remove),
+                                        tint = White,
+                                        modifier = Modifier.height(12.dp)
+                                    )
+                                }
+                            }
                         }
-                    }
-                    items(uiState.meals) { meal ->
-                        MealCard(
-                            meal = meal,
-                            isSelectionEnabled = true,
-                            isSelected = meal.id in uiState.selectedMealIds,
-                            onClick = { viewModel.onMealClick(meal) },
-                            onLongClick = { viewModel.onMealLongClick(meal) }
+                    } else {
+                        Text(
+                            text = stringResource(R.string.favorites_title),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.padding(12.dp)
                         )
                     }
+                }
+                items(uiState.meals) { meal ->
+                    MealCard(
+                        meal = meal,
+                        isSelectionEnabled = true,
+                        isSelected = meal.id in uiState.selectedMealIds,
+                        onClick = { viewModel.onMealClick(meal) },
+                        onLongClick = { viewModel.onMealLongClick(meal) }
+                    )
                 }
             }
         }

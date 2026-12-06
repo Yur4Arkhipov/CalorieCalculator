@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -17,7 +16,6 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.tooling.preview.Preview
@@ -74,39 +72,35 @@ fun ProfileScreenContent(
                 end = paddingValues.calculateEndPadding(LocalLayoutDirection.current) + 12.dp
             )
         ) {
-            if (uiState.isLoading) {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
-            } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(
-                        bottom = FloatingBottomBarScrollPadding
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                    overscrollEffect = null
-                ) {
-                    item {
-                        ProfileStatsCard(
-                            profile = uiState.userProfile,
-                            onEditClick = { onEvent(ProfileEvent.OpenParamsSheet) }
-                        )
-                    }
-                    item {
-                        NutriGoalsCard(
-                            profile = uiState.userProfile,
-                            onEditClick = { onEvent(ProfileEvent.OpenMacrosSheet) },
-                            isHintDismissed = uiState.isMacrosHintDismissed,
-                            onDismissHint = { onEvent(ProfileEvent.DismissMacrosHint) }
-                        )
-                    }
-                    item {
-                        SettingsCard(
-                            selectedLanguage = uiState.lang,
-                            onLanguageSelected = { language ->
-                                onEvent(ProfileEvent.OnLanguageSelected(language))
-                            }
-                        )
-                    }
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(
+                    bottom = FloatingBottomBarScrollPadding
+                ),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                overscrollEffect = null
+            ) {
+                item {
+                    ProfileStatsCard(
+                        profile = uiState.userProfile,
+                        onEditClick = { onEvent(ProfileEvent.OpenParamsSheet) }
+                    )
+                }
+                item {
+                    NutriGoalsCard(
+                        profile = uiState.userProfile,
+                        onEditClick = { onEvent(ProfileEvent.OpenMacrosSheet) },
+                        isHintDismissed = uiState.isMacrosHintDismissed,
+                        onDismissHint = { onEvent(ProfileEvent.DismissMacrosHint) }
+                    )
+                }
+                item {
+                    SettingsCard(
+                        selectedLanguage = uiState.lang,
+                        onLanguageSelected = { language ->
+                            onEvent(ProfileEvent.OnLanguageSelected(language))
+                        }
+                    )
                 }
             }
         }
