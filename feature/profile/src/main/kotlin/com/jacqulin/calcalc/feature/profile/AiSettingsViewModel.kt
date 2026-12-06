@@ -59,7 +59,7 @@ class AiSettingsViewModel @Inject constructor(
 
             is AiSettingsEvent.OnBaseUrlChanged -> onBaseUrlChanged(event.baseUrl)
 
-            is AiSettingsEvent.OnSaveTokens -> saveTokens()
+            is AiSettingsEvent.OnSaveTokens -> saveYandexTokens()
         }
     }
 
@@ -98,25 +98,25 @@ class AiSettingsViewModel @Inject constructor(
         }
     }
 
-    private fun saveTokens() {
-        val current = _uiState.value
-        if (current.apiToken.isBlank() || current.baseUrl.isBlank()) {
+    private fun saveYandexTokens() {
+        val state = _uiState.value
+        if (state.apiToken.isBlank()) {
             return
         }
 
         viewModelScope.launch {
-            val aiData = AiData(current.apiToken, current.baseUrl)
+            val aiData = AiData(state.apiToken, state.baseUrl)
             val result = withContext(Dispatchers.IO) {
                 saveAiTokensUseCase(aiData)
             }
 
             when (result) {
                 is Result.Success -> {
-                    _uiState.update { state ->
-                        state.copy(
-                            isTokensSaved = state.isTokensSaved
-                        )
+                    _uiState.update {
+                        it.copy(areTokensSaved = true)
                     }
+
+                    _effects.send(AiSettingsEffect.ShowSnackbar("Tokens successfully saved"))
                 }
 
                 is Result.Error -> {

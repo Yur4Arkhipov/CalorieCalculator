@@ -16,7 +16,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
-import com.jacqulin.calcalc.feature.profile.AiApiProvider
+import com.jacqulin.taskmanager.core.model.AiApiProvider
 
 @Composable
 fun AiApiConfigurationCard(
@@ -75,7 +75,7 @@ fun AiApiConfigurationCard(
                 )
             }
 
-            if (provider == AiApiProvider.COMPATIBLE) {
+            if (provider == AiApiProvider.OPENAI_COMPATIBLE) {
                 Text(
                     text = stringResource(R.string.ai_base_url),
                     modifier = modifier,
@@ -97,7 +97,7 @@ fun AiApiConfigurationCard(
 private fun AiApiConfigurationCardPreview() {
     CalorieCalculatorTheme {
         AiApiConfigurationCard(
-            provider = AiApiProvider.COMPATIBLE,
+            provider = AiApiProvider.OPENAI_COMPATIBLE,
             apiToken = "sk-example-token",
             isTokenVisible = false,
             baseUrl = "",

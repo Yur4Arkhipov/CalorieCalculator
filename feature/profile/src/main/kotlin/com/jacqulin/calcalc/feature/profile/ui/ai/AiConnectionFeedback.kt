@@ -1,3 +1,4 @@
+/*
 package com.jacqulin.calcalc.feature.profile.ui.ai
 
 import androidx.compose.foundation.layout.Column
@@ -21,8 +22,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
-import com.jacqulin.calcalc.feature.profile.AiConnectionFailure
-import com.jacqulin.calcalc.feature.profile.AiConnectionResult
 
 @Composable
 fun AiConnectionFeedback(
@@ -48,6 +47,7 @@ fun AiConnectionFeedback(
                 AiConnectionFailure.InvalidToken -> R.string.ai_error_invalid_token
                 AiConnectionFailure.ServerError -> R.string.ai_error_server
                 AiConnectionFailure.NetworkError -> R.string.ai_error_network
+                AiConnectionFailure.SaveError -> R.string.ai_error_save_token
             }
 
             Card(
@@ -104,3 +104,4 @@ private fun AiConnectionErrorPreview() {
         )
     }
 }
+*/

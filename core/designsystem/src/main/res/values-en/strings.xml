@@ -251,7 +251,7 @@
     <string name="ai_status_not_connected">Not connected</string>
     <string name="ai_status_not_connected_desc">Choose a provider and add an API token.</string>
     <string name="ai_provider">Provider</string>
-    <string name="ai_provider_openai">OpenAI</string>
+    <string name="ai_provider_yandex">Yandex</string>
     <string name="ai_provider_compatible">OpenAI-compatible</string>
     <string name="ai_api_token">API token</string>
     <string name="ai_show_token">Show token</string>
@@ -278,5 +278,6 @@
     <string name="ai_screen_title">Connect AI</string>
     <string name="ai_hint_title">Choose a model that supports images</string>
     <string name="ai_hint_message">To recognize food from photos, use a multimodal vision model that accepts image input. Text-only models can process text prompts only.</string>
+    <string name="ai_save_tokens">Save</string>
 
 </resources>

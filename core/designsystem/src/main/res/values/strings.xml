@@ -253,7 +253,7 @@
     <string name="ai_status_not_connected">Не подключено</string>
     <string name="ai_status_not_connected_desc">Укажите провайдера и API-токен.</string>
     <string name="ai_provider">Провайдер</string>
-    <string name="ai_provider_openai">OpenAI</string>
+    <string name="ai_provider_yandex">Yandex</string>
     <string name="ai_provider_compatible">Совместимый API</string>
     <string name="ai_api_token">API-токен</string>
     <string name="ai_show_token">Показать токен</string>
@@ -280,5 +280,6 @@
     <string name="ai_screen_title">Подключение ИИ</string>
     <string name="ai_hint_title">Выберите модель с поддержкой изображений</string>
     <string name="ai_hint_message">Для распознавания еды по фото нужна мультимодальная vision-модель, которая принимает изображения. Обычная текстовая модель сможет обрабатывать только текстовые запросы.</string>
+    <string name="ai_save_tokens">Сохранить</string>
 
 </resources>

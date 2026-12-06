@@ -8,5 +8,7 @@ data class AiSettingsUiState(
     val baseUrl: String = "",
     val isTokenVisible: Boolean = false,
     val isHintVisible: Boolean = false,
-    val isTokensSaved: Boolean = false,
-)
+    val areTokensSaved: Boolean = false,
+) {
+    fun isYandexTokensSavingAllowed() = apiToken.isNotBlank()
+}

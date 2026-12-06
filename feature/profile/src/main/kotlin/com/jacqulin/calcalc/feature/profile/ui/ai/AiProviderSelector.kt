@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
-import com.jacqulin.calcalc.feature.profile.AiApiProvider
+import com.jacqulin.taskmanager.core.model.AiApiProvider
 
 @Composable
 fun AiProviderSelector(
@@ -37,15 +37,16 @@ fun AiProviderSelector(
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             ProviderOption(
-                label = stringResource(R.string.ai_provider_openai),
-                selected = selectedProvider == AiApiProvider.OPENAI,
-                onClick = { onProviderSelected(AiApiProvider.OPENAI) },
+                label = stringResource(R.string.ai_provider_yandex),
+                selected = selectedProvider == AiApiProvider.YANDEX,
+                onClick = { onProviderSelected(AiApiProvider.YANDEX) },
                 modifier = Modifier.weight(1f)
             )
             ProviderOption(
                 label = stringResource(R.string.ai_provider_compatible),
-                selected = selectedProvider == AiApiProvider.COMPATIBLE,
-                onClick = { onProviderSelected(AiApiProvider.COMPATIBLE) },
+                selected = selectedProvider == AiApiProvider.OPENAI_COMPATIBLE,
+                onClick = { onProviderSelected(AiApiProvider.OPENAI_COMPATIBLE) },
+                enabled = false,
                 modifier = Modifier.weight(1f)
             )
         }
@@ -57,23 +58,42 @@ private fun ProviderOption(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     Surface(
         modifier = modifier
             .clip(RoundedCornerShape(11.dp))
-            .clickable(onClick = onClick),
+            .clickable(
+                enabled = enabled,
+                onClick = onClick
+            ),
         shape = RoundedCornerShape(11.dp),
-        color = if (selected) MaterialTheme.colorScheme.surface
-            else MaterialTheme.colorScheme.surfaceVariant
+        color = when {
+            !enabled -> MaterialTheme.colorScheme.surfaceVariant
+            selected -> MaterialTheme.colorScheme.surface
+            else -> MaterialTheme.colorScheme.surfaceVariant
+        }
     ) {
         Text(
             text = label,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 11.dp),
+            modifier = Modifier.padding(
+                horizontal = 8.dp,
+                vertical = 11.dp
+            ),
             style = MaterialTheme.typography.labelMedium,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-            color = if (selected) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.onSurfaceVariant,
+            fontWeight = if (selected) {
+                FontWeight.SemiBold
+            } else {
+                FontWeight.Normal
+            },
+            color = if (!enabled) {
+                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+            } else if (selected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
             textAlign = TextAlign.Center
         )
     }
@@ -84,7 +104,7 @@ private fun ProviderOption(
 private fun AiProviderSelectorPreview() {
     CalorieCalculatorTheme {
         AiProviderSelector(
-            selectedProvider = AiApiProvider.COMPATIBLE,
+            selectedProvider = AiApiProvider.OPENAI_COMPATIBLE,
             onProviderSelected = {}
         )
     }
