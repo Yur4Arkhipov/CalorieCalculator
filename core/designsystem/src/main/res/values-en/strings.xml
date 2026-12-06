@@ -248,4 +248,32 @@
     <string name="language_russian">Russian</string>
     <string name="language_english">English</string>
 
+    <string name="ai_status_not_connected">Not connected</string>
+    <string name="ai_status_not_connected_desc">Choose a provider and add an API token.</string>
+    <string name="ai_provider">Provider</string>
+    <string name="ai_provider_openai">OpenAI</string>
+    <string name="ai_provider_compatible">OpenAI-compatible</string>
+    <string name="ai_api_token">API token</string>
+    <string name="ai_show_token">Show token</string>
+    <string name="ai_hide_token">Hide token</string>
+    <string name="ai_token_security_hint">Your token is stored securely on this device. Do not share it.</string>
+    <string name="ai_base_url">Server address</string>
+    <string name="ai_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="ai_check_connection">Check connection</string>
+    <string name="ai_checking_connection">Checking connection…</string>
+    <string name="ai_status_connected">Connected</string>
+    <string name="ai_status_connected_desc">API token is saved and ready to use</string>
+    <string name="ai_connection_success">Connection successful. The API is responding.</string>
+    <string name="ai_connection_error_title">Could not connect</string>
+    <string name="ai_error_missing_token">Enter an API token.</string>
+    <string name="ai_error_invalid_endpoint">Enter a valid HTTPS API address.</string>
+    <string name="ai_error_invalid_token">The token is invalid or does not have access.</string>
+    <string name="ai_error_server">The API server returned an error. Try again later.</string>
+    <string name="ai_error_network">Could not reach the server. Check your internet and address.</string>
+    <string name="ai_ready_title">You can now</string>
+    <string name="ai_photo_feature">Recognize food</string>
+    <string name="ai_photo_feature_desc">From a photo</string>
+    <string name="ai_text_feature">Add food from text</string>
+    <string name="ai_text_feature_desc">For example: oatmeal with banana</string>
+    <string name="ai_screen_title">Connect AI</string>
 </resources>

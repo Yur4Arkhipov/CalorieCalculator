@@ -250,4 +250,32 @@
     <string name="language_russian">Русский</string>
     <string name="language_english">Английский</string>
 
+    <string name="ai_status_not_connected">Не подключено</string>
+    <string name="ai_status_not_connected_desc">Укажите провайдера и API-токен.</string>
+    <string name="ai_provider">Провайдер</string>
+    <string name="ai_provider_openai">OpenAI</string>
+    <string name="ai_provider_compatible">Совместимый API</string>
+    <string name="ai_api_token">API-токен</string>
+    <string name="ai_show_token">Показать токен</string>
+    <string name="ai_hide_token">Скрыть токен</string>
+    <string name="ai_token_security_hint">Токен хранится защищённо на устройстве. Не передавайте его другим.</string>
+    <string name="ai_base_url">Адрес сервера</string>
+    <string name="ai_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="ai_check_connection">Проверить подключение</string>
+    <string name="ai_checking_connection">Проверяем подключение…</string>
+    <string name="ai_status_connected">Подключено</string>
+    <string name="ai_status_connected_desc">API-токен сохранён и готов к работе</string>
+    <string name="ai_connection_success">Проверка успешна. ИИ отвечает.</string>
+    <string name="ai_connection_error_title">Не удалось подключиться</string>
+    <string name="ai_error_missing_token">Введите API-токен.</string>
+    <string name="ai_error_invalid_endpoint">Укажите корректный HTTPS-адрес API.</string>
+    <string name="ai_error_invalid_token">Токен недействителен или не имеет доступа.</string>
+    <string name="ai_error_server">Сервер API вернул ошибку. Попробуйте позже.</string>
+    <string name="ai_error_network">Не удалось связаться с сервером. Проверьте интернет и адрес.</string>
+    <string name="ai_ready_title">Теперь можно</string>
+    <string name="ai_photo_feature">Распознать еду</string>
+    <string name="ai_photo_feature_desc">По фотографии</string>
+    <string name="ai_text_feature">Добавить по тексту</string>
+    <string name="ai_text_feature_desc">Например: овсянка с бананом</string>
+    <string name="ai_screen_title">Подключение ИИ</string>
 </resources>

@@ -1,0 +1,91 @@
+package com.jacqulin.calcalc.feature.profile.ui.ai
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.tooling.preview.Preview
+import com.jacqulin.calcalc.core.designsystem.R
+import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
+import com.jacqulin.calcalc.feature.profile.AiApiProvider
+
+@Composable
+fun AiProviderSelector(
+    selectedProvider: AiApiProvider,
+    onProviderSelected: (AiApiProvider) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant
+    ) {
+        Row(
+            modifier = Modifier.padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            ProviderOption(
+                label = stringResource(R.string.ai_provider_openai),
+                selected = selectedProvider == AiApiProvider.OPENAI,
+                onClick = { onProviderSelected(AiApiProvider.OPENAI) },
+                modifier = Modifier.weight(1f)
+            )
+            ProviderOption(
+                label = stringResource(R.string.ai_provider_compatible),
+                selected = selectedProvider == AiApiProvider.COMPATIBLE,
+                onClick = { onProviderSelected(AiApiProvider.COMPATIBLE) },
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun ProviderOption(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        modifier = modifier
+            .clip(RoundedCornerShape(11.dp))
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(11.dp),
+        color = if (selected) MaterialTheme.colorScheme.surface
+            else MaterialTheme.colorScheme.surfaceVariant
+    ) {
+        Text(
+            text = label,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 11.dp),
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            color = if (selected) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AiProviderSelectorPreview() {
+    CalorieCalculatorTheme {
+        AiProviderSelector(
+            selectedProvider = AiApiProvider.COMPATIBLE,
+            onProviderSelected = {}
+        )
+    }
+}
