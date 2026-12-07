@@ -16,10 +16,12 @@ import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -162,7 +164,7 @@ fun AiSettingsScreenContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
-            enabled = uiState.isYandexTokensSavingAllowed(),
+            enabled = !uiState.isUpdatingTokens && uiState.isYandexTokensSavingAllowed(),
             shape = RoundedCornerShape(14.dp)
         ) {
             Text(
@@ -175,6 +177,17 @@ fun AiSettingsScreenContent(
 
         if (uiState.areTokensSaved) {
             AiRecognitionOptionsCard()
+
+            TextButton(
+                onClick = { onEvent(AiSettingsEvent.OnClearTokens) },
+                enabled = !uiState.isUpdatingTokens,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            ) {
+                Text(
+                    text = stringResource(R.string.ai_clear_tokens),
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
         }
     }
 }

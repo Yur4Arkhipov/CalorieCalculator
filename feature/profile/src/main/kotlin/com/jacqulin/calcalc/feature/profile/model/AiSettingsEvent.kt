@@ -3,6 +3,7 @@ package com.jacqulin.calcalc.feature.profile.model
 import com.jacqulin.taskmanager.core.model.AiApiProvider
 
 sealed interface AiSettingsEvent {
+    data object OnClearTokens : AiSettingsEvent
 
     data object DismissHint : AiSettingsEvent
 

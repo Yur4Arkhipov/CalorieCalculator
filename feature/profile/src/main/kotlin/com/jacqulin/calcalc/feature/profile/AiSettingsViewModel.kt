@@ -2,6 +2,9 @@ package com.jacqulin.calcalc.feature.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.jacqulin.calcalc.core.domain.usecase.settings.ClearAiTokensUseCase
+import com.jacqulin.calcalc.core.util.errors.ErrorHandler
+import kotlinx.coroutines.CancellationException
 import com.jacqulin.calcalc.core.domain.usecase.settings.CheckAiTokensSavedUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.DismissAiSettingsHintUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.IsAiSettingsHintDismissedUseCase
@@ -30,7 +33,8 @@ class AiSettingsViewModel @Inject constructor(
     private val isAiSettingsHintDismissedUseCase: IsAiSettingsHintDismissedUseCase,
     private val dismissAiSettingsHintUseCase: DismissAiSettingsHintUseCase,
     private val saveAiTokensUseCase: SaveAiTokensUseCase,
-    private val checkAiTokensSavedUseCase: CheckAiTokensSavedUseCase
+    private val checkAiTokensSavedUseCase: CheckAiTokensSavedUseCase,
+    private val clearAiTokensUseCase: ClearAiTokensUseCase
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(AiSettingsUiState())
     val uiState: StateFlow<AiSettingsUiState> = _uiState.asStateFlow()
@@ -65,6 +69,8 @@ class AiSettingsViewModel @Inject constructor(
 
     fun onEvent(event: AiSettingsEvent) {
         when (event) {
+            AiSettingsEvent.OnClearTokens -> clearTokens()
+
             AiSettingsEvent.DismissHint -> dismissHint()
 
             is AiSettingsEvent.OnProviderSelected -> selectProvider(event.provider)
@@ -130,12 +136,39 @@ class AiSettingsViewModel @Inject constructor(
         }
     }
 
+    private fun clearTokens() {
+        val state = _uiState.value
+        if (!state.areTokensSaved || state.isUpdatingTokens) return
+        _uiState.update { it.copy(isUpdatingTokens = true) }
+        viewModelScope.launch {
+            try {
+                clearAiTokensUseCase()
+                _uiState.update {
+                    it.copy(
+                        areTokensSaved = false,
+                        apiToken = "",
+                        folderId = "",
+                        isTokenVisible = false,
+                        isFolderIdVisible = false
+                    )
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _effects.send(AiSettingsEffect.ShowSnackbar(ErrorUiMapper.toMessage(ErrorHandler.mapError(e))))
+            } finally {
+                _uiState.update { it.copy(isUpdatingTokens = false) }
+            }
+        }
+    }
+
     private fun saveYandexTokens() {
         val state = _uiState.value
-        if (state.apiToken.isBlank() || state.folderId.isBlank()) {
+        if (state.isUpdatingTokens || state.apiToken.isBlank() || state.folderId.isBlank()) {
             return
         }
 
+        _uiState.update { it.copy(isUpdatingTokens = true) }
         viewModelScope.launch {
             val aiData = AiData(
                 token = state.apiToken,
@@ -144,6 +177,7 @@ class AiSettingsViewModel @Inject constructor(
             val result = withContext(Dispatchers.IO) {
                 saveAiTokensUseCase(aiData)
             }
+            _uiState.update { it.copy(isUpdatingTokens = false) }
 
             when (result) {
                 is Result.Success -> {
