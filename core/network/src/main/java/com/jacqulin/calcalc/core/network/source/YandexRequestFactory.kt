@@ -18,7 +18,7 @@ internal class YandexRequestFactory @Inject constructor() {
                     content = listOf(
                         YandexContentDto(
                             type = "text",
-                            text = YandexPromptProvider.systemInstructions
+                            text = YandexPromptProvider.textSystemInstructions
                         )
                     )
                 ),
