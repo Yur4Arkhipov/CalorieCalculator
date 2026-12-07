@@ -256,7 +256,7 @@
     <string name="ai_api_token">API token</string>
     <string name="ai_show_token">Show token</string>
     <string name="ai_hide_token">Hide token</string>
-    <string name="ai_token_security_hint">Your token is stored securely on this device. Do not share it.</string>
+    <string name="ai_token_security_hint">Your tokens is stored securely on this device. Do not share it.</string>
     <string name="ai_base_url">Server address</string>
     <string name="ai_base_url_placeholder">https://api.example.com/v1</string>
     <string name="ai_check_connection">Check connection</string>

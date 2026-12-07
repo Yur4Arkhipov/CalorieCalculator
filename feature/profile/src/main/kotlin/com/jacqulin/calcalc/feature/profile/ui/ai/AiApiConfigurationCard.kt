@@ -107,12 +107,6 @@ fun AiApiConfigurationCard(
                     onValueChange = onApiTokenChanged,
                     onVisibilityChange = onTokenVisibilityChanged
                 )
-
-                Text(
-                    text = stringResource(R.string.ai_token_security_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
             }
 
             if (provider == AiApiProvider.YANDEX) {
@@ -129,6 +123,12 @@ fun AiApiConfigurationCard(
                     isToken = false,
                     onValueChange = onFolderIdChanged,
                     onVisibilityChange = onFolderIdVisibilityChanged
+                )
+
+                Text(
+                    text = stringResource(R.string.ai_token_security_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             } else if (provider == AiApiProvider.OPENAI_COMPATIBLE) {
                 Text(

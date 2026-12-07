@@ -258,7 +258,7 @@
     <string name="ai_api_token">API-токен</string>
     <string name="ai_show_token">Показать токен</string>
     <string name="ai_hide_token">Скрыть токен</string>
-    <string name="ai_token_security_hint">Токен хранится защищённо на устройстве. Не передавайте его другим.</string>
+    <string name="ai_token_security_hint">Токены хранится защищённо на устройстве. Не передавайте его другим.</string>
     <string name="ai_base_url">Адрес сервера</string>
     <string name="ai_base_url_placeholder">https://api.example.com/v1</string>
     <string name="ai_check_connection">Проверить подключение</string>
