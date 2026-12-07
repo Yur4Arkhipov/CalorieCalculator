@@ -3,6 +3,9 @@ package com.jacqulin.calcalc.feature.profile
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jacqulin.calcalc.core.domain.usecase.settings.ClearAiTokensUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.ObserveYandexModelUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.SetYandexModelUseCase
+import kotlinx.coroutines.flow.catch
 import com.jacqulin.calcalc.core.util.errors.ErrorHandler
 import kotlinx.coroutines.CancellationException
 import com.jacqulin.calcalc.core.domain.usecase.settings.CheckAiTokensSavedUseCase
@@ -30,6 +33,8 @@ import kotlinx.coroutines.withContext
 
 @HiltViewModel
 class AiSettingsViewModel @Inject constructor(
+    observeYandexModel: ObserveYandexModelUseCase,
+    private val setYandexModel: SetYandexModelUseCase,
     private val isAiSettingsHintDismissedUseCase: IsAiSettingsHintDismissedUseCase,
     private val dismissAiSettingsHintUseCase: DismissAiSettingsHintUseCase,
     private val saveAiTokensUseCase: SaveAiTokensUseCase,
@@ -43,6 +48,13 @@ class AiSettingsViewModel @Inject constructor(
     val effects = _effects.receiveAsFlow()
 
     init {
+        viewModelScope.launch {
+            observeYandexModel()
+                .catch { error ->
+                    _effects.send(AiSettingsEffect.ShowSnackbar(ErrorUiMapper.toMessage(ErrorHandler.mapError(error))))
+                }
+                .collect { model -> _uiState.update { it.copy(selectedModel = model) } }
+        }
         viewModelScope.launch {
             val isHintDismissed = isAiSettingsHintDismissedUseCase()
             var areTokensSaved = false
@@ -69,6 +81,16 @@ class AiSettingsViewModel @Inject constructor(
 
     fun onEvent(event: AiSettingsEvent) {
         when (event) {
+            is AiSettingsEvent.OnModelSelected -> viewModelScope.launch {
+                try {
+                    setYandexModel(event.model)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    _effects.send(AiSettingsEffect.ShowSnackbar(ErrorUiMapper.toMessage(ErrorHandler.mapError(e))))
+                }
+            }
+
             AiSettingsEvent.OnClearTokens -> clearTokens()
 
             AiSettingsEvent.DismissHint -> dismissHint()

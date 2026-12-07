@@ -50,6 +50,8 @@ import com.jacqulin.calcalc.core.domain.usecase.settings.InitializeAppLanguageUs
 import com.jacqulin.calcalc.core.domain.usecase.settings.IsAiSettingsHintDismissedUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.IsProfileHintDismissedUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.ClearAiTokensUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.ObserveYandexModelUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.SetYandexModelUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.SaveAiTokensUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.SetLanguageUseCase
 import dagger.Module
@@ -189,6 +191,12 @@ object UseCaseModule {
     @Provides
     fun provideSaveAiTokensUseCase(repository: AiTokensRepository): SaveAiTokensUseCase =
         SaveAiTokensUseCaseImpl(repository)
+
+    @Provides
+    fun provideObserveYandexModelUseCase(repository: AiTokensRepository) = ObserveYandexModelUseCase(repository)
+
+    @Provides
+    fun provideSetYandexModelUseCase(repository: AiTokensRepository) = SetYandexModelUseCase(repository)
 
     @Provides
     fun provideClearAiTokensUseCase(repository: AiTokensRepository): ClearAiTokensUseCase =

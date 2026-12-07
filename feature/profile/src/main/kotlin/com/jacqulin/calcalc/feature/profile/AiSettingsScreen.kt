@@ -127,6 +127,8 @@ fun AiSettingsScreenContent(
         }
 
         AiApiConfigurationCard(
+            selectedModel = uiState.selectedModel,
+            onModelSelected = { onEvent(AiSettingsEvent.OnModelSelected(it)) },
             provider = uiState.provider,
             apiToken = uiState.apiToken,
             isTokenVisible = uiState.isTokenVisible,

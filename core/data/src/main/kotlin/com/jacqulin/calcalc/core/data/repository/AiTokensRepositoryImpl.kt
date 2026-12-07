@@ -5,6 +5,7 @@ import com.jacqulin.calcalc.core.domain.repository.AiTokensRepository
 import com.jacqulin.calcalc.core.util.Result
 import com.jacqulin.calcalc.core.util.errors.AppError
 import com.jacqulin.taskmanager.core.model.AiData
+import com.jacqulin.taskmanager.core.model.YandexModel
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -12,6 +13,10 @@ import javax.inject.Singleton
 class AiTokensRepositoryImpl @Inject constructor(
     private val aiTokensDataStore: AiTokensDataStore
 ) : AiTokensRepository {
+    override fun observeSelectedModel() = aiTokensDataStore.observeSelectedModel()
+
+    override suspend fun setSelectedModel(model: YandexModel) = aiTokensDataStore.setSelectedModel(model)
+
     override suspend fun getAiTokens(): AiData =
         aiTokensDataStore.getAiTokens()
 

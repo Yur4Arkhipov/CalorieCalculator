@@ -1,6 +1,7 @@
 package com.jacqulin.calcalc.feature.profile.ui.ai
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -33,16 +35,18 @@ fun AiProviderSelector(
         color = MaterialTheme.colorScheme.surfaceVariant
     ) {
         Row(
-            modifier = Modifier.padding(4.dp),
+            modifier = Modifier
+                .selectableGroup()
+                .padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            ProviderOption(
+            AiSelectorOption(
                 label = stringResource(R.string.ai_provider_yandex),
                 selected = selectedProvider == AiApiProvider.YANDEX,
                 onClick = { onProviderSelected(AiApiProvider.YANDEX) },
                 modifier = Modifier.weight(1f)
             )
-            ProviderOption(
+            AiSelectorOption(
                 label = stringResource(R.string.ai_provider_compatible),
                 selected = selectedProvider == AiApiProvider.OPENAI_COMPATIBLE,
                 onClick = { onProviderSelected(AiApiProvider.OPENAI_COMPATIBLE) },
@@ -54,7 +58,7 @@ fun AiProviderSelector(
 }
 
 @Composable
-private fun ProviderOption(
+internal fun AiSelectorOption(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
@@ -64,7 +68,9 @@ private fun ProviderOption(
     Surface(
         modifier = modifier
             .clip(RoundedCornerShape(11.dp))
-            .clickable(
+            .selectable(
+                selected = selected,
+                role = Role.RadioButton,
                 enabled = enabled,
                 onClick = onClick
             ),

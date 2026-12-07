@@ -303,4 +303,5 @@
     <string name="ai_save_changes">Save changes</string>
     <string name="ai_remove_ingredient">Remove ingredient</string>
     <string name="ai_clear_tokens">Delete saved credentials</string>
+    <string name="ai_model">Model</string>
 </resources>

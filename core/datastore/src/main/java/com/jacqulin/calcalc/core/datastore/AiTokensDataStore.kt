@@ -8,6 +8,9 @@ import com.jacqulin.calcalc.core.util.Result
 import com.jacqulin.calcalc.core.util.errors.AppError
 import com.jacqulin.calcalc.core.util.errors.ErrorHandler
 import com.jacqulin.taskmanager.core.model.AiData
+import com.jacqulin.taskmanager.core.model.YandexModel
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
@@ -20,7 +23,7 @@ class AiTokensDataStore @Inject constructor(
     suspend fun saveAiTokens(aiData: AiData): Result<Unit, AppError> {
         return try {
             dataStore.updateData {
-                AiTokens(aiData.token, aiData.folderId)
+                it.copy(token = aiData.token, folderId = aiData.folderId)
             }
             Log.d("TokenDataStore", "Tokens saved successfully")
             Result.Success(Unit)
@@ -33,15 +36,20 @@ class AiTokensDataStore @Inject constructor(
     suspend fun checkAiTokensSaved(): Result<Boolean, AppError> =
         try {
             val areTokensSaved = dataStore.data.first().token.isNotBlank()
-//                dataStore.data.first().url.isNotEmpty()
             Result.Success(areTokensSaved)
         } catch (e: Exception) {
             Result.Error(ErrorHandler.mapError(e))
         }
 
+    fun observeSelectedModel() = dataStore.data.map { it.selectedModel }.distinctUntilChanged()
+
+    suspend fun setSelectedModel(model: YandexModel) {
+        dataStore.updateData { it.copy(selectedModel = model) }
+    }
+
     suspend fun clearAiTokens() {
         dataStore.updateData {
-            AiTokens("", "")
+            it.copy(token = "", folderId = "")
         }
         Log.d("TokenDataStore", "Tokens cleared successfully")
     }
