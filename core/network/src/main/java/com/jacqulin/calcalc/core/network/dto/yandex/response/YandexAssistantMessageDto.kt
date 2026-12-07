@@ -1,12 +1,12 @@
 package com.jacqulin.calcalc.core.network.dto.yandex.response
 
-import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerialName
 
 @Serializable
 data class YandexAssistantMessageDto(
-    @SerializedName("role")
     val role: String,
-    @SerializedName("content")
-    val content: String
+    val content: String? = null,
+    @SerialName("reasoning_content")
+    val reasoningContent: String? = null
 )

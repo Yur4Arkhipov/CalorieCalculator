@@ -14,7 +14,7 @@ abstract class NetworkDataSourceModule {
 
     @Binds
     @Singleton
-    internal abstract fun bindsProfileNetworkDataSource(
+    internal abstract fun bindsYandexNetworkDataSource(
         impl: YandexNetworkDataSourceImpl,
     ): YandexNetworkDataSource
 }

@@ -119,7 +119,7 @@ class HomeViewModel @Inject constructor(
                             .coerceAtLeast(0),
                         isLoading = false,
                         selectedMealIds = selectedIds,
-                        isAiAccessAllowed = false
+                        isAiAccessAllowed = true
                     )
                 }
             }

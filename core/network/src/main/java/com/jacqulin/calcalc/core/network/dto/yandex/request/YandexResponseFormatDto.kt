@@ -1,12 +1,11 @@
 package com.jacqulin.calcalc.core.network.dto.yandex.request
 
-import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerialName
 
-//@Serializable
+@Serializable
 data class YandexResponseFormatDto(
-//    @SerializedName("type")
     val type: String,
-//    @SerializedName("json_schema")
-    val json_schema: YandexJsonSchemaDto? = null
+    @SerialName("json_schema")
+    val jsonSchema: YandexJsonSchemaDto? = null
 )

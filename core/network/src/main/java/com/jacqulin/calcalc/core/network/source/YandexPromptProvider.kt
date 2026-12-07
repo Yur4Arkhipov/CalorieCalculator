@@ -1,5 +1,9 @@
 package com.jacqulin.calcalc.core.network.source
 
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
+
 internal object YandexPromptProvider {
 
     const val MODEL = "gpt://b1gd0h769ghblmknef7n/qwen3.6-35b-a3b/latest"
@@ -79,50 +83,35 @@ internal object YandexPromptProvider {
         }
         """.trimIndent()
 
-    val nutritionSchema = mapOf(
-        "type" to "object",
-        "properties" to mapOf(
-            "name" to mapOf("type" to "string"),
-            "weight" to mapOf("type" to "integer"),
-            "calories" to mapOf("type" to "integer"),
-            "protein" to mapOf("type" to "integer"),
-            "fat" to mapOf("type" to "integer"),
-            "carb" to mapOf("type" to "integer"),
-            "ingredients" to mapOf(
-                "type" to "array",
-                "items" to mapOf(
-                    "type" to "object",
-                    "properties" to mapOf(
-                        "name" to mapOf(
-                            "type" to "string"
-                        ),
-                        "weight" to mapOf(
-                            "type" to "integer"
-                        ),
-                        "calories" to mapOf(
-                            "type" to "integer"
-                        ),
-                        "protein" to mapOf(
-                            "type" to "integer"
-                        ),
-                        "fat" to mapOf(
-                            "type" to "integer"
-                        ),
-                        "carb" to mapOf(
-                            "type" to "integer"
-                        )
-                    ),
-                    "required" to listOf(
-                        "name",
-                        "weight",
-                        "calories",
-                        "protein",
-                        "fat",
-                        "carb"
-                    )
-                )
-            )
-        ),
-        "required" to listOf("name", "weight", "calories", "protein", "fat", "carb", "ingredients")
-    )
+    val nutritionSchema: JsonObject = Json.parseToJsonElement(
+        """
+        {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "weight": { "type": "integer" },
+            "calories": { "type": "integer" },
+            "protein": { "type": "integer" },
+            "fat": { "type": "integer" },
+            "carb": { "type": "integer" },
+            "ingredients": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "weight": { "type": "integer" },
+                  "calories": { "type": "integer" },
+                  "protein": { "type": "integer" },
+                  "fat": { "type": "integer" },
+                  "carb": { "type": "integer" }
+                },
+                "required": ["name", "weight", "calories", "protein", "fat", "carb"]
+              }
+            }
+          },
+          "required": ["name", "weight", "calories", "protein", "fat", "carb", "ingredients"]
+        }
+        """.trimIndent()
+    ).jsonObject
 }

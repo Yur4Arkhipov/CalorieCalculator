@@ -8,8 +8,10 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+import kotlinx.serialization.json.Json
 import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import okhttp3.MediaType.Companion.toMediaType
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
@@ -18,6 +20,13 @@ import javax.inject.Singleton
 object NetworkModule {
 
     private const val BASE_URL = "https://ai.api.cloud.yandex.net/"
+
+    @Provides
+    @Singleton
+    internal fun provideNetworkJson(): Json = Json {
+        ignoreUnknownKeys = true
+        explicitNulls = false
+    }
 
     @Provides
     @Singleton
@@ -40,18 +49,23 @@ object NetworkModule {
         logging: HttpLoggingInterceptor
     ): OkHttpClient =
         OkHttpClient.Builder()
-            .connectTimeout(10, TimeUnit.SECONDS)
-            .readTimeout(10, TimeUnit.SECONDS)
-            .writeTimeout(10, TimeUnit.SECONDS)
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
+            .writeTimeout(15, TimeUnit.SECONDS)
             .addInterceptor(logging)
             .build()
 
     @Provides
-    internal fun provideRetrofit(client: OkHttpClient): Retrofit {
+    internal fun provideRetrofit(
+        client: OkHttpClient,
+        networkJson: Json
+    ): Retrofit {
         return Retrofit.Builder()
             .baseUrl(BASE_URL)
             .client(client)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(
+                networkJson.asConverterFactory("application/json".toMediaType())
+            )
             .build()
     }
 

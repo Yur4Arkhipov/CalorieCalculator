@@ -32,9 +32,9 @@ internal class YandexRequestFactory @Inject constructor() {
                     ),
                 )
             ),
-            response_format = YandexResponseFormatDto(
+            responseFormat = YandexResponseFormatDto(
                 type = "json_schema",
-                json_schema = YandexJsonSchemaDto(
+                jsonSchema = YandexJsonSchemaDto(
                     name = "nutrition",
                     schema = YandexPromptProvider.nutritionSchema
                 )

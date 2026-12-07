@@ -33,7 +33,7 @@ dependencies {
 
     // Retrofit
     implementation(libs.retrofit)
-    implementation(libs.retrofit2.converter.gson)
+    implementation(libs.retrofit.converter.kotlinx.serialization)
 
     // Okhttp
     implementation(libs.okhttp.logging.interceptor)

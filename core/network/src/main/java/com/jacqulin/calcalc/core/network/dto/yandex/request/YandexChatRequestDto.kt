@@ -1,18 +1,17 @@
 package com.jacqulin.calcalc.core.network.dto.yandex.request
 
-import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerialName
 
-//@Serializable
+@Serializable
 data class YandexChatRequestDto(
-//    @SerializedName("model")
     val model: String,
-//    @SerializedName("messages")
     val messages: List<YandexMessageDto>,
-//    @SerializedName("response_format")
-    val response_format: YandexResponseFormatDto? = null,
-//    @SerializedName("max_completion_tokens")
-    val max_completion_tokens: Int = 1200,
+    @SerialName("response_format")
+    val responseFormat: YandexResponseFormatDto,
+    @SerialName("max_completion_tokens")
+    val maxCompletionTokens: Int = 1200,
     val temperature: Double = 0.2,
-    val reasoning_effort: String = "none",
+    @SerialName("reasoning_effort")
+    val reasoningEffort: String = "none",
 )
