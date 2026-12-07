@@ -58,8 +58,9 @@ class AiMealDescriptionViewModel @Inject constructor(
     }
 
     fun onAnalyze() {
+        if (_uiState.value.isProcessing || _uiState.value.isSaving) return
+        _uiState.value = _uiState.value.copy(isProcessing = true, error = null, result = null)
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isProcessing = true, error = null, result = null)
             when(val result = analyzeMealUseCase(_uiState.value.description)) {
                 is Result.Success -> {
                     _uiState.value = _uiState.value.copy(isProcessing = false, result = result.data)
@@ -75,11 +76,19 @@ class AiMealDescriptionViewModel @Inject constructor(
         }
     }
 
+    fun updateResult(nutrition: Nutrition) {
+        val state = _uiState.value
+        if (state.result != null && !state.isSaving) {
+            _uiState.value = state.copy(result = nutrition)
+        }
+    }
+
     fun onSave() {
         val state = _uiState.value
         val nutrition = state.result ?: return
+        if (state.isSaving) return
+        _uiState.value = state.copy(isSaving = true)
         viewModelScope.launch {
-            _uiState.value = state.copy(isSaving = true)
             try {
                 val calories = state.result.calories
                 val proteins = state.result.protein
@@ -88,6 +97,8 @@ class AiMealDescriptionViewModel @Inject constructor(
 
                 val meal = Meal(
                     name = nutrition.name,
+                    weight = nutrition.weight,
+                    ingredient = nutrition.ingredient,
                     calories = calories,
                     proteins = proteins,
                     fats = fats,

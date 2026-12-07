@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -53,7 +54,11 @@ import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealAnalyzeButto
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealDescriptionHeader
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealTipsCard
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealTypeSelector
-import com.jacqulin.calcalc.feature.home.ui.aitext.components.NutritionResultCard
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealResult
 import com.jacqulin.taskmanager.core.model.Ingredient
 import com.jacqulin.taskmanager.core.model.Nutrition
 import kotlinx.coroutines.Job
@@ -114,7 +119,8 @@ fun AiMealDescriptionRoute(
         onMealTypeSelected = viewModel::onMealTypeSelected,
         onAnalyze = viewModel::onAnalyze,
         onClearError = viewModel::clearError,
-        onSave = viewModel::onSave
+        onSave = viewModel::onSave,
+        onResultChange = viewModel::updateResult
     )
 }
 
@@ -127,18 +133,43 @@ fun AiMealDescriptionScreen(
     onAnalyze: () -> Unit,
     onClearError: () -> Unit,
     onSave: () -> Unit,
+    onResultChange: (Nutrition) -> Unit,
     modifier: Modifier = Modifier,
     snackbarMessage: String? = null,
     snackbarIsError: Boolean = false,
     snackbarVisible: Boolean = snackbarMessage != null
 ) {
     val focusManager = LocalFocusManager.current
+    val result = uiState.result
+    val returnToDescription = { if (!uiState.isSaving) onDescriptionChange(uiState.description) }
+
+    BackHandler(enabled = result != null, onBack = returnToDescription)
 
     Scaffold(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            Text(
+            if (result != null) {
+                Box(
+                    Modifier.fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.background)
+                        .navigationBarsPadding()
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                ) {
+                    Button(
+                        onClick = onSave,
+                        enabled = !uiState.isSaving,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+                    ) {
+                        val label = if (uiState.isSaving)
+                            R.string.home_ai_text_saving
+                        else
+                            R.string.home_ai_text_diary
+                        Text(stringResource(label))
+                    }
+                }
+            } else Text(
                 text = stringResource(R.string.home_ai_estimate_note),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -175,6 +206,18 @@ fun AiMealDescriptionScreen(
             }
         }
     ) { paddingValues ->
+        if (result != null) {
+            AiMealResult(
+                nutrition = result,
+                mealType = uiState.selectedMealType,
+                enabled = !uiState.isSaving,
+                onBack = returnToDescription,
+                onAnalyze = onAnalyze,
+                onChange = onResultChange,
+                modifier = Modifier.padding(paddingValues)
+            )
+            return@Scaffold
+        }
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -250,14 +293,6 @@ fun AiMealDescriptionScreen(
                 }
             }
 
-            uiState.result?.let { nutrition ->
-                NutritionResultCard(
-                    nutrition = nutrition,
-                    isSaving = uiState.isSaving,
-                    onSave = onSave
-                )
-            }
-
             AiMealTipsCard()
         }
     }
@@ -288,7 +323,8 @@ private fun AiMealDescriptionScreenPreview() {
             onMealTypeSelected = {},
             onAnalyze = {},
             onClearError = {},
-            onSave = {}
+            onSave = {},
+            onResultChange = {}
         )
     }
 }

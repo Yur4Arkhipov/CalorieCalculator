@@ -1,5 +1,5 @@
 <resources>
-    // Version
+    <!-- Version -->
     <string name="app_version">0.1</string>
 
     <string name="app_name">CalorieCalculator</string>
@@ -16,7 +16,7 @@
     <string name="selected_count">Выделено: %d</string>
     <string name="placeholder_image">Плейсхолдер картинка</string>
 
-    // Home
+    <!-- Home -->
     <string name="home_dialog_cancel">Отмена</string>
     <string name="home_select_meal_type">Выберите приём пищи</string>
     <string name="home_add_meal">Добавить блюдо</string>
@@ -47,7 +47,7 @@
     <string name="home_add_meal_from_favorite_title">Добавить из избранного</string>
     <string name="home_add_meal_from_favorite_subtitle">Выбрать любимое блюдо</string>
 
-    // Home -> ai meal description
+    <!-- Home -> ai meal description -->
     <string name="home_ai_text_meal_entry">Прием пищи</string>
     <string name="home_ai_text_describe_the_dish">Описание блюда</string>
     <string name="home_ai_text_character_count">%d символов</string>
@@ -69,18 +69,18 @@
     <string name="home_ai_add_meal">Анализ еды с ИИ</string>
     <string name="home_ai_text_analyze_error">Ошибка анализа</string>
 
-    // Home -> Manual add meal
+    <!-- Home -> Manual add meal -->
     <string name="home_manual_back">Вернуться назад</string>
     <string name="home_manual_add_meal">Добавить блюдо</string>
     <string name="home_manual_field_product_name">Название блюда</string>
     <string name="home_manual_field_product_weight">Вес</string>
     <string name="home_manual_nutrition_value">Питательная ценность</string>
 
-    // Home -> Calendar section
+    <!-- Home -> Calendar section -->
     <string name="home_calendar_section_next_week">Следующая неделя</string>
     <string name="home_calendar_section_prev_week">Предыдущая неделя</string>
 
-    // Home -> calories section
+    <!-- Home -> calories section -->
     <string name="kcal_left">Осталось %1$d ккал</string>
     <string name="kcal_over">Превышено на %1$d ккал</string>
     <string name="g_left">Осталось %1$d г</string>
@@ -88,7 +88,7 @@
     <string name="g_amount">%1$d г</string>
     <string name="g_of">из %1$d г</string>
 
-    // Home -> edit meal bottom sheet
+    <!-- Home -> edit meal bottom sheet -->
     <string name="edit_meal_bottom_sheet_remove">Убрать из избранного</string>
     <string name="edit_meal_bottom_sheet_add">В избранное</string>
     <string name="edit_meal_bottom_sheet_remove_simple">Удалить</string>
@@ -100,7 +100,7 @@
     <string name="edit_meal_bottom_sheet_cancel">Отменить</string>
     <string name="edit_meal_bottom_sheet_save">Сохранить</string>
 
-    // Home -> review
+    <!-- Home -> review -->
     <string name="review_meal_weight">Вес:</string>
     <string name="review_meal_weight_desc">Оценка ИИ — можно изменить</string>
     <string name="review_meal_ai_desc">Вы можете дополнить или исправить информацию:</string>
@@ -108,13 +108,13 @@
     <string name="review_meal_retry_send">Повторить</string>
 
 
-    // Effects
+    <!-- Effects -->
     <string name="effect_meal_saved">"Блюдо успешно сохранено"</string>
     <string name="effect_meal_save_error">"Ошибка сохранения блюда"</string>
 
-    // Profile
+    <!-- Profile -->
     <string name="profile_my_parameters">Мои параметры</string>
-    <string name="profile_edit">Изменить</string>"
+    <string name="profile_edit">Изменить</string>
     <string name="profile_go_to">Перейти</string>
     <string name="profile_ok">ОК</string>
     <string name="profile_edit_macros_subtitle">Задайте значения вручную под свои цели</string>
@@ -169,7 +169,7 @@
     <string name="profile_ai_settings">ИИ и API</string>
     <string name="profile_ai_settings_desc">Подключение и распознавание</string>
 
-    // Onboarding
+    <!-- Onboarding -->
     <string name="onboarding_back">Назад</string>
     <string name="onboarding_start">Начать</string>
     <string name="onboarding_next">Далее</string>
@@ -222,7 +222,7 @@
     <string name="meal_type_dinner">Ужин</string>
     <string name="meal_type_snack">Перекус</string>
 
-    // Detail screen
+    <!-- Detail screen -->
     <string name="detail_title">Детальная информация</string>
     <string name="detail_back">Назад</string>
     <string name="detail_consumed_meals">Съеденные блюда за день</string>
@@ -235,18 +235,18 @@
     <string name="detail_macro_percentage_format">%1$d%% от дневной нормы</string>
     <string name="detail_no_ingredients">Ингредиентов сейчас нет</string>
 
-    // Meal card
+    <!-- Meal card -->
     <string name="macro_protein_short">Б</string>
     <string name="macro_fat_short">Ж</string>
     <string name="macro_carbs_short">У</string>
     <string name="macro_weight_format">%1$dг</string>
 
-    // Favorites
+    <!-- Favorites -->
     <string name="favorites_title">Избранное</string>
     <string name="favorites_remove">Убрать из избранного</string>
     <string name="favorites_no_meals">Нет избранных блюд</string>
 
-    // Language
+    <!-- Language -->
     <string name="language_russian">Русский</string>
     <string name="language_english">Английский</string>
 
@@ -288,4 +288,20 @@
     <string name="ai_description_hint">Укажите порции и способ приготовления.</string>
     <string name="ai_error_save_token">Не удалось сохранить API-токен. Попробуйте ещё раз.</string>
     <string name="home_ai_estimate_note">Расчёты ИИ приблизительны. Проверьте результат перед сохранением.</string>
+    <string name="ai_rename">Название блюда</string>
+    <string name="ai_meal_weight">%1$s · %2$d г всего</string>
+    <string name="ai_estimated">Расчёт КБЖУ</string>
+    <string name="ai_edit_nutrition">Изменить</string>
+    <string name="ai_add">Добавить</string>
+    <string name="ai_ingredient_totals">При изменении состава итоговые значения пересчитываются.</string>
+    <string name="ai_analyze_again">Анализировать снова</string>
+    <string name="ai_add_ingredient">Добавить ингредиент</string>
+    <string name="ai_edit_ingredient">Изменить ингредиент</string>
+    <string name="ai_ingredient_name">Название ингредиента</string>
+    <string name="ai_adjust_estimate">Уточните значения для всего блюда.</string>
+    <string name="ai_scale_note">При изменении веса КБЖУ пересчитываются на порцию. Итог блюда обновится после сохранения.</string>
+    <string name="ai_manual_note">Ручные правки меняют только КБЖУ всего блюда.</string>
+    <string name="ai_save_ingredient">Сохранить ингредиент</string>
+    <string name="ai_save_changes">Сохранить изменения</string>
+    <string name="ai_remove_ingredient">Удалить ингредиент</string>
 </resources>
