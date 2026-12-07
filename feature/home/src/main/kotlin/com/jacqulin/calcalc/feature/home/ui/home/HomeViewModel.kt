@@ -7,7 +7,6 @@ import androidx.lifecycle.viewModelScope
 import com.jacqulin.calcalc.core.domain.model.Meal
 import com.jacqulin.calcalc.core.domain.model.TempImage
 import com.jacqulin.calcalc.core.domain.model.UserProfile
-import com.jacqulin.calcalc.core.domain.repository.AiAccessRepository
 import com.jacqulin.calcalc.core.domain.repository.ImageRepository
 import com.jacqulin.calcalc.core.domain.usecase.DeleteMealUseCase
 import com.jacqulin.calcalc.core.domain.usecase.GenerateWeekDaysUseCase
@@ -46,7 +45,6 @@ class HomeViewModel @Inject constructor(
     private val setSelectedDateUseCase: SetSelectedDateUseCase,
     private val deleteMealUseCase: DeleteMealUseCase,
     private val imageRepository: ImageRepository,
-    aiAccessRepository: AiAccessRepository
 ) : ViewModel() {
 
     private val currentWeekIndexFlow = MutableStateFlow(0)
@@ -71,7 +69,6 @@ class HomeViewModel @Inject constructor(
         val selectedDate: Date,
         val weekIndex: Int,
         val profile: UserProfile,
-        val isAiAccessAllowed: Boolean
     )
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -80,13 +77,11 @@ class HomeViewModel @Inject constructor(
             observeSelectedDateUseCase(),
             currentWeekIndexFlow,
             observeUserProfileUseCase(),
-            aiAccessRepository.observeAccessAllowed()
-        ) { selectedDate, weekIndex, profile, isAiAccessAllowed  ->
+        ) { selectedDate, weekIndex, profile  ->
             HomeInputs(
                 selectedDate = selectedDate,
                 weekIndex = weekIndex,
                 profile = profile,
-                isAiAccessAllowed = isAiAccessAllowed
             )
         }
             .flatMapLatest { inputs ->
@@ -124,7 +119,7 @@ class HomeViewModel @Inject constructor(
                             .coerceAtLeast(0),
                         isLoading = false,
                         selectedMealIds = selectedIds,
-                        isAiAccessAllowed = inputs.isAiAccessAllowed,
+                        isAiAccessAllowed = false
                     )
                 }
             }

@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -46,7 +45,6 @@ import com.jacqulin.calcalc.core.designsystem.component.FloatingBottomBarScrollP
 import com.jacqulin.calcalc.core.designsystem.theme.White
 import com.jacqulin.calcalc.core.domain.model.TempImage
 import com.jacqulin.calcalc.feature.home.ui.home.sections.AddMealBottomSheet
-import com.jacqulin.calcalc.feature.home.ui.home.sections.AiAccessBlockedSection
 import com.jacqulin.calcalc.feature.home.ui.home.sections.CalendarSection
 import com.jacqulin.calcalc.feature.home.ui.home.sections.CaloriesSection
 import com.jacqulin.calcalc.feature.home.ui.home.sections.TodayMealsSection
@@ -218,17 +216,6 @@ fun HomeScreen(
                 }
                 item {
                     CaloriesSection(uiState = uiState)
-                }
-
-                Log.d("AI", "${uiState.isAiAccessAllowed}")
-                if (!uiState.isAiAccessAllowed) {
-                    item {
-                        AiAccessBlockedSection(
-                            onSubscribeClick = {
-                                // пока ничего
-                            }
-                        )
-                    }
                 }
 
                 item {

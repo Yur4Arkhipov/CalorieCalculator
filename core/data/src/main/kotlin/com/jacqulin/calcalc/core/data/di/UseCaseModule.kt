@@ -21,7 +21,6 @@ import com.jacqulin.calcalc.core.data.usecase.settings.IsAiSettingsHintDismissed
 import com.jacqulin.calcalc.core.data.usecase.settings.IsProfileHintDismissedUseCaseImpl
 import com.jacqulin.calcalc.core.data.usecase.settings.SaveAiTokensUseCaseImpl
 import com.jacqulin.calcalc.core.data.usecase.settings.SetLanguageUseCaseImpl
-import com.jacqulin.calcalc.core.domain.repository.AiAccessRepository
 import com.jacqulin.calcalc.core.domain.repository.AiRepository
 import com.jacqulin.calcalc.core.domain.repository.AiTokensRepository
 import com.jacqulin.calcalc.core.domain.repository.ImageRepository
@@ -93,21 +92,18 @@ object UseCaseModule {
     @Provides
     fun provideAnalyzeMealUseCase(
         aiRepository: AiRepository,
-        aiAccessRepository: AiAccessRepository
     ): AnalyzeMealUseCase {
-        return AnalyzeMealUseCaseImpl(aiRepository, aiAccessRepository)
+        return AnalyzeMealUseCaseImpl(aiRepository)
     }
 
     @Provides
     fun provideAnalyzeMealFromImageUseCase(
         aiRepository: AiRepository,
         imageRepository: ImageRepository,
-        aiAccessRepository: AiAccessRepository
     ): AnalyzeMealFromImageUseCase {
         return AnalyzeMealFromImageUseCaseImpl(
             aiRepository,
             imageRepository,
-            aiAccessRepository
         )
     }
 
@@ -153,9 +149,8 @@ object UseCaseModule {
     @Provides
     fun provideRefineMealUseCase(
         aiRepository: AiRepository,
-        aiAccessRepository: AiAccessRepository
     ): RefineMealUseCase {
-        return RefineMealUseCaseImpl(aiRepository, aiAccessRepository)
+        return RefineMealUseCaseImpl(aiRepository)
     }
 
     @Provides
