@@ -6,6 +6,10 @@ import com.jacqulin.taskmanager.core.model.Nutrition
 
 interface YandexNetworkDataSource {
 
-    suspend fun analyzeText(description: String): Result<Nutrition, AppError>
+    suspend fun analyzeText(
+        authorization: String,
+        folderId: String,
+        description: String
+    ): Result<Nutrition, AppError>
 
 }

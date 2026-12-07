@@ -44,7 +44,7 @@ object ErrorUiMapper {
             AppError.LocalInternet.SOCKET_ABORT -> "Socket connection abort"
         }
         AppError.Serialization -> "Data processing error"
-        AppError.NotFood -> "Not food on image"
+        AppError.NotFood -> "It is not a food"
         AppError.Unknown -> "Unknown authorization error"
     }
 }

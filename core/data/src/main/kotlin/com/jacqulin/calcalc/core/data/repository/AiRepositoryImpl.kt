@@ -1,6 +1,7 @@
 ﻿package com.jacqulin.calcalc.core.data.repository
 
 import com.jacqulin.calcalc.core.domain.repository.AiRepository
+import com.jacqulin.calcalc.core.domain.repository.AiTokensRepository
 import com.jacqulin.calcalc.core.network.source.YandexNetworkDataSource
 import com.jacqulin.calcalc.core.util.Result
 import com.jacqulin.calcalc.core.util.errors.AppError
@@ -8,11 +9,19 @@ import com.jacqulin.taskmanager.core.model.Nutrition
 import javax.inject.Inject
 
 class AiRepositoryImpl @Inject constructor(
-    private val network: YandexNetworkDataSource
+    private val network: YandexNetworkDataSource,
+    private val aiTokensRepository: AiTokensRepository
 ) : AiRepository {
 
-    override suspend fun analyzeMeal(description: String): Result<Nutrition, AppError> =
-        network.analyzeText(description)
+    override suspend fun analyzeMeal(description: String): Result<Nutrition, AppError> {
+        val tokens = aiTokensRepository.getAiTokens()
+
+        return network.analyzeText(
+            description = description,
+            authorization = tokens.token,
+            folderId = tokens.folderId
+        )
+    }
 
     override suspend fun analyzeMealFromImage(imageBase64: String): Result <Nutrition, AppError> {
 /*        return try {
