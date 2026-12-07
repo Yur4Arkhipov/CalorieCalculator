@@ -103,7 +103,7 @@ fun AddMealBottomSheet(
                     onClick = onAiDescription
                 )
 
-                AddMealOptionCard(
+                /*AddMealOptionCard(
                     isAiAccessAllowed = isAiAccessAllowed,
                     icon = painterResource(R.drawable.ic_camera_alt),
                     text = stringResource(R.string.home_add_meal_camera_title),
@@ -117,7 +117,7 @@ fun AddMealBottomSheet(
                     text = stringResource(R.string.home_add_meal_gallery_title),
                     subtitle = stringResource(R.string.home_add_meal_gallery_subtitle),
                     onClick = onGallery
-                )
+                )*/
             }
         }
     }

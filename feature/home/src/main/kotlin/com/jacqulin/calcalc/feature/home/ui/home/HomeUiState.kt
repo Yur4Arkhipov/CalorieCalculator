@@ -27,5 +27,5 @@ data class HomeUiState(
     ),
     val isLoading: Boolean = true,
     val selectedMealIds: Set<Int> = emptySet(),
-    val isAiAccessAllowed: Boolean = true
+    val isAiAccessAllowed: Boolean = false
 )
