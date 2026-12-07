@@ -1,0 +1,43 @@
+package com.jacqulin.calcalc.core.network.source
+
+import com.jacqulin.calcalc.core.network.dto.yandex.request.YandexChatRequestDto
+import com.jacqulin.calcalc.core.network.dto.yandex.request.YandexContentDto
+import com.jacqulin.calcalc.core.network.dto.yandex.request.YandexJsonSchemaDto
+import com.jacqulin.calcalc.core.network.dto.yandex.request.YandexMessageDto
+import com.jacqulin.calcalc.core.network.dto.yandex.request.YandexResponseFormatDto
+import javax.inject.Inject
+
+internal class YandexRequestFactory @Inject constructor() {
+
+    fun createMealTextAnalysisRequest(description: String): YandexChatRequestDto =
+        YandexChatRequestDto(
+            model = YandexPromptProvider.MODEL,
+            messages = listOf(
+                YandexMessageDto(
+                    role = "system",
+                    content = listOf(
+                        YandexContentDto(
+                            type = "text",
+                            text = YandexPromptProvider.systemInstructions
+                        )
+                    )
+                ),
+                YandexMessageDto(
+                    role = "user",
+                    content = listOf(
+                        YandexContentDto(
+                            type = "text",
+                            text = description
+                        )
+                    ),
+                )
+            ),
+            response_format = YandexResponseFormatDto(
+                type = "json_schema",
+                json_schema = YandexJsonSchemaDto(
+                    name = "nutrition",
+                    schema = YandexPromptProvider.nutritionSchema
+                )
+            )
+        )
+}

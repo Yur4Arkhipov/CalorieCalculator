@@ -1,6 +1,6 @@
-package com.jacqulin.calcalc.core.data.remote.dto
+package com.jacqulin.calcalc.core.network.dto.yandex
 
-import com.jacqulin.calcalc.core.domain.model.Nutrition
+import com.jacqulin.taskmanager.core.model.Nutrition
 import kotlinx.serialization.Serializable
 
 @Serializable
