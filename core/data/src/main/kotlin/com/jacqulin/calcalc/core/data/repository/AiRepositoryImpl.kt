@@ -19,6 +19,7 @@ class AiRepositoryImpl @Inject constructor(
         return network.analyzeText(
             description = description,
             authorization = tokens.token,
+            model = tokens.selectedModel,
             folderId = tokens.folderId
         )
     }

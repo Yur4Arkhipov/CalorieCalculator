@@ -6,12 +6,17 @@ import com.jacqulin.calcalc.core.network.dto.yandex.request.YandexJsonSchemaDto
 import com.jacqulin.calcalc.core.network.dto.yandex.request.YandexMessageDto
 import com.jacqulin.calcalc.core.network.dto.yandex.request.YandexResponseFormatDto
 import javax.inject.Inject
+import com.jacqulin.taskmanager.core.model.YandexModel
 
 internal class YandexRequestFactory @Inject constructor() {
 
-    fun createMealTextAnalysisRequest(description: String): YandexChatRequestDto =
+    fun createMealTextAnalysisRequest(
+        description: String,
+        folderId: String,
+        model: YandexModel
+    ): YandexChatRequestDto =
         YandexChatRequestDto(
-            model = YandexPromptProvider.MODEL,
+            model = YandexPromptProvider.modelUri(folderId, model),
             messages = listOf(
                 YandexMessageDto(
                     role = "system",

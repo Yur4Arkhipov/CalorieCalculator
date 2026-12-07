@@ -7,6 +7,7 @@ import com.jacqulin.calcalc.core.util.Result
 import com.jacqulin.calcalc.core.util.errors.AppError
 import com.jacqulin.calcalc.core.util.errors.ErrorHandler
 import com.jacqulin.taskmanager.core.model.Nutrition
+import com.jacqulin.taskmanager.core.model.YandexModel
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 
@@ -19,10 +20,11 @@ internal class YandexNetworkDataSourceImpl @Inject constructor(
     override suspend fun analyzeText(
         authorization: String,
         folderId: String,
+        model: YandexModel,
         description: String
     ): Result<Nutrition, AppError> {
         return try {
-            val request = requestFactory.createMealTextAnalysisRequest(description)
+            val request = requestFactory.createMealTextAnalysisRequest(description, folderId, model)
             val response = api.chat(
                 authorization = "Api-Key $authorization",
                 folderId = folderId,

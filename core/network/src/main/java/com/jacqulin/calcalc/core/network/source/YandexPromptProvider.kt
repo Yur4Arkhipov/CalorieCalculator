@@ -1,12 +1,20 @@
 package com.jacqulin.calcalc.core.network.source
 
+import com.jacqulin.taskmanager.core.model.YandexModel
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 
 internal object YandexPromptProvider {
 
-    const val MODEL = "gpt://b1gd0h769ghblmknef7n/qwen3.6-35b-a3b/latest"
+    fun modelUri(folderId: String, model: YandexModel): String {
+        val path = when (model) {
+            YandexModel.DEEPSEEK_V4_1 -> "deepseek-v4.1-flash/latest"
+            YandexModel.GLM_5_4 -> "glm-5.4/latest"
+            YandexModel.QWEN_3_6 -> "qwen3.6-35b-a3b/latest"
+        }
+        return "gpt://$folderId/$path"
+    }
 
     val textSystemInstructions = """
         Оцени блюдо по текстовому описанию: определи его название, ингредиенты,
