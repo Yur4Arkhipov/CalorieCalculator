@@ -1,4 +1,4 @@
-package com.jacqulin.calcalc.core.domain.model
+package com.jacqulin.taskmanager.core.model
 
 data class Ingredient(
     val name: String,

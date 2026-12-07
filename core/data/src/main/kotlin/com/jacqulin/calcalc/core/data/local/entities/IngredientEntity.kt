@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import com.jacqulin.calcalc.core.domain.model.Ingredient
+import com.jacqulin.taskmanager.core.model.Ingredient
 
 @Entity(
     tableName = "ingredient",

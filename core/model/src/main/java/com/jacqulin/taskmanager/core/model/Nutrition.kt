@@ -1,15 +1,16 @@
-package com.jacqulin.calcalc.core.domain.model
+package com.jacqulin.taskmanager.core.model
 
 data class Nutrition(
-    val name: String = "",
+    val name: String,
     val weight: Int,
     val calories: Int,
     val protein: Int,
     val fat: Int,
     val carb: Int,
-    val ingredient: List<Ingredient> = emptyList()
+    val ingredient: List<Ingredient>
 )
 
+/*
 fun Nutrition.toJsonString(): String {
     return buildString {
 
@@ -48,4 +49,4 @@ fun Nutrition.toJsonString(): String {
 
         append("]}")
     }
-}
+}*/
