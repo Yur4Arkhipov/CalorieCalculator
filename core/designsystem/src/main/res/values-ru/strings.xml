@@ -57,7 +57,7 @@
     <string name="home_ai_text_analyzing">Анализирую…</string>
     <string name="home_ai_text_analyze">Анализировать</string>
     <string name="home_ai_text_ok">ОК</string>
-    <string name="home_ai_text_tips">Советы для лучшего распознавания:</string>
+    <string name="home_ai_text_tips">Советы по распознаванию</string>
     <string name="home_ai_text_tip_1">Указывайте вес или объём продуктов</string>
     <string name="home_ai_text_tip_2">Перечисляйте ингредиенты</string>
     <string name="home_ai_text_tip_3">Упоминайте способ приготовления (жареное, варёное и т.д.)</string>
@@ -66,7 +66,7 @@
     <string name="home_ai_text_calories_suffix">%d ккал</string>
     <string name="home_ai_text_saving">Сохраняю…</string>
     <string name="home_ai_text_diary">Сохранить в дневник</string>
-    <string name="home_ai_add_meal">Добавить блюдо c ИИ</string>
+    <string name="home_ai_add_meal">Анализ еды с ИИ</string>
     <string name="home_ai_text_analyze_error">Ошибка анализа</string>
 
     // Home -> Manual add meal
@@ -283,4 +283,9 @@
     <string name="ai_save_tokens">Сохранить</string>
     <string name="ai_folder_id">"Yandex Folder ID "</string>
 
+    <string name="ai_description_title">Опишите блюдо</string>
+    <string name="ai_description_example">Например, 120 г курицы на гриле, 150 г варёного риса и 80 г брокколи на пару</string>
+    <string name="ai_description_hint">Укажите порции и способ приготовления.</string>
+    <string name="ai_error_save_token">Не удалось сохранить API-токен. Попробуйте ещё раз.</string>
+    <string name="home_ai_estimate_note">Расчёты ИИ приблизительны. Проверьте результат перед сохранением.</string>
 </resources>

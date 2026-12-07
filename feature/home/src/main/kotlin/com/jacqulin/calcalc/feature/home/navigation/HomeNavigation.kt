@@ -5,7 +5,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
-import com.jacqulin.calcalc.feature.home.ui.aitext.AiMealDescriptionScreen
+import com.jacqulin.calcalc.feature.home.ui.aitext.AiMealDescriptionRoute
 import com.jacqulin.calcalc.feature.home.ui.favorite.FavoriteMealChooseScreen
 import com.jacqulin.calcalc.feature.home.ui.home.HomeScreen
 import com.jacqulin.calcalc.feature.home.ui.macrodetail.MacroDetailScreen
@@ -91,7 +91,7 @@ fun NavGraphBuilder.homeSection(
         }
 
         composable<AiMealDescriptionRoute> {
-            AiMealDescriptionScreen(onBackClick = onBackClick)
+            AiMealDescriptionRoute(onBackClick = onBackClick)
         }
 
         composable<ManualAddMealRoute> {
