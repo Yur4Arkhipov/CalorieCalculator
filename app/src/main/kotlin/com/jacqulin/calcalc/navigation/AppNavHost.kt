@@ -1,5 +1,6 @@
 package com.jacqulin.calcalc.navigation
 
+import com.jacqulin.caloriecalculator.BuildConfig
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
@@ -53,6 +54,7 @@ fun AppNavHost(
         statisticsScreen()
 
         profileScreen(
+            versionName = BuildConfig.VERSION_NAME,
             onNavigateToAiSettings = navController::navigateToAiSettings,
             onBackClick = navController::popBackStack
         )

@@ -41,6 +41,7 @@ import com.jacqulin.calcalc.feature.profile.ui.SettingsCard
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
+    versionName: String,
     onNavigateToAiSettings: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel()
 ) {
@@ -62,6 +63,7 @@ fun ProfileScreen(
     }
 
     ProfileScreenContent(
+        versionName = versionName,
         uiState = uiState,
         onEvent = viewModel::onEvent,
         paramsSheetState = paramsSheetState,
@@ -72,6 +74,7 @@ fun ProfileScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreenContent(
+    versionName: String,
     uiState: ProfileUiState,
     onEvent: (ProfileEvent) -> Unit,
     paramsSheetState: SheetState,
@@ -115,6 +118,7 @@ fun ProfileScreenContent(
                 }
                 item {
                     SettingsCard(
+                        versionName = versionName,
                         selectedLanguage = uiState.lang,
                         onLanguageSelected = { language ->
                             onEvent(ProfileEvent.OnLanguageSelected(language))
@@ -178,6 +182,7 @@ private fun ProfileScreenContentPreview() {
         val paramsSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         val macrosSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         ProfileScreenContent(
+            versionName = "—",
             uiState = ProfileUiState(
                 isLoading = false,
                 userProfile = UserProfile(

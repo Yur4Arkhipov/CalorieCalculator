@@ -1,6 +1,4 @@
 <resources>
-    <!-- Version -->
-    <string name="app_version">0.1</string>
 
     <string name="app_name">CalorieCalculator</string>
     <string name="home_title">Главное</string>
@@ -164,8 +162,9 @@
     <string name="profile_about">О приложении</string>
     <string name="profile_lang">Локализация</string>
     <string name="profile_lang_desc">Настроить язык приложения</string>
-    <string name="profile_about_version">Версия</string>
-    <string name="profile_about_dialog_text">Версия приложения: %1$s</string>
+    <string name="profile_about_version">Версия %1$s</string>
+    <string name="profile_about_dialog_text">CalCalc помогает вести дневник питания и оценивать калорийность и БЖУ блюд с помощью ИИ.</string>
+    <string name="profile_about_github">Посмотреть исходный код на GitHub ↗</string>
     <string name="profile_ai_settings">ИИ и API</string>
     <string name="profile_ai_settings_desc">Подключение и распознавание</string>
 

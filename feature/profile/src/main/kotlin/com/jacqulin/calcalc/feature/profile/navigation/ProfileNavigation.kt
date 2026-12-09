@@ -23,11 +23,12 @@ fun NavController.navigateToProfile(navOptions: NavOptions? = null) =
 fun NavController.navigateToAiSettings() = navigate(route = AiSettingsRoute)
 
 fun NavGraphBuilder.profileScreen(
+    versionName: String,
     onNavigateToAiSettings: () -> Unit,
     onBackClick: () -> Unit
 ) {
     composable<ProfileRoute> {
-        ProfileScreen(onNavigateToAiSettings = onNavigateToAiSettings)
+        ProfileScreen(versionName = versionName, onNavigateToAiSettings = onNavigateToAiSettings)
     }
     composable<AiSettingsRoute> {
         AiSettingsScreen(onBackClick = onBackClick)

@@ -26,21 +26,30 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import com.jacqulin.calcalc.core.designsystem.R
-import com.jacqulin.calcalc.core.designsystem.theme.White
 import com.jacqulin.calcalc.feature.profile.ui.components.SectionHeader
 import com.jacqulin.calcalc.feature.profile.ui.components.SettingsRow
 import com.jacqulin.taskmanager.core.model.AppLanguage
 
+private const val PROJECT_URL = "https://github.com/Yur4Arkhipov/CalorieCalculator"
+
 @Composable
 fun SettingsCard(
+    versionName: String,
     selectedLanguage: AppLanguage,
     onLanguageSelected: (AppLanguage) -> Unit,
     onAiSettingsClicked: () -> Unit
 ) {
     var showVersionDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
+    val versionLabel = stringResource(R.string.profile_about_version, versionName)
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -84,7 +93,7 @@ fun SettingsCard(
             SettingsRow(
                 icon = painterResource(R.drawable.ic_info_about),
                 title = stringResource(R.string.profile_about),
-                subtitle = stringResource(R.string.profile_about_version),
+                subtitle = versionLabel,
                 onClick = { showVersionDialog = true }
             )
 
@@ -98,7 +107,7 @@ fun SettingsCard(
     }
 
     if (showVersionDialog) {
-        AboutAppDialog { showVersionDialog = false }
+        AboutAppDialog(versionLabel) { showVersionDialog = false }
     }
 
     if (showLanguageDialog) {
@@ -116,24 +125,33 @@ fun SettingsCard(
 }
 
 @Composable
-private fun AboutAppDialog(onDismiss: () -> Unit) {
+private fun AboutAppDialog(versionLabel: String, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.profile_about)) },
         text = {
-            Text(
-                text = stringResource(
-                    id = R.string.profile_about_dialog_text,
-                    stringResource(R.string.app_version)
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("CalCalc - $versionLabel", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.profile_about_dialog_text))
+                val linkLabel = stringResource(R.string.profile_about_github)
+                val linkStyle = TextLinkStyles(SpanStyle(
+                    color = MaterialTheme.colorScheme.primary,
+                    textDecoration = TextDecoration.Underline
+                ))
+                Text(
+                    text = buildAnnotatedString {
+                        withLink(LinkAnnotation.Url(PROJECT_URL, linkStyle)) { append(linkLabel) }
+                    },
+                    style = MaterialTheme.typography.labelLarge
                 )
-            )
+            }
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.profile_ok))
             }
         },
-        containerColor = White
+        containerColor = MaterialTheme.colorScheme.surface
     )
 }
 
