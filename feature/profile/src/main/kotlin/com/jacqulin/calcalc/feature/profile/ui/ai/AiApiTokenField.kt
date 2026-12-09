@@ -1,9 +1,9 @@
 package com.jacqulin.calcalc.feature.profile.ui.ai
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -39,20 +39,17 @@ fun AiApiTokenField(
         visualTransformation = if (isVisible) VisualTransformation.None
             else PasswordVisualTransformation(),
         trailingIcon = {
-            Icon(
-                painter = if (isVisible) painterResource(R.drawable.ic_visibility_off)
-                    else painterResource(R.drawable.ic_visibility_on),
-                contentDescription = stringResource(
-                    if (isVisible) R.string.ai_hide_token else R.string.ai_show_token
-                ),
-                modifier = Modifier
-                    .size(20.dp)
-                    .clickable(
-                        indication = null,
-                        interactionSource = null,
-                        onClick = onVisibilityChange
-                    )
-            )
+            IconButton(onClick = onVisibilityChange) {
+                Icon(
+                    painter = painterResource(
+                        if (isVisible) R.drawable.ic_visibility_off else R.drawable.ic_visibility_on
+                    ),
+                    contentDescription = stringResource(
+                        if (isVisible) R.string.ai_hide_token else R.string.ai_show_token
+                    ),
+                    modifier = Modifier.size(20.dp)
+                )
+            }
         }
     )
 }

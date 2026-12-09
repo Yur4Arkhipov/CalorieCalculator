@@ -1,6 +1,7 @@
 package com.jacqulin.calcalc.feature.profile
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,7 +24,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
@@ -92,26 +92,23 @@ fun AiSettingsScreenContent(
     modifier: Modifier = Modifier
 ) {
     val focusManager = LocalFocusManager.current
+    fun onOutsideAction(event: AiSettingsEvent) {
+        focusManager.clearFocus()
+        onEvent(event)
+    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .pointerInput(focusManager) {
-                awaitPointerEventScope {
-                    while (true) {
-                        val event = awaitPointerEvent(PointerEventPass.Initial)
-                        if (event.changes.any { it.pressed && !it.previousPressed }) {
-                            focusManager.clearFocus()
-                        }
-                    }
-                }
+                detectTapGestures(onTap = { focusManager.clearFocus() })
             }
             .verticalScroll(rememberScrollState())
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         AiSettingsHeader {
-            onEvent(AiSettingsEvent.OnBackClicked)
+            onOutsideAction(AiSettingsEvent.OnBackClicked)
         }
 
         AiConnectionStatusCard(isConnected = uiState.areTokensSaved)
@@ -121,21 +118,21 @@ fun AiSettingsScreenContent(
                 title = stringResource(R.string.ai_hint_title),
                 message = stringResource(R.string.ai_hint_message),
                 onDismiss = {
-                    onEvent(AiSettingsEvent.DismissHint)
+                    onOutsideAction(AiSettingsEvent.DismissHint)
                 },
             )
         }
 
         AiApiConfigurationCard(
             selectedModel = uiState.selectedModel,
-            onModelSelected = { onEvent(AiSettingsEvent.OnModelSelected(it)) },
+            onModelSelected = { onOutsideAction(AiSettingsEvent.OnModelSelected(it)) },
             provider = uiState.provider,
             apiToken = uiState.apiToken,
             isTokenVisible = uiState.isTokenVisible,
             folderId = uiState.folderId,
             isFolderIdVisible = uiState.isFolderIdVisible,
             onProviderSelected = { provider ->
-                onEvent(AiSettingsEvent.OnProviderSelected(provider))
+                onOutsideAction(AiSettingsEvent.OnProviderSelected(provider))
             },
             onApiTokenChanged = { token ->
                 onEvent(AiSettingsEvent.OnApiTokenChanged(token))
@@ -156,7 +153,7 @@ fun AiSettingsScreenContent(
 
         Button(
             onClick = {
-                onEvent(
+                onOutsideAction(
                     AiSettingsEvent.OnSaveTokens(
                         token = uiState.apiToken,
                         baseUrl = uiState.baseUrl
@@ -181,7 +178,7 @@ fun AiSettingsScreenContent(
             AiRecognitionOptionsCard()
 
             TextButton(
-                onClick = { onEvent(AiSettingsEvent.OnClearTokens) },
+                onClick = { onOutsideAction(AiSettingsEvent.OnClearTokens) },
                 enabled = !uiState.isUpdatingTokens,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             ) {
