@@ -304,4 +304,7 @@
     <string name="ai_remove_ingredient">Remove ingredient</string>
     <string name="ai_clear_tokens">Delete saved credentials</string>
     <string name="ai_model">Model</string>
+    <string name="ai_folder_id_updated">Folder ID updated</string>
+    <string name="ai_api_token_updated">API token updated</string>
+    <string name="ai_credentials_updated">API token and Folder ID updated</string>
 </resources>

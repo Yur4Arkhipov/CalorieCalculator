@@ -15,5 +15,9 @@ data class AiSettingsUiState(
     val areTokensSaved: Boolean = false,
     val isUpdatingTokens: Boolean = false,
 ) {
-    fun isYandexTokensSavingAllowed() = apiToken.isNotBlank()
+    fun isYandexTokensSavingAllowed(): Boolean = !isUpdatingTokens && if (areTokensSaved) {
+        apiToken.isNotBlank() || folderId.isNotBlank()
+    } else {
+        apiToken.isNotBlank() && folderId.isNotBlank()
+    }
 }

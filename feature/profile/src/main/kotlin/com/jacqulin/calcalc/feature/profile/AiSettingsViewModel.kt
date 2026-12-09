@@ -13,7 +13,7 @@ import com.jacqulin.calcalc.core.domain.usecase.settings.DismissAiSettingsHintUs
 import com.jacqulin.calcalc.core.domain.usecase.settings.IsAiSettingsHintDismissedUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.SaveAiTokensUseCase
 import com.jacqulin.calcalc.core.util.Result
-import com.jacqulin.calcalc.core.util.errors.ErrorUiMapper
+import com.jacqulin.calcalc.feature.profile.model.AiSettingsMessage
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsEffect
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsEvent
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsUiState
@@ -51,7 +51,7 @@ class AiSettingsViewModel @Inject constructor(
         viewModelScope.launch {
             observeYandexModel()
                 .catch { error ->
-                    _effects.send(AiSettingsEffect.ShowSnackbar(ErrorUiMapper.toMessage(ErrorHandler.mapError(error))))
+                    _effects.send(AiSettingsEffect.ShowSnackbar(AiSettingsMessage.Error(ErrorHandler.mapError(error))))
                 }
                 .collect { model -> _uiState.update { it.copy(selectedModel = model) } }
         }
@@ -65,7 +65,7 @@ class AiSettingsViewModel @Inject constructor(
 
                 }
                 is Result.Error -> {
-                    val message = ErrorUiMapper.toMessage(result.error)
+                    val message = AiSettingsMessage.Error(result.error)
                     _effects.send(AiSettingsEffect.ShowSnackbar(message))
                 }
             }
@@ -87,7 +87,7 @@ class AiSettingsViewModel @Inject constructor(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    _effects.send(AiSettingsEffect.ShowSnackbar(ErrorUiMapper.toMessage(ErrorHandler.mapError(e))))
+                    _effects.send(AiSettingsEffect.ShowSnackbar(AiSettingsMessage.Error(ErrorHandler.mapError(e))))
                 }
             }
 
@@ -177,7 +177,7 @@ class AiSettingsViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _effects.send(AiSettingsEffect.ShowSnackbar(ErrorUiMapper.toMessage(ErrorHandler.mapError(e))))
+                _effects.send(AiSettingsEffect.ShowSnackbar(AiSettingsMessage.Error(ErrorHandler.mapError(e))))
             } finally {
                 _uiState.update { it.copy(isUpdatingTokens = false) }
             }
@@ -186,7 +186,7 @@ class AiSettingsViewModel @Inject constructor(
 
     private fun saveYandexTokens() {
         val state = _uiState.value
-        if (state.isUpdatingTokens || state.apiToken.isBlank() || state.folderId.isBlank()) {
+        if (!state.isYandexTokensSavingAllowed()) {
             return
         }
 
@@ -199,22 +199,32 @@ class AiSettingsViewModel @Inject constructor(
             val result = withContext(Dispatchers.IO) {
                 saveAiTokensUseCase(aiData)
             }
-            _uiState.update { it.copy(isUpdatingTokens = false) }
-
             when (result) {
                 is Result.Success -> {
-                    _uiState.update {
-                        it.copy(areTokensSaved = true)
+                    _uiState.update { current ->
+                        current.copy(
+                            areTokensSaved = true,
+                            isUpdatingTokens = false,
+                            apiToken = if (current.apiToken == state.apiToken) "" else current.apiToken,
+                            folderId = if (current.folderId == state.folderId) "" else current.folderId
+                        )
                     }
 
-                    _effects.send(AiSettingsEffect.ShowSnackbar("Tokens successfully saved"))
+                    _effects.send(AiSettingsEffect.ShowSnackbar(aiData.savedFieldsMessage()))
                 }
 
                 is Result.Error -> {
-                    val message = ErrorUiMapper.toMessage(result.error)
+                    val message = AiSettingsMessage.Error(result.error)
+                    _uiState.update { it.copy(isUpdatingTokens = false) }
                     _effects.send(AiSettingsEffect.ShowSnackbar(message))
                 }
             }
         }
     }
+}
+
+private fun AiData.savedFieldsMessage(): AiSettingsMessage = when {
+    token.isBlank() -> AiSettingsMessage.FolderIdUpdated
+    folderId.isBlank() -> AiSettingsMessage.ApiTokenUpdated
+    else -> AiSettingsMessage.CredentialsUpdated
 }

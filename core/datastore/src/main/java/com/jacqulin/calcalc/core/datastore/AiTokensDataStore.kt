@@ -22,8 +22,11 @@ class AiTokensDataStore @Inject constructor(
 
     suspend fun saveAiTokens(aiData: AiData): Result<Unit, AppError> {
         return try {
-            dataStore.updateData {
-                it.copy(token = aiData.token, folderId = aiData.folderId)
+            dataStore.updateData { saved ->
+                val token = aiData.token.ifBlank { saved.token }
+                val folderId = aiData.folderId.ifBlank { saved.folderId }
+                require(token.isNotBlank() && folderId.isNotBlank())
+                saved.copy(token = token, folderId = folderId)
             }
             Log.d("TokenDataStore", "Tokens saved successfully")
             Result.Success(Unit)
@@ -35,7 +38,8 @@ class AiTokensDataStore @Inject constructor(
 
     suspend fun checkAiTokensSaved(): Result<Boolean, AppError> =
         try {
-            val areTokensSaved = dataStore.data.first().token.isNotBlank()
+            val saved = dataStore.data.first()
+            val areTokensSaved = saved.token.isNotBlank() && saved.folderId.isNotBlank()
             Result.Success(areTokensSaved)
         } catch (e: Exception) {
             Result.Error(ErrorHandler.mapError(e))

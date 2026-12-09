@@ -35,6 +35,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsEffect
+import com.jacqulin.calcalc.feature.profile.model.AiSettingsMessage
+import com.jacqulin.calcalc.core.util.errors.ErrorUiMapper
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsEvent
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsUiState
 import com.jacqulin.calcalc.feature.profile.ui.ai.AiApiConfigurationCard
@@ -51,14 +53,21 @@ fun AiSettingsScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
+    val apiTokenUpdated = stringResource(R.string.ai_api_token_updated)
+    val folderIdUpdated = stringResource(R.string.ai_folder_id_updated)
+    val credentialsUpdated = stringResource(R.string.ai_credentials_updated)
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(viewModel, apiTokenUpdated, folderIdUpdated, credentialsUpdated) {
         viewModel.effects.collect { effect ->
             when (effect) {
-                is AiSettingsEffect.ShowSnackbar ->  {
-                    snackbarHostState.showSnackbar(
-                        message = effect.message
-                    )
+                is AiSettingsEffect.ShowSnackbar -> {
+                    val text = when (val message = effect.message) {
+                        AiSettingsMessage.ApiTokenUpdated -> apiTokenUpdated
+                        AiSettingsMessage.FolderIdUpdated -> folderIdUpdated
+                        AiSettingsMessage.CredentialsUpdated -> credentialsUpdated
+                        is AiSettingsMessage.Error -> ErrorUiMapper.toMessage(message.cause)
+                    }
+                    snackbarHostState.showSnackbar(text)
                 }
                 is AiSettingsEffect.NavigateToBack -> onBackClick()
             }
@@ -163,7 +172,7 @@ fun AiSettingsScreenContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
-            enabled = !uiState.isUpdatingTokens && uiState.isYandexTokensSavingAllowed(),
+            enabled = uiState.isYandexTokensSavingAllowed(),
             shape = RoundedCornerShape(14.dp)
         ) {
             Text(
