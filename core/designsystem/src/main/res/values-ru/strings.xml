@@ -308,4 +308,5 @@
     <string name="ai_folder_id_updated">Folder ID обновлён</string>
     <string name="ai_api_token_updated">API-токен обновлён</string>
     <string name="ai_credentials_updated">API-токен и Folder ID обновлены</string>
+    <string name="effect_changes_saved">Изменения сохранены</string>
 </resources>

@@ -14,6 +14,7 @@ import com.jacqulin.calcalc.core.util.errors.ErrorUiMapper
 import com.jacqulin.taskmanager.core.model.Nutrition
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,6 +24,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 data class AiMealDescriptionUiState(
     val description: String = "",
@@ -108,13 +110,6 @@ class AiMealDescriptionViewModel @Inject constructor(
                 )
 
                 saveManualAddMealDBUseCase(selectedDate.value, meal)
-
-                _effect.send(
-                    element = UiEffect.ShowSnackbar(
-                        messageCode = SnackbarMessageCode.MEAL_SAVED,
-                        isError = false
-                    )
-                )
             } catch (_: Exception) {
                 _uiState.value = _uiState.value.copy(isSaving = false)
                 _effect.send(
@@ -123,7 +118,12 @@ class AiMealDescriptionViewModel @Inject constructor(
                         isError = true
                     )
                 )
+                return@launch
             }
+
+            _effect.send(UiEffect.ShowSnackbar(SnackbarMessageCode.MEAL_SAVED, isError = false))
+            delay(2_000.milliseconds)
+            _effect.send(UiEffect.CloseScreen)
         }
     }
 

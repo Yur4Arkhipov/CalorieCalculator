@@ -1,10 +1,5 @@
 package com.jacqulin.calcalc.feature.home.ui.manual
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -33,13 +28,15 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -54,16 +51,12 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jacqulin.calcalc.core.designsystem.R
-import com.jacqulin.calcalc.core.designsystem.component.AddMealSnackbar
 import com.jacqulin.calcalc.core.designsystem.component.MealTypeCard
 import com.jacqulin.calcalc.core.designsystem.component.NutrientField
 import com.jacqulin.calcalc.core.domain.model.MealType
 import com.jacqulin.calcalc.core.util.effects.SnackbarMessageCode
 import com.jacqulin.calcalc.core.util.effects.UiEffect
 import com.jacqulin.calcalc.core.util.funtions.filterNumericInput
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,36 +74,23 @@ fun ManualAddMealScreen(
     val fatsFocus = remember { FocusRequester() }
     val carbsFocus = remember { FocusRequester() }
 
-    var snackbarMessage by remember { mutableStateOf<String?>(null) }
-    var snackbarIsError by remember { mutableStateOf(false) }
-    var snackbarVisible by remember { mutableStateOf(false) }
-    var snackbarJob by remember { mutableStateOf<Job?>(null) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val mealSaved = stringResource(R.string.effect_meal_saved)
+    val saveError = stringResource(R.string.effect_meal_save_error)
+    val changesSaved = stringResource(R.string.effect_changes_saved)
+    val navigateBack by rememberUpdatedState(onBackClick)
 
     LaunchedEffect(viewModel) {
         viewModel.effect.collect { effect ->
             when (effect) {
-                is UiEffect.CloseScreen -> onBackClick()
+                is UiEffect.CloseScreen -> navigateBack()
                 is UiEffect.ShowSnackbar -> {
-                    snackbarJob?.cancel()
-
-                    snackbarMessage = when (effect.messageCode) {
-                        SnackbarMessageCode.MEAL_SAVED -> "Блюдо успешно сохранено!"
-                        SnackbarMessageCode.MEAL_SAVE_ERROR -> "Ошибка сохранения"
-                        SnackbarMessageCode.CHANGES_SAVED -> "Изменения сохранены"
+                    val text = when (effect.messageCode) {
+                        SnackbarMessageCode.MEAL_SAVED -> mealSaved
+                        SnackbarMessageCode.MEAL_SAVE_ERROR -> saveError
+                        SnackbarMessageCode.CHANGES_SAVED -> changesSaved
                     }
-                    snackbarIsError = effect.isError
-                    snackbarVisible = true
-
-                    snackbarJob = launch {
-                        if (effect.isError) {
-                            delay(3000)
-                            snackbarVisible = false
-                        } else {
-                            delay(2000)
-                            snackbarVisible = false
-                            onBackClick()
-                        }
-                    }
+                    snackbarHostState.showSnackbar(text)
                 }
             }
         }
@@ -119,25 +99,13 @@ fun ManualAddMealScreen(
     Scaffold(
         modifier = modifier,
         snackbarHost = {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                contentAlignment = Alignment.BottomCenter
-            ) {
-                AnimatedVisibility(
-                    visible = snackbarVisible,
-                    enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
-                    exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
-                ) {
-                    snackbarMessage?.let { msg ->
-                        AddMealSnackbar(
-                            message = msg,
-                            type = if (snackbarIsError) SnackbarMessageCode.MEAL_SAVE_ERROR
-                                    else SnackbarMessageCode.MEAL_SAVED
-                        )
-                    }
-                }
+            SnackbarHost(hostState = snackbarHostState) { data ->
+                Snackbar(
+                    snackbarData = data,
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    shape = RoundedCornerShape(16.dp)
+                )
             }
         },
         containerColor = MaterialTheme.colorScheme.background
