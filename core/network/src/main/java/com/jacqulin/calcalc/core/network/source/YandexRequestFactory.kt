@@ -17,6 +17,11 @@ internal class YandexRequestFactory @Inject constructor() {
     ): YandexChatRequestDto =
         YandexChatRequestDto(
             model = YandexPromptProvider.modelUri(folderId, model),
+            reasoningEffort = when (model) {
+                YandexModel.GLM_5_4 -> "low"
+                YandexModel.DEEPSEEK_V4_1, YandexModel.QWEN_3_6 -> "none"
+            },
+            maxCompletionTokens = 1200,
             messages = listOf(
                 YandexMessageDto(
                     role = "system",

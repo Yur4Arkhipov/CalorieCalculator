@@ -10,8 +10,8 @@ data class YandexChatRequestDto(
     @SerialName("response_format")
     val responseFormat: YandexResponseFormatDto,
     @SerialName("max_completion_tokens")
-    val maxCompletionTokens: Int = 1200,
+    val maxCompletionTokens: Int,
     val temperature: Double = 0.2,
     @SerialName("reasoning_effort")
-    val reasoningEffort: String = "none",
+    val reasoningEffort: String,
 )

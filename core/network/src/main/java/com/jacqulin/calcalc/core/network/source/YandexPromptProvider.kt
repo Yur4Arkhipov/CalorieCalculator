@@ -17,6 +17,7 @@ internal object YandexPromptProvider {
     }
 
     val textSystemInstructions = """
+        Ответь одним JSON-объектом по схеме, без пояснений и Markdown.
         Оцени блюдо по текстовому описанию: определи его название, ингредиенты,
         примерный вес и КБЖУ.
     
