@@ -63,7 +63,7 @@ import com.jacqulin.calcalc.feature.home.ui.manual.components.ProductSearch
 import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealEffect
 import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealEvent
 import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealUiState
-import com.jacqulin.taskmanager.core.model.Ingredient
+import com.jacqulin.taskmanager.core.model.CatalogProduct
 
 @Composable
 fun ManualAddMealRoute(
@@ -278,7 +278,7 @@ internal fun ManualAddMealScreen(
             uiState.ingredients.forEachIndexed { index, ingredient ->
                 Spacer(Modifier.height(8.dp))
                 IngredientRow(ingredient) {
-                    onEvent(ManualAddMealEvent.RemoveIngredient(index))
+                    onEvent(ManualAddMealEvent.RemoveIngredient(uiState.selectedProducts[index].barcode))
                 }
             }
 
@@ -302,10 +302,10 @@ private fun ManualAddMealScreenPreview() {
         ManualAddMealScreen(
             uiState = ManualAddMealUiState(
                 mealName = "Berry oat bowl",
-                ingredients = listOf(
-                    Ingredient("Greek yogurt", 170, 102, 17, 1, 6),
-                    Ingredient("Rolled oats", 40, 152, 6, 3, 27),
-                    Ingredient("Blueberries", 60, 33, 0, 0, 9)
+                selectedProducts = listOf(
+                    CatalogProduct("1", "Greek yogurt", "", "", 60.0, 10.0, 1.0, 4.0),
+                    CatalogProduct("2", "Rolled oats", "", "", 380.0, 15.0, 7.0, 68.0),
+                    CatalogProduct("3", "Blueberries", "", "", 55.0, 0.7, 0.3, 15.0)
                 )
             ),
             onEvent = {},

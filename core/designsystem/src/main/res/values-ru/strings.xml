@@ -72,6 +72,22 @@
     <string name="home_manual_add_meal">Добавить блюдо</string>
     <string name="home_manual_total_nutrition">Итоговая пищевая ценность</string>
     <string name="home_manual_remove_ingredient">Удалить %1$s</string>
+    <string name="ingredient_search_title">Поиск ингредиентов</string>
+    <string name="ingredient_search_hint">Поиск по базе продуктов</string>
+    <string name="ingredient_search_placeholder">Найти продукт</string>
+    <string name="ingredient_search_clear">Очистить поиск</string>
+    <string name="ingredient_database">База продуктов</string>
+    <string name="ingredient_per_100">на 100 г</string>
+    <string name="ingredient_macros">%1$.0f ккал · Б %2$.1f · Ж %3$.1f · У %4$.1f</string>
+    <string name="ingredient_done">Готово</string>
+    <string name="ingredient_add_product">Добавить %1$s</string>
+    <string-array name="ingredient_quick_search">
+        <item>Молоко</item>
+        <item>Банан</item>
+        <item>Йогурт</item>
+        <item>Овсянка</item>
+        <item>Клубника</item>
+    </string-array>
     <string name="home_manual_find_ingredient">Найти и добавить ингредиент</string>
     <string name="home_manual_ingredient_amount">%1$d г</string>
     <string name="home_manual_search">Продукт, бренд или штрихкод</string>

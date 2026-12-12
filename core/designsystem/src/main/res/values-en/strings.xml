@@ -72,6 +72,22 @@
     <string name="home_manual_add_meal">Add meal</string>
     <string name="home_manual_total_nutrition">Total nutritional value</string>
     <string name="home_manual_remove_ingredient">Remove %1$s</string>
+    <string name="ingredient_search_title">Find ingredients</string>
+    <string name="ingredient_search_hint">Search the food database</string>
+    <string name="ingredient_search_placeholder">Search foods</string>
+    <string name="ingredient_search_clear">Clear search</string>
+    <string name="ingredient_database">Food database</string>
+    <string name="ingredient_per_100">per 100 g</string>
+    <string name="ingredient_macros">%1$.0f kcal · P %2$.1f · F %3$.1f · C %4$.1f</string>
+    <string name="ingredient_done">Done</string>
+    <string name="ingredient_add_product">Add %1$s</string>
+    <string-array name="ingredient_quick_search">
+        <item>Milk</item>
+        <item>Banana</item>
+        <item>Yogurt</item>
+        <item>Oats</item>
+        <item>Strawberries</item>
+    </string-array>
     <string name="home_manual_find_ingredient">Find and add ingredient</string>
     <string name="home_manual_ingredient_amount">%1$d g</string>
     <string name="home_manual_search">Product, brand or barcode</string>
