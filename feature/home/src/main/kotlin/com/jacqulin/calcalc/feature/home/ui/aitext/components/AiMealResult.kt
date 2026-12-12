@@ -1,18 +1,13 @@
 package com.jacqulin.calcalc.feature.home.ui.aitext.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -40,11 +35,10 @@ import androidx.compose.ui.unit.dp
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.extensions.displayName
 import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
-import com.jacqulin.calcalc.core.designsystem.theme.CarbsMain
-import com.jacqulin.calcalc.core.designsystem.theme.FatMain
-import com.jacqulin.calcalc.core.designsystem.theme.ProteinMain
 import com.jacqulin.calcalc.core.domain.model.MealType
 import com.jacqulin.calcalc.feature.home.ui.components.CreateMealHeader
+import com.jacqulin.calcalc.feature.home.ui.components.MealPanel
+import com.jacqulin.calcalc.feature.home.ui.components.NutritionSummary
 import com.jacqulin.taskmanager.core.model.Ingredient
 import com.jacqulin.taskmanager.core.model.Nutrition
 
@@ -101,88 +95,28 @@ internal fun AiMealResult(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        ResultPanel {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = stringResource(R.string.ai_estimated),
-                    style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.weight(1f),
-                )
-
-                Text(
-                    text = stringResource(R.string.ai_edit_nutrition),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickable(
-                            interactionSource = null,
-                            indication = ripple(color = MaterialTheme.colorScheme.primary),
-                            enabled = enabled,
-                            role = Role.Button,
-                            onClick = { editor = MealEditor.Nutrition }
-                        )
-                        .padding(horizontal = 8.dp, vertical = 6.dp)
-                )
-            }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = nutrition.calories.toString(),
-                    style = MaterialTheme.typography.displayMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.alignByBaseline()
-                )
-
-                Text(
-                   text = stringResource(R.string.calories_suffix),
-                    modifier = Modifier.alignByBaseline()
-                )
-            }
-
-            val macros = listOf(
-                Triple(R.string.proteins, nutrition.protein, ProteinMain),
-                Triple(R.string.fats, nutrition.fat, FatMain),
-                Triple(R.string.carbs, nutrition.carb, CarbsMain)
-            )
-
-            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                macros.forEach { (_, grams, color) ->
-                    Spacer(Modifier
-                        .weight(grams.coerceAtLeast(1).toFloat())
-                        .height(6.dp)
-                        .background(color, RoundedCornerShape(4.dp))
+        NutritionSummary(
+            nutrition = nutrition,
+            title = stringResource(R.string.ai_estimated)
+        ) {
+            Text(
+                text = stringResource(R.string.ai_edit_nutrition),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.primary),
+                        enabled = enabled,
+                        role = Role.Button,
+                        onClick = { editor = MealEditor.Nutrition }
                     )
-                }
-            }
-
-            Row {
-                macros.forEach { (label, grams, color) ->
-                    Column(Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Spacer(Modifier
-                                .size(8.dp)
-                                .background(color, RoundedCornerShape(4.dp))
-                            )
-
-                            Spacer(Modifier.width(6.dp))
-
-                            Text(
-                                text = stringResource(label),
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                        }
-
-                        Text(
-                            text = "$grams ${stringResource(R.string.weight_suffix)}",
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                    }
-                }
-            }
+                    .padding(horizontal = 8.dp, vertical = 6.dp)
+            )
         }
 
-        ResultPanel {
+        MealPanel {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = stringResource(R.string.review_meal_ingredients),
@@ -275,22 +209,6 @@ internal fun AiMealResult(
                 onChange(it)
                 editor = null
             }
-        )
-    }
-}
-
-@Composable
-private fun ResultPanel(content: @Composable ColumnScope.() -> Unit) {
-    Surface(
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surface
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            content = content
         )
     }
 }

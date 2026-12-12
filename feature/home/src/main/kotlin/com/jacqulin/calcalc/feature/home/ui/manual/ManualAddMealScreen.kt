@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -21,9 +23,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -31,7 +33,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -56,6 +57,8 @@ import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
 import com.jacqulin.calcalc.core.util.effects.SnackbarMessageCode
 import com.jacqulin.calcalc.feature.home.ui.components.CreateMealHeader
 import com.jacqulin.calcalc.feature.home.ui.components.MealTypeSelector
+import com.jacqulin.calcalc.feature.home.ui.components.NutritionSummary
+import com.jacqulin.calcalc.feature.home.ui.manual.components.IngredientRow
 import com.jacqulin.calcalc.feature.home.ui.manual.components.ProductSearch
 import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealEffect
 import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealEvent
@@ -123,7 +126,29 @@ internal fun ManualAddMealScreen(
                 )
             }
         },
-        containerColor = MaterialTheme.colorScheme.background
+        containerColor = MaterialTheme.colorScheme.background,
+        bottomBar = {
+            Box(
+                Modifier.fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.background)
+                    .navigationBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+            ) {
+                Button(
+                    onClick = {
+                        focusManager.clearFocus()
+                        onEvent(ManualAddMealEvent.OnSaveClick)
+                    },
+                    enabled = uiState.canSave,
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 52.dp)
+                ) {
+                    Text(stringResource(if (uiState.isSaving) R.string.home_ai_text_saving else R.string.save))
+                }
+            }
+        }
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -140,7 +165,10 @@ internal fun ManualAddMealScreen(
                 ) {
                     focusManager.clearFocus(force = true)
                 }
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(
+                    state = rememberScrollState(),
+                    overscrollEffect = null
+                ),
         ) {
             CreateMealHeader(
                 title = stringResource(R.string.home_manual_add_meal),
@@ -247,49 +275,27 @@ internal fun ManualAddMealScreen(
                 onClick = { onEvent(ManualAddMealEvent.OnSearchClick) },
             )
 
-/*            uiState.ingredients.forEachIndexed { index, ingredient ->
+            uiState.ingredients.forEachIndexed { index, ingredient ->
                 Spacer(Modifier.height(8.dp))
                 IngredientRow(ingredient) {
                     onEvent(ManualAddMealEvent.RemoveIngredient(index))
                 }
-            }*/
-        }
-    }
-}
-
-@Composable
-private fun IngredientRow(ingredient: Ingredient, onRemove: () -> Unit) {
-    Surface(shape = RoundedCornerShape(16.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(ingredient.name, style = MaterialTheme.typography.titleSmall)
-                Text(
-                    stringResource(R.string.home_manual_ingredient_amount, ingredient.weight),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
             }
-            Text(
-                stringResource(R.string.home_ai_text_calories_suffix, ingredient.calories),
-                style = MaterialTheme.typography.labelLarge
+
+            Spacer(Modifier.height(16.dp))
+
+            NutritionSummary(
+                nutrition = uiState.nutrition,
+                title = stringResource(R.string.home_manual_total_nutrition),
+                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.28f)
             )
-            IconButton(onClick = onRemove) {
-                Icon(
-                    painterResource(R.drawable.ic_cancel),
-                    contentDescription = stringResource(R.string.ai_remove_ingredient),
-                    modifier = Modifier.size(20.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+
+            Spacer(Modifier.height(16.dp))
         }
     }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, widthDp = 390, heightDp = 920)
 @Composable
 private fun ManualAddMealScreenPreview() {
     CalorieCalculatorTheme {
@@ -297,10 +303,9 @@ private fun ManualAddMealScreenPreview() {
             uiState = ManualAddMealUiState(
                 mealName = "Berry oat bowl",
                 ingredients = listOf(
-                    Ingredient("Oats", 50, 185, 6, 4, 31),
-                    Ingredient("Milk", 150, 78, 5, 4, 7),
-                    Ingredient("Blueberries", 50, 29, 0, 0, 7),
-                    Ingredient("Honey", 10, 30, 0, 0, 8)
+                    Ingredient("Greek yogurt", 170, 102, 17, 1, 6),
+                    Ingredient("Rolled oats", 40, 152, 6, 3, 27),
+                    Ingredient("Blueberries", 60, 33, 0, 0, 9)
                 )
             ),
             onEvent = {},

@@ -70,8 +70,10 @@
     <!-- Home -> Manual add meal -->
     <string name="home_manual_back">Вернуться назад</string>
     <string name="home_manual_add_meal">Добавить блюдо</string>
+    <string name="home_manual_total_nutrition">Итоговая пищевая ценность</string>
+    <string name="home_manual_remove_ingredient">Удалить %1$s</string>
     <string name="home_manual_find_ingredient">Найти и добавить ингредиент</string>
-    <string name="home_manual_ingredient_amount">%1$d г или мл</string>
+    <string name="home_manual_ingredient_amount">%1$d г</string>
     <string name="home_manual_search">Продукт, бренд или штрихкод</string>
     <string name="home_manual_search_empty">Продукты не найдены</string>
     <string name="home_manual_search_error">Не удалось выполнить поиск по каталогу</string>

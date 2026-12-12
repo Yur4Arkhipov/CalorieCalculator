@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
 import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
 import com.jacqulin.calcalc.core.designsystem.R
+import com.jacqulin.calcalc.feature.home.model.toMealNutrition
 import com.jacqulin.taskmanager.core.model.Ingredient
 import com.jacqulin.taskmanager.core.model.Nutrition
 import kotlin.math.roundToInt
@@ -199,7 +200,7 @@ private fun MealResultEditorContent(
                         )
                         val items = meal.ingredient.toMutableList()
                         if (index == null) items.add(changed) else items[index] = changed
-                        meal.withIngredients(items)
+                        items.toMealNutrition(meal.name)
                     }
                 }
                 onSave(result)
@@ -214,7 +215,7 @@ private fun MealResultEditorContent(
             TextButton(
                 onClick = {
                     onSave(
-                        meal.withIngredients(meal.ingredient.filterIndexed { i, _ -> i != index })
+                        meal.ingredient.filterIndexed { i, _ -> i != index }.toMealNutrition(meal.name)
                     )
                 },
                 modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -227,15 +228,6 @@ private fun MealResultEditorContent(
         }
     }
 }
-
-private fun Nutrition.withIngredients(items: List<Ingredient>): Nutrition = copy(
-    ingredient = items,
-    weight = items.sumOf { it.weight },
-    calories = items.sumOf { it.calories },
-    protein = items.sumOf { it.protein },
-    fat = items.sumOf { it.fat },
-    carb = items.sumOf { it.carb }
-)
 
 @Composable
 private fun NumberInput(

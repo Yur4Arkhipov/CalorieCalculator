@@ -1,8 +1,10 @@
 package com.jacqulin.calcalc.feature.home.ui.manual.model
 
 import com.jacqulin.calcalc.core.domain.model.MealType
+import com.jacqulin.calcalc.feature.home.model.toMealNutrition
 import com.jacqulin.taskmanager.core.model.CatalogProduct
 import com.jacqulin.taskmanager.core.model.Ingredient
+import com.jacqulin.taskmanager.core.model.Nutrition
 
 data class ManualAddMealUiState(
     val productQuery: String = "",
@@ -15,5 +17,13 @@ data class ManualAddMealUiState(
     val calories: String = "",
     val proteins: String = "",
     val fats: String = "",
-    val carbs: String = ""
-)
+    val carbs: String = "",
+    val isSaving: Boolean = false,
+    val isSaved: Boolean = false
+) {
+    val canSave: Boolean
+        get() = !isSaving && !isSaved && mealName.isNotBlank() && ingredients.isNotEmpty()
+
+    val nutrition: Nutrition
+        get() = ingredients.toMealNutrition(mealName)
+}
