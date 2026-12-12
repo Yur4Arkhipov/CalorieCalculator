@@ -27,6 +27,7 @@ import com.jacqulin.calcalc.core.domain.repository.AiTokensRepository
 import com.jacqulin.calcalc.core.domain.repository.ImageRepository
 import com.jacqulin.calcalc.core.domain.repository.LanguageRepository
 import com.jacqulin.calcalc.core.domain.repository.MealRepository
+import com.jacqulin.calcalc.core.domain.repository.ProductRepository
 import com.jacqulin.calcalc.core.domain.repository.SelectedDateHolder
 import com.jacqulin.calcalc.core.domain.repository.UiPreferencesRepository
 import com.jacqulin.calcalc.core.domain.repository.UserPreferencesRepository
@@ -40,6 +41,7 @@ import com.jacqulin.calcalc.core.domain.usecase.ObserveSelectedDateUseCase
 import com.jacqulin.calcalc.core.domain.usecase.ObserveUserProfileUseCase
 import com.jacqulin.calcalc.core.domain.usecase.RefineMealUseCase
 import com.jacqulin.calcalc.core.domain.usecase.SaveManualAddMealDBUseCase
+import com.jacqulin.calcalc.core.domain.usecase.SearchProductsUseCase
 import com.jacqulin.calcalc.core.domain.usecase.SetSelectedDateUseCase
 import com.jacqulin.calcalc.core.domain.usecase.UpdateMealUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.CheckAiTokensSavedUseCase
@@ -62,6 +64,10 @@ import dagger.hilt.components.SingletonComponent
 @Module
 @InstallIn(SingletonComponent::class)
 object UseCaseModule {
+
+    @Provides
+    fun provideSearchProductsUseCase(repository: ProductRepository) =
+        SearchProductsUseCase(repository)
 
     @Provides
     fun provideGetDayDataUseCase(mealRepository: MealRepository) : GetDayDataUseCase {
