@@ -1,4 +1,4 @@
-package com.jacqulin.calcalc.feature.home.ui.aitext.components
+package com.jacqulin.calcalc.feature.home.ui.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -21,7 +21,8 @@ import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
 
 @Composable
-fun AiMealDescriptionHeader(
+fun CreateMealHeader(
+    title: String,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -47,7 +48,7 @@ fun AiMealDescriptionHeader(
         Spacer(Modifier.width(20.dp))
 
         Text(
-            text = stringResource(R.string.home_ai_add_meal),
+            text = title,
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f)
@@ -59,6 +60,9 @@ fun AiMealDescriptionHeader(
 @Composable
 private fun AiMealDescriptionHeaderPreview() {
     CalorieCalculatorTheme {
-        AiMealDescriptionHeader(onBackClick = {})
+        CreateMealHeader(
+            title = "Create Meal",
+            onBackClick = {}
+        )
     }
 }

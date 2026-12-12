@@ -44,7 +44,6 @@ import com.jacqulin.calcalc.core.util.effects.SnackbarMessageCode
 import com.jacqulin.calcalc.core.util.effects.UiEffect
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiDescriptionSection
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealAnalyzeButton
-import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealDescriptionHeader
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealTipsCard
 import com.jacqulin.calcalc.feature.home.ui.components.AiMealTypeSelector
 import androidx.activity.compose.BackHandler
@@ -55,6 +54,7 @@ import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealResult
+import com.jacqulin.calcalc.feature.home.ui.components.CreateMealHeader
 import com.jacqulin.taskmanager.core.model.Ingredient
 import com.jacqulin.taskmanager.core.model.Nutrition
 import kotlinx.coroutines.flow.collectLatest
@@ -198,7 +198,10 @@ fun AiMealDescriptionScreen(
                 },
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            AiMealDescriptionHeader(onBackClick = onBackClick)
+            CreateMealHeader(
+                title = stringResource(R.string.home_ai_add_meal),
+                onBackClick = onBackClick
+            )
 
             Box(
                 modifier = Modifier.fillMaxWidth(),

@@ -44,6 +44,7 @@ import com.jacqulin.calcalc.core.designsystem.theme.CarbsMain
 import com.jacqulin.calcalc.core.designsystem.theme.FatMain
 import com.jacqulin.calcalc.core.designsystem.theme.ProteinMain
 import com.jacqulin.calcalc.core.domain.model.MealType
+import com.jacqulin.calcalc.feature.home.ui.components.CreateMealHeader
 import com.jacqulin.taskmanager.core.model.Ingredient
 import com.jacqulin.taskmanager.core.model.Nutrition
 
@@ -69,7 +70,10 @@ internal fun AiMealResult(
             .padding(horizontal = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        AiMealDescriptionHeader(onBackClick = onBack)
+        CreateMealHeader(
+            title = stringResource(R.string.home_ai_add_meal),
+            onBackClick = onBack
+        )
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
