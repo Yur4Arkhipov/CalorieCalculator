@@ -22,6 +22,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
@@ -36,13 +40,15 @@ import com.jacqulin.calcalc.feature.home.ui.manual.components.DatabaseProductRow
 import com.jacqulin.calcalc.feature.home.ui.manual.components.IngredientSearchBar
 import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealEvent
 import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealUiState
+import com.jacqulin.calcalc.feature.home.ui.manual.model.MealPortion
 import com.jacqulin.taskmanager.core.model.CatalogProduct
 
 @Composable
 internal fun IngredientSearchScreen(
     state: ManualAddMealUiState,
     onEvent: (ManualAddMealEvent) -> Unit,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onDetails: (String) -> Unit
 ) {
     val listState = rememberLazyListState()
     val focusManager = LocalFocusManager.current
@@ -53,11 +59,15 @@ internal fun IngredientSearchScreen(
         }
     }
 
-    LaunchedEffect(
-        state.productQuery,
-        state.selectedProducts.firstOrNull()?.barcode
-    ) {
-        listState.scrollToItem(0)
+    val firstBarcode = state.portions.firstOrNull()?.barcode
+    var previousQuery by rememberSaveable { mutableStateOf(state.productQuery) }
+    var previousBarcode by rememberSaveable { mutableStateOf(firstBarcode) }
+    LaunchedEffect(state.productQuery, firstBarcode) {
+        if (previousQuery != state.productQuery || previousBarcode != firstBarcode) {
+            listState.scrollToItem(0)
+            previousQuery = state.productQuery
+            previousBarcode = firstBarcode
+        }
     }
 
     Scaffold(
@@ -120,15 +130,16 @@ internal fun IngredientSearchScreen(
                 overscrollEffect = null
             ) {
                 items(
-                    items = state.selectedProducts,
+                    items = state.portions,
                     key = { it.barcode }
-                ) { product ->
+                ) { portion ->
                     DatabaseProductRow(
-                        product = product,
-                        selected = true,
+                        product = portion.product,
+                        portion = portion,
+                        onDetails = { onDetails(portion.barcode) },
                         modifier = Modifier.animateItem()
                     ) {
-                        onEvent(ManualAddMealEvent.RemoveIngredient(product.barcode))
+                        onEvent(ManualAddMealEvent.RemoveIngredient(portion.barcode))
                     }
                 }
                 when {
@@ -157,7 +168,7 @@ internal fun IngredientSearchScreen(
                     ) { product ->
                         DatabaseProductRow(
                             product = product,
-                            selected = false,
+                            onDetails = { onDetails(product.barcode) },
                             modifier = Modifier.animateItem()
                         ) {
                             focusManager.clearFocus()
@@ -177,14 +188,15 @@ private fun IngredientSearchScreenPreview() {
         IngredientSearchScreen(
             state = ManualAddMealUiState(
                 productQuery = "Молоко",
-                selectedProducts = listOf(CatalogProduct("1", "Молоко 3,2%", "Домик в деревне", "930 мл", 60.0, 3.0, 3.2, 4.7)),
+                portions = listOf(MealPortion(CatalogProduct("1", "Молоко 3,2%", "Домик в деревне", "930 мл", 60.0, 3.0, 3.2, 4.7))),
                 products = listOf(
                     CatalogProduct("2", "Молоко 2,5%", "Простоквашино", "1 л", 52.0, 3.0, 2.5, 4.7),
                     CatalogProduct("3", "Молоко овсяное", "", "1 л", 45.0, 1.0, 1.5, 6.9)
                 )
             ),
             onEvent = {},
-            onBackClick = {}
+            onBackClick = {},
+            onDetails = {}
         )
     }
 }
@@ -196,7 +208,7 @@ private fun IngredientSearchScreenSearchFailedPreview() {
         IngredientSearchScreen(
             state = ManualAddMealUiState(
                 productQuery = "Молоко",
-                selectedProducts = listOf(CatalogProduct("1", "Молоко 3,2%", "Домик в деревне", "930 мл", 60.0, 3.0, 3.2, 4.7)),
+                portions = listOf(MealPortion(CatalogProduct("1", "Молоко 3,2%", "Домик в деревне", "930 мл", 60.0, 3.0, 3.2, 4.7))),
                 products = listOf(
                     CatalogProduct("2", "Молоко 2,5%", "Простоквашино", "1 л", 52.0, 3.0, 2.5, 4.7),
                     CatalogProduct("3", "Молоко овсяное", "", "1 л", 45.0, 1.0, 1.5, 6.9)
@@ -204,7 +216,8 @@ private fun IngredientSearchScreenSearchFailedPreview() {
                 searchFailed = true
             ),
             onEvent = {},
-            onBackClick = {}
+            onBackClick = {},
+            onDetails = {}
         )
     }
 }
@@ -216,11 +229,12 @@ private fun IngredientSearchScreenSearchEmptyPreview() {
         IngredientSearchScreen(
             state = ManualAddMealUiState(
                 productQuery = "Молоко",
-                selectedProducts = listOf(CatalogProduct("1", "Молоко 3,2%", "Домик в деревне", "930 мл", 60.0, 3.0, 3.2, 4.7)),
+                portions = listOf(MealPortion(CatalogProduct("1", "Молоко 3,2%", "Домик в деревне", "930 мл", 60.0, 3.0, 3.2, 4.7))),
                 products = emptyList(),
             ),
             onEvent = {},
-            onBackClick = {}
+            onBackClick = {},
+            onDetails = {}
         )
     }
 }

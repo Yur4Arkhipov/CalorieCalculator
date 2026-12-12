@@ -26,18 +26,22 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.jacqulin.calcalc.core.designsystem.R
+import com.jacqulin.calcalc.feature.home.ui.manual.model.MealPortion
 import com.jacqulin.taskmanager.core.model.CatalogProduct
 
 @Composable
 internal fun DatabaseProductRow(
     product: CatalogProduct,
-    selected: Boolean,
+    onDetails: () -> Unit,
     modifier: Modifier = Modifier,
+    portion: MealPortion? = null,
     onToggle: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
+    val selected = portion != null
 
     Surface(
+        onClick = onDetails,
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
         border = if (selected) BorderStroke(1.dp, colors.primary.copy(alpha = 0.4f)) else null
@@ -74,10 +78,20 @@ internal fun DatabaseProductRow(
                 }
 
                 Text(
-                    text = stringResource(
-                        R.string.ingredient_macros,
-                        product.kcal100, product.protein100, product.fat100, product.carbs100
-                    ),
+                    text = if (portion == null) {
+                        stringResource(
+                            R.string.ingredient_macros,
+                            product.kcal100, product.protein100, product.fat100, product.carbs100
+                        )
+                    } else {
+                        val item = portion.toIngredient()
+                        stringResource(R.string.home_manual_ingredient_amount, item.weight) + " · " +
+                            stringResource(
+                                R.string.ingredient_macros,
+                                item.calories.toDouble(), item.protein.toDouble(),
+                                item.fat.toDouble(), item.carb.toDouble()
+                            )
+                    },
                     style = MaterialTheme.typography.labelSmall,
                     color = colors.onSurfaceVariant
                 )
@@ -114,6 +128,6 @@ fun DatabaseProductRowPreview() = DatabaseProductRow(
         fat100 = 0.2,
         carbs100 = 13.8
     ),
-    selected = false,
+    onDetails = {},
     onToggle = {}
 )

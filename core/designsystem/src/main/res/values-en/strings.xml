@@ -72,6 +72,16 @@
     <string name="home_manual_add_meal">Add meal</string>
     <string name="home_manual_total_nutrition">Total nutritional value</string>
     <string name="home_manual_remove_ingredient">Remove %1$s</string>
+    <string name="portion_title">Ingredient details</string>
+    <string name="portion_subtitle">Set a portion for this meal</string>
+    <string name="portion_weight">Portion weight</string>
+    <string name="portion_total">Nutrition for this portion</string>
+    <string name="portion_note">Nutrition updates with the portion weight. Changes apply only to this meal.</string>
+    <string name="portion_base">Nutrition per 100 g</string>
+    <string name="portion_less">Decrease weight</string>
+    <string name="portion_more">Increase weight</string>
+    <string name="portion_invalid">Enter a weight from 1 to 999 g</string>
+    <string name="portion_values_invalid">Enter 0–1000 kcal and 0–100 g for each nutrient</string>
     <string name="ingredient_search_title">Find ingredients</string>
     <string name="ingredient_search_hint">Search the food database</string>
     <string name="ingredient_search_placeholder">Search foods</string>

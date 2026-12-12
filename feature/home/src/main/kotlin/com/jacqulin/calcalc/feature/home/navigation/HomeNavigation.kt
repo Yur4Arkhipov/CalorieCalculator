@@ -1,6 +1,7 @@
 package com.jacqulin.calcalc.feature.home.navigation
 
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
@@ -17,6 +18,9 @@ import androidx.navigation.toRoute
 import com.jacqulin.calcalc.core.domain.model.TempImage
 import com.jacqulin.calcalc.feature.home.ui.manual.ManualAddMealRoute
 import com.jacqulin.calcalc.feature.home.ui.manual.IngredientSearchScreen
+import com.jacqulin.calcalc.feature.home.ui.manual.IngredientDetailsScreen
+import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealEvent
+import com.jacqulin.calcalc.feature.home.ui.manual.model.MealPortion
 import com.jacqulin.calcalc.feature.home.ui.manual.ManualAddMealScreenViewModel
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -39,6 +43,9 @@ data object ManualAddMealRoute
 
 @Serializable
 private data object IngredientSearchRoute
+
+@Serializable
+private data class IngredientDetailsRoute(val barcode: String)
 
 @Serializable
 data object HomeBaseRoute
@@ -118,8 +125,33 @@ fun NavGraphBuilder.homeSection(
             IngredientSearchScreen(
                 state = state,
                 onEvent = viewModel::onEvent,
+                onDetails = { barcode ->
+                    navController.navigate(IngredientDetailsRoute(barcode)) { launchSingleTop = true }
+                },
                 onBackClick = onBackClick
             )
+        }
+
+        composable<IngredientDetailsRoute> { entry ->
+            val mealEntry = remember(entry) { navController.getBackStackEntry<ManualAddMealRoute>() }
+            val viewModel = hiltViewModel<ManualAddMealScreenViewModel>(mealEntry)
+            val barcode = entry.toRoute<IngredientDetailsRoute>().barcode
+            val state = remember(entry) { viewModel.uiState.value }
+            val selected = state.portions.firstOrNull { it.barcode == barcode }
+            val portion = selected ?: state.products?.firstOrNull { it.barcode == barcode }?.let { MealPortion(it) }
+            if (portion == null) {
+                LaunchedEffect(entry) { onBackClick() }
+            } else {
+                IngredientDetailsScreen(
+                    initial = portion,
+                    selected = selected != null,
+                    onBackClick = onBackClick,
+                    onConfirm = {
+                        viewModel.onEvent(ManualAddMealEvent.SavePortion(it))
+                        onBackClick()
+                    }
+                )
+            }
         }
 
         composable<MealReviewRoute> { backStackEntry ->

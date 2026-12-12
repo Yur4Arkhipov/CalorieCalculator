@@ -5,6 +5,7 @@ import com.jacqulin.taskmanager.core.model.CatalogProduct
 
 sealed class ManualAddMealEvent {
     data class AddIngredient(val product: CatalogProduct) : ManualAddMealEvent()
+    data class SavePortion(val portion: MealPortion) : ManualAddMealEvent()
     data class RemoveIngredient(val barcode: String) : ManualAddMealEvent()
     data class ProductQueryChanged(val query: String) : ManualAddMealEvent()
     data class MealNameChanged(val name: String) : ManualAddMealEvent()

@@ -73,6 +73,16 @@
     <string name="home_manual_add_meal">Добавить блюдо</string>
     <string name="home_manual_total_nutrition">Итоговая пищевая ценность</string>
     <string name="home_manual_remove_ingredient">Удалить %1$s</string>
+    <string name="portion_title">Подробности ингредиента</string>
+    <string name="portion_subtitle">Укажите порцию для этого блюда</string>
+    <string name="portion_weight">Вес порции</string>
+    <string name="portion_total">КБЖУ порции</string>
+    <string name="portion_note">КБЖУ меняются вместе с весом. Правки действуют только для этого блюда.</string>
+    <string name="portion_base">Пищевая ценность на 100 г</string>
+    <string name="portion_less">Уменьшить вес</string>
+    <string name="portion_more">Увеличить вес</string>
+    <string name="portion_invalid">Введите вес от 1 до 999 г</string>
+    <string name="portion_values_invalid">Укажите калорийность от 0 до 1000 ккал и каждый нутриент от 0 до 100 г</string>
     <string name="ingredient_search_title">Поиск ингредиентов</string>
     <string name="ingredient_search_hint">Поиск по базе продуктов</string>
     <string name="ingredient_search_placeholder">Найти продукт</string>
