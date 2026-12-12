@@ -1,4 +1,4 @@
-package com.jacqulin.calcalc.core.data.local.dao
+package com.jacqulin.calcalc.core.database.dao
 
 import androidx.room.Dao
 import androidx.room.Delete
@@ -7,9 +7,9 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
-import com.jacqulin.calcalc.core.data.local.entities.IngredientEntity
-import com.jacqulin.calcalc.core.data.local.entities.MealEntity
-import com.jacqulin.calcalc.core.data.local.models.MealWithIngredients
+import com.jacqulin.calcalc.core.database.entity.IngredientEntity
+import com.jacqulin.calcalc.core.database.entity.MealEntity
+import com.jacqulin.calcalc.core.database.entity.MealWithIngredients
 import kotlinx.coroutines.flow.Flow
 
 @Dao

@@ -1,4 +1,4 @@
-package com.jacqulin.calcalc.core.data.local.entities
+package com.jacqulin.calcalc.core.database.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

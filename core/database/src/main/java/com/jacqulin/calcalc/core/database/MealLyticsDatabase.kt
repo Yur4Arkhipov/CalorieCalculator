@@ -1,12 +1,12 @@
-package com.jacqulin.calcalc.core.data.local.database
+package com.jacqulin.calcalc.core.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
-import com.jacqulin.calcalc.core.data.local.dao.MealDao
-import com.jacqulin.calcalc.core.data.local.entities.IngredientEntity
-import com.jacqulin.calcalc.core.data.local.entities.MealEntity
+import com.jacqulin.calcalc.core.database.dao.MealDao
+import com.jacqulin.calcalc.core.database.entity.IngredientEntity
+import com.jacqulin.calcalc.core.database.entity.MealEntity
 
 @Database(
     entities = [
@@ -16,7 +16,7 @@ import com.jacqulin.calcalc.core.data.local.entities.MealEntity
     version = 4,
     exportSchema = true
 )
-abstract class MealDatabase : RoomDatabase() {
+abstract class MealLyticsDatabase : RoomDatabase() {
     abstract fun mealDao(): MealDao
 
     companion object {

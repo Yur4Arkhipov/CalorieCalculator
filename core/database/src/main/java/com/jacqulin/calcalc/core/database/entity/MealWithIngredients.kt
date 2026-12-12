@@ -1,10 +1,7 @@
-package com.jacqulin.calcalc.core.data.local.models
+package com.jacqulin.calcalc.core.database.entity
 
 import androidx.room.Embedded
 import androidx.room.Relation
-import com.jacqulin.calcalc.core.data.local.entities.IngredientEntity
-import com.jacqulin.calcalc.core.data.local.entities.MealEntity
-import com.jacqulin.calcalc.core.data.local.entities.toDomain
 import com.jacqulin.calcalc.core.domain.model.Meal
 
 data class MealWithIngredients(

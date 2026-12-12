@@ -1,10 +1,9 @@
 package com.jacqulin.calcalc.core.data.repository
 
-import com.jacqulin.calcalc.core.data.local.dao.MealDao
-import com.jacqulin.calcalc.core.data.local.entities.IngredientEntity
-import com.jacqulin.calcalc.core.data.local.entities.MealEntity
-import com.jacqulin.calcalc.core.data.local.entities.toDomain
-import com.jacqulin.calcalc.core.data.local.models.toDomain
+import com.jacqulin.calcalc.core.database.dao.MealDao
+import com.jacqulin.calcalc.core.database.entity.IngredientEntity
+import com.jacqulin.calcalc.core.database.entity.MealEntity
+import com.jacqulin.calcalc.core.database.entity.toDomain
 import com.jacqulin.calcalc.core.domain.model.DayData
 import com.jacqulin.calcalc.core.domain.model.MacroNutrients
 import com.jacqulin.calcalc.core.domain.model.Meal

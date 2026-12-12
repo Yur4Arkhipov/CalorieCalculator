@@ -46,6 +46,7 @@ dependencies {
     implementation(project(":core:platform"))
     implementation(project(":core:datastore"))
     implementation(project(":core:network"))
+    implementation(project(":core:database"))
 
     // Dagger hilt
     implementation(libs.hilt.android)
