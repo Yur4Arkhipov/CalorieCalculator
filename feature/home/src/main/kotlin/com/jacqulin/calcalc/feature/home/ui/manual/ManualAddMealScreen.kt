@@ -57,22 +57,15 @@ import com.jacqulin.calcalc.core.domain.model.MealType
 import com.jacqulin.calcalc.core.util.effects.SnackbarMessageCode
 import com.jacqulin.calcalc.core.util.effects.UiEffect
 import com.jacqulin.calcalc.core.util.funtions.filterNumericInput
+import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealEvent
+import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealUiState
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ManualAddMealScreen(
-    modifier: Modifier = Modifier,
+fun ManualAddMealRoute(
     viewModel: ManualAddMealScreenViewModel = hiltViewModel(),
-    onBackClick: () -> Unit = { },
+    onBackClick: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
-    val focusManager = LocalFocusManager.current
-    val nameFocus = remember { FocusRequester() }
-    val caloriesFocus = remember { FocusRequester() }
-    val proteinsFocus = remember { FocusRequester() }
-    val fatsFocus = remember { FocusRequester() }
-    val carbsFocus = remember { FocusRequester() }
 
     val snackbarHostState = remember { SnackbarHostState() }
     val mealSaved = stringResource(R.string.effect_meal_saved)
@@ -95,6 +88,29 @@ fun ManualAddMealScreen(
             }
         }
     }
+
+    ManualAddMealScreen(
+        uiState = uiState,
+        onEvent = viewModel::onEvent,
+        snackbarHostState = snackbarHostState
+    )
+}
+
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ManualAddMealScreen(
+    uiState: ManualAddMealUiState,
+    onEvent: (ManualAddMealEvent) -> Unit,
+    modifier: Modifier = Modifier,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
+) {
+    val focusManager = LocalFocusManager.current
+    val nameFocus = remember { FocusRequester() }
+    val caloriesFocus = remember { FocusRequester() }
+    val proteinsFocus = remember { FocusRequester() }
+    val fatsFocus = remember { FocusRequester() }
+    val carbsFocus = remember { FocusRequester() }
 
     Scaffold(
         modifier = modifier,
@@ -136,7 +152,9 @@ fun ManualAddMealScreen(
             ) {
                 IconButton(
                     modifier = Modifier.size(26.dp),
-                    onClick = onBackClick
+                    onClick =  {
+                        onEvent(ManualAddMealEvent.OnBackClick)
+                    }
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_arrow_back),
@@ -165,7 +183,7 @@ fun ManualAddMealScreen(
                             isSelected = uiState.selectedMealType == mealType,
                             onClick = {
                                 focusManager.clearFocus(force = true)
-                                viewModel.onEvent(ManualAddMealEvent.MealTypeSelected(mealType))
+                                onEvent(ManualAddMealEvent.MealTypeSelected(mealType))
                             },
                             modifier = Modifier.weight(1f)
                         )
@@ -173,11 +191,17 @@ fun ManualAddMealScreen(
                 }
             }
 
+/*
+            ProductSearch(uiState) { query ->
+                onEvent(ManualAddMealEvent.ProductQueryChanged(query))
+            }
+*/
+
             OutlinedTextField(
                 value = uiState.mealName,
                 onValueChange = { input ->
                     if (input.length <= 36) {
-                        viewModel.onEvent(ManualAddMealEvent.MealNameChanged(input))
+                        onEvent(ManualAddMealEvent.MealNameChanged(input))
                     }
                 },
                 label = { Text(text = stringResource(R.string.home_manual_field_product_name)) } ,
@@ -206,7 +230,7 @@ fun ManualAddMealScreen(
                         maxLength = 4,
                         maxValue = 4000
                     )
-                    viewModel.onEvent(ManualAddMealEvent.MealWeightChanged(filtered))
+                    onEvent(ManualAddMealEvent.MealWeightChanged(filtered))
                 },
                 label = { Text(text = stringResource(R.string.home_manual_field_product_weight)) } ,
                 modifier = Modifier
@@ -245,7 +269,7 @@ fun ManualAddMealScreen(
                             maxLength = 4,
                             maxValue = 2500
                         )
-                        viewModel.onEvent(ManualAddMealEvent.CaloriesChanged(filtered))
+                        onEvent(ManualAddMealEvent.CaloriesChanged(filtered))
                     },
                     suffix = stringResource(R.string.calories_suffix),
                     focusRequester = caloriesFocus,
@@ -262,7 +286,7 @@ fun ManualAddMealScreen(
                             maxLength = 3,
                             maxValue = 150,
                         )
-                        viewModel.onEvent(ManualAddMealEvent.ProteinsChanged(filtered))
+                        onEvent(ManualAddMealEvent.ProteinsChanged(filtered))
                     },
                     suffix = stringResource(R.string.weight_suffix),
                     focusRequester = proteinsFocus,
@@ -285,7 +309,7 @@ fun ManualAddMealScreen(
                             maxLength = 3,
                             maxValue = 150,
                         )
-                        viewModel.onEvent(ManualAddMealEvent.FatsChanged(filtered))
+                        onEvent(ManualAddMealEvent.FatsChanged(filtered))
                     },
                     suffix = stringResource(R.string.weight_suffix),
                     focusRequester = fatsFocus,
@@ -302,7 +326,7 @@ fun ManualAddMealScreen(
                             maxLength = 3,
                             maxValue = 300,
                         )
-                        viewModel.onEvent(ManualAddMealEvent.CarbsChanged(filtered))
+                        onEvent(ManualAddMealEvent.CarbsChanged(filtered))
                     },
                     suffix = stringResource(R.string.weight_suffix),
                     focusRequester = carbsFocus,
@@ -317,7 +341,7 @@ fun ManualAddMealScreen(
             Button(
                 onClick = {
                     focusManager.clearFocus(force = true)
-                    viewModel.onEvent(ManualAddMealEvent.OnSaveClick)
+                    onEvent(ManualAddMealEvent.OnSaveClick)
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -338,3 +362,42 @@ fun ManualAddMealScreen(
         }
     }
 }
+/*
+@Composable
+private fun ProductSearch(state: ManualAddMealUiState, onQueryChange: (String) -> Unit) {
+    val focusManager = LocalFocusManager.current
+    OutlinedTextField(
+        value = state.productQuery,
+        onValueChange = onQueryChange,
+        modifier = Modifier.fillMaxWidth(),
+        label = { Text(stringResource(R.string.home_manual_search)) },
+        singleLine = true,
+        shape = RoundedCornerShape(12.dp),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() })
+    )
+
+    if (state.searchFailed) {
+        Text(stringResource(R.string.home_manual_search_error), color = MaterialTheme.colorScheme.error)
+    }
+    val products = state.products ?: return
+    if (products.isEmpty()) {
+        Text(stringResource(R.string.home_manual_search_empty))
+    }
+    products.forEach { product ->
+        Column {
+            Text(
+                text = listOf(product.name, product.brand).filter { it.isNotBlank() }.joinToString(" · "),
+                style = MaterialTheme.typography.titleSmall
+            )
+            Text(
+                text = stringResource(
+                    R.string.home_manual_search_macros,
+                    product.kcal100, product.protein100, product.fat100, product.carbs100
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}*/

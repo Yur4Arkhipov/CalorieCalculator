@@ -9,11 +9,11 @@ import com.jacqulin.calcalc.feature.home.ui.aitext.AiMealDescriptionRoute
 import com.jacqulin.calcalc.feature.home.ui.favorite.FavoriteMealChooseScreen
 import com.jacqulin.calcalc.feature.home.ui.home.HomeScreen
 import com.jacqulin.calcalc.feature.home.ui.macrodetail.MacroDetailScreen
-import com.jacqulin.calcalc.feature.home.ui.manual.ManualAddMealScreen
 import com.jacqulin.calcalc.feature.home.ui.review.MealReviewScreen
 import kotlinx.serialization.Serializable
 import androidx.navigation.toRoute
 import com.jacqulin.calcalc.core.domain.model.TempImage
+import com.jacqulin.calcalc.feature.home.ui.manual.ManualAddMealRoute
 import com.jacqulin.calcalc.feature.home.ui.mealdetail.MealDetailScreen
 
 @Serializable
@@ -95,7 +95,7 @@ fun NavGraphBuilder.homeSection(
         }
 
         composable<ManualAddMealRoute> {
-            ManualAddMealScreen(onBackClick = onBackClick)
+            ManualAddMealRoute(onBackClick = onBackClick)
         }
 
         composable<MealReviewRoute> { backStackEntry ->
