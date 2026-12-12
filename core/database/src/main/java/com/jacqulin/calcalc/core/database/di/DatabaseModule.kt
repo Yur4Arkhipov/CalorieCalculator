@@ -3,7 +3,6 @@ package com.jacqulin.calcalc.core.database.di
 import android.content.Context
 import androidx.room.Room
 import com.jacqulin.calcalc.core.database.MealLyticsDatabase
-import com.jacqulin.calcalc.core.database.MealLyticsDatabase.Companion.provideMigrations
 import com.jacqulin.calcalc.core.database.ProductDatabase
 import com.jacqulin.calcalc.core.database.dao.ProductDao
 import dagger.Module
@@ -25,7 +24,7 @@ object DatabaseModule {
             MealLyticsDatabase::class.java,
             "meal_db"
         )
-            .addMigrations(*provideMigrations())
+//            .addMigrations(*provideMigrations())
             .build()
 
     @Provides
