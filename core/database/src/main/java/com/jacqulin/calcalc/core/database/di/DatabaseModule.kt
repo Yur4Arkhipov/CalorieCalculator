@@ -4,7 +4,8 @@ import android.content.Context
 import androidx.room.Room
 import com.jacqulin.calcalc.core.database.MealLyticsDatabase
 import com.jacqulin.calcalc.core.database.MealLyticsDatabase.Companion.provideMigrations
-import com.jacqulin.calcalc.core.database.dao.MealDao
+import com.jacqulin.calcalc.core.database.ProductDatabase
+import com.jacqulin.calcalc.core.database.dao.ProductDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -27,7 +28,7 @@ object DatabaseModule {
             .addMigrations(*provideMigrations())
             .build()
 
-    /*@Provides
+    @Provides
     @Singleton
     fun provideProductDatabase(@ApplicationContext context: Context): ProductDatabase =
         Room.databaseBuilder(context, ProductDatabase::class.java, "products_ru.db")
@@ -35,5 +36,5 @@ object DatabaseModule {
             .build()
 
     @Provides
-    fun provideProductDao(db: ProductDatabase): ProductDao = db.productDao()*/
+    fun provideProductDao(db: ProductDatabase): ProductDao = db.productDao()
 }
