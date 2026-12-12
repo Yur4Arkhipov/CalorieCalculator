@@ -30,6 +30,7 @@ fun AppNavHost(
         modifier = modifier
     ) {
         homeSection(
+            navController = navController,
             onNavigateToFavoriteChoose = {
                 navController.navigateToFavoriteChoose()
             },

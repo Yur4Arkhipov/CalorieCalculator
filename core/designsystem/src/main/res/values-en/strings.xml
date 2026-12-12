@@ -70,6 +70,12 @@
     <!-- Home -> Manual add meal -->
     <string name="home_manual_back">Go back</string>
     <string name="home_manual_add_meal">Add meal</string>
+    <string name="home_manual_find_ingredient">Find and add ingredient</string>
+    <string name="home_manual_ingredient_amount">%1$d g or ml</string>
+    <string name="home_manual_search">Product, brand or barcode</string>
+    <string name="home_manual_search_empty">No products found</string>
+    <string name="home_manual_search_error">Could not search the catalog</string>
+    <string name="home_manual_search_macros">Per 100 g or ml · %1$.1f kcal · P %2$.1f g · F %3$.1f g · C %4$.1f g</string>
     <string name="home_manual_field_product_name">Meal name</string>
     <string name="home_manual_field_product_weight">Weight</string>
     <string name="home_manual_nutrition_value">Nutritional value</string>
@@ -103,6 +109,10 @@
     <string name="review_meal_weight_desc">AI Rating - Can Be Changed</string>
     <string name="review_meal_ai_desc">You can add or edit information:</string>
     <string name="review_meal_ingredients">Ingredients</string>
+    <plurals name="home_manual_ingredient_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
     <string name="review_meal_retry_send">Повторить</string>
 
     <!-- Effects -->

@@ -1,4 +1,4 @@
-package com.jacqulin.calcalc.feature.home.ui.aitext.components
+package com.jacqulin.calcalc.feature.home.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,7 +26,7 @@ import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
 import com.jacqulin.calcalc.core.domain.model.MealType
 
 @Composable
-fun AiMealTypeSelector(
+fun MealTypeSelector(
     selectedMealType: MealType,
     onMealTypeSelected: (MealType) -> Unit,
     modifier: Modifier = Modifier
@@ -78,7 +78,7 @@ fun AiMealTypeSelector(
 @Composable
 private fun AiMealTypeSelectorPreview() {
     CalorieCalculatorTheme {
-        AiMealTypeSelector(
+        MealTypeSelector(
             selectedMealType = MealType.BREAKFAST,
             onMealTypeSelected = {}
         )

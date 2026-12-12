@@ -70,6 +70,12 @@
     <!-- Home -> Manual add meal -->
     <string name="home_manual_back">Вернуться назад</string>
     <string name="home_manual_add_meal">Добавить блюдо</string>
+    <string name="home_manual_find_ingredient">Найти и добавить ингредиент</string>
+    <string name="home_manual_ingredient_amount">%1$d г или мл</string>
+    <string name="home_manual_search">Продукт, бренд или штрихкод</string>
+    <string name="home_manual_search_empty">Продукты не найдены</string>
+    <string name="home_manual_search_error">Не удалось выполнить поиск по каталогу</string>
+    <string name="home_manual_search_macros">На 100 г или мл · %1$.1f ккал · Б %2$.1f г · Ж %3$.1f г · У %4$.1f г</string>
     <string name="home_manual_field_product_name">Название блюда</string>
     <string name="home_manual_field_product_weight">Вес</string>
     <string name="home_manual_nutrition_value">Питательная ценность</string>
@@ -103,6 +109,10 @@
     <string name="review_meal_weight_desc">Оценка ИИ — можно изменить</string>
     <string name="review_meal_ai_desc">Вы можете дополнить или исправить информацию:</string>
     <string name="review_meal_ingredients">Ингредиенты</string>
+    <plurals name="home_manual_ingredient_count">
+        <item quantity="one">%1$d шт.</item>
+        <item quantity="other">%1$d шт.</item>
+    </plurals>
     <string name="review_meal_retry_send">Повторить</string>
 
 

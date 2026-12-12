@@ -1,5 +1,7 @@
 package com.jacqulin.calcalc.feature.home.navigation
 
+import androidx.compose.runtime.remember
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
@@ -14,6 +16,10 @@ import kotlinx.serialization.Serializable
 import androidx.navigation.toRoute
 import com.jacqulin.calcalc.core.domain.model.TempImage
 import com.jacqulin.calcalc.feature.home.ui.manual.ManualAddMealRoute
+import com.jacqulin.calcalc.feature.home.ui.manual.IngredientSearchScreen
+import com.jacqulin.calcalc.feature.home.ui.manual.ManualAddMealScreenViewModel
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jacqulin.calcalc.feature.home.ui.mealdetail.MealDetailScreen
 
 @Serializable
@@ -30,6 +36,9 @@ data object AiMealDescriptionRoute
 
 @Serializable
 data object ManualAddMealRoute
+
+@Serializable
+private data object IngredientSearchRoute
 
 @Serializable
 data object HomeBaseRoute
@@ -59,6 +68,7 @@ fun NavController.navigateToMealReview(temp: TempImage) = navigate(MealReviewRou
 fun NavController.navigateToMealDetail(mealId: Int) = navigate(MealDetailRoute(mealId))
 
 fun NavGraphBuilder.homeSection(
+    navController: NavController,
     onNavigateToFavoriteChoose: () -> Unit,
     onNavigateToMacroDetail: () -> Unit,
     onNavigateToAiMealDescription: () -> Unit,
@@ -95,7 +105,21 @@ fun NavGraphBuilder.homeSection(
         }
 
         composable<ManualAddMealRoute> {
-            ManualAddMealRoute(onBackClick = onBackClick)
+            ManualAddMealRoute(
+                onBackClick = onBackClick,
+                onSearchClick = { navController.navigate(IngredientSearchRoute) { launchSingleTop = true } }
+            )
+        }
+
+        composable<IngredientSearchRoute> { entry ->
+            val mealEntry = remember(entry) { navController.getBackStackEntry<ManualAddMealRoute>() }
+            val viewModel = hiltViewModel<ManualAddMealScreenViewModel>(mealEntry)
+            val state by viewModel.uiState.collectAsStateWithLifecycle()
+            IngredientSearchScreen(
+                state = state,
+                onEvent = viewModel::onEvent,
+                onBackClick = onBackClick
+            )
         }
 
         composable<MealReviewRoute> { backStackEntry ->

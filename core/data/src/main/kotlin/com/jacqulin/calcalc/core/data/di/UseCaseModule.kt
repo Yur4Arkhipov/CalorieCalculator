@@ -41,9 +41,9 @@ import com.jacqulin.calcalc.core.domain.usecase.ObserveSelectedDateUseCase
 import com.jacqulin.calcalc.core.domain.usecase.ObserveUserProfileUseCase
 import com.jacqulin.calcalc.core.domain.usecase.RefineMealUseCase
 import com.jacqulin.calcalc.core.domain.usecase.SaveManualAddMealDBUseCase
-import com.jacqulin.calcalc.core.domain.usecase.SearchProductsUseCase
 import com.jacqulin.calcalc.core.domain.usecase.SetSelectedDateUseCase
 import com.jacqulin.calcalc.core.domain.usecase.UpdateMealUseCase
+import com.jacqulin.calcalc.core.domain.usecase.meal.SearchProductsUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.CheckAiTokensSavedUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.DismissAiSettingsHintUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.DismissProfileHintUseCase

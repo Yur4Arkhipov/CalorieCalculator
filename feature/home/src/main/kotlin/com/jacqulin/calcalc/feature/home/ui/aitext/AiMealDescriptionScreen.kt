@@ -45,7 +45,6 @@ import com.jacqulin.calcalc.core.util.effects.UiEffect
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiDescriptionSection
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealAnalyzeButton
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealTipsCard
-import com.jacqulin.calcalc.feature.home.ui.components.AiMealTypeSelector
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -55,6 +54,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealResult
 import com.jacqulin.calcalc.feature.home.ui.components.CreateMealHeader
+import com.jacqulin.calcalc.feature.home.ui.components.MealTypeSelector
 import com.jacqulin.taskmanager.core.model.Ingredient
 import com.jacqulin.taskmanager.core.model.Nutrition
 import kotlinx.coroutines.flow.collectLatest
@@ -207,7 +207,7 @@ fun AiMealDescriptionScreen(
                 modifier = Modifier.fillMaxWidth(),
                 contentAlignment = Alignment.Center
             ) {
-                AiMealTypeSelector(
+                MealTypeSelector(
                     selectedMealType = uiState.selectedMealType,
                     modifier = Modifier.widthIn(max = 360.dp),
                     onMealTypeSelected = { mealType ->

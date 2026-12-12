@@ -1,5 +1,6 @@
 package com.jacqulin.calcalc.feature.home.ui.manual
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -14,23 +15,23 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -39,31 +40,33 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jacqulin.calcalc.core.designsystem.R
-import com.jacqulin.calcalc.core.designsystem.component.MealTypeCard
-import com.jacqulin.calcalc.core.designsystem.component.NutrientField
-import com.jacqulin.calcalc.core.domain.model.MealType
+import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
 import com.jacqulin.calcalc.core.util.effects.SnackbarMessageCode
-import com.jacqulin.calcalc.core.util.effects.UiEffect
-import com.jacqulin.calcalc.core.util.funtions.filterNumericInput
+import com.jacqulin.calcalc.feature.home.ui.components.CreateMealHeader
+import com.jacqulin.calcalc.feature.home.ui.components.MealTypeSelector
+import com.jacqulin.calcalc.feature.home.ui.manual.components.ProductSearch
+import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealEffect
 import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealEvent
 import com.jacqulin.calcalc.feature.home.ui.manual.model.ManualAddMealUiState
+import com.jacqulin.taskmanager.core.model.Ingredient
 
 @Composable
 fun ManualAddMealRoute(
     viewModel: ManualAddMealScreenViewModel = hiltViewModel(),
     onBackClick: () -> Unit,
+    onSearchClick: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -76,8 +79,9 @@ fun ManualAddMealRoute(
     LaunchedEffect(viewModel) {
         viewModel.effect.collect { effect ->
             when (effect) {
-                is UiEffect.CloseScreen -> navigateBack()
-                is UiEffect.ShowSnackbar -> {
+                is ManualAddMealEffect.CloseScreen -> navigateBack()
+                is ManualAddMealEffect.NavigateToSearch -> onSearchClick()
+                is ManualAddMealEffect.ShowSnackbar -> {
                     val text = when (effect.messageCode) {
                         SnackbarMessageCode.MEAL_SAVED -> mealSaved
                         SnackbarMessageCode.MEAL_SAVE_ERROR -> saveError
@@ -99,18 +103,13 @@ fun ManualAddMealRoute(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ManualAddMealScreen(
+internal fun ManualAddMealScreen(
     uiState: ManualAddMealUiState,
     onEvent: (ManualAddMealEvent) -> Unit,
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
 ) {
     val focusManager = LocalFocusManager.current
-    val nameFocus = remember { FocusRequester() }
-    val caloriesFocus = remember { FocusRequester() }
-    val proteinsFocus = remember { FocusRequester() }
-    val fatsFocus = remember { FocusRequester() }
-    val carbsFocus = remember { FocusRequester() }
 
     Scaffold(
         modifier = modifier,
@@ -142,262 +141,169 @@ fun ManualAddMealScreen(
                     focusManager.clearFocus(force = true)
                 }
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                IconButton(
-                    modifier = Modifier.size(26.dp),
-                    onClick =  {
-                        onEvent(ManualAddMealEvent.OnBackClick)
-                    }
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_arrow_back),
-                        contentDescription = stringResource(R.string.home_manual_back),
-                    )
+            CreateMealHeader(
+                title = stringResource(R.string.home_manual_add_meal),
+                onBackClick = {
+                    onEvent(ManualAddMealEvent.OnBackClick)
                 }
-                Spacer(modifier = Modifier.width(16.dp))
-                Text(
-                    text = stringResource(R.string.home_manual_add_meal),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
-            }
+            )
 
-            Box(
-                modifier = Modifier.fillMaxWidth(),
-                contentAlignment = Alignment.Center
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Row(
-                    modifier = Modifier.widthIn(max = 360.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                Text(
+                    text = "Meal type",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center
                 ) {
-                    MealType.entries.forEach { mealType ->
-                        MealTypeCard(
-                            mealType = mealType,
-                            isSelected = uiState.selectedMealType == mealType,
-                            onClick = {
-                                focusManager.clearFocus(force = true)
-                                onEvent(ManualAddMealEvent.MealTypeSelected(mealType))
-                            },
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
+                    MealTypeSelector(
+                        selectedMealType = uiState.selectedMealType,
+                        modifier = Modifier.widthIn(max = 360.dp),
+                        onMealTypeSelected = { mealType ->
+                            focusManager.clearFocus(force = true)
+                            onEvent(ManualAddMealEvent.MealTypeSelected(mealType))
+                        }
+                    )
                 }
             }
 
-/*
-            ProductSearch(uiState) { query ->
-                onEvent(ManualAddMealEvent.ProductQueryChanged(query))
-            }
-*/
+            Spacer(modifier = Modifier.height(12.dp))
 
-            OutlinedTextField(
-                value = uiState.mealName,
-                onValueChange = { input ->
-                    if (input.length <= 36) {
-                        onEvent(ManualAddMealEvent.MealNameChanged(input))
-                    }
-                },
-                label = { Text(text = stringResource(R.string.home_manual_field_product_name)) } ,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusRequester(nameFocus),
-                singleLine = true,
-                shape = RoundedCornerShape(12.dp),
-                trailingIcon = {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_edit),
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                },
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                keyboardActions = KeyboardActions(onNext = { caloriesFocus.requestFocus() })
-            )
-
-            OutlinedTextField(
-                value = uiState.weight,
-                onValueChange = { input ->
-                    val filtered = filterNumericInput(
-                        input = input,
-                        maxLength = 4,
-                        maxValue = 4000
-                    )
-                    onEvent(ManualAddMealEvent.MealWeightChanged(filtered))
-                },
-                label = { Text(text = stringResource(R.string.home_manual_field_product_weight)) } ,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusRequester(nameFocus),
-                singleLine = true,
-                shape = RoundedCornerShape(12.dp),
-                trailingIcon = {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_edit),
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                },
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                keyboardActions = KeyboardActions(onNext = { caloriesFocus.requestFocus() })
-            )
-
-            Text(
-                text = stringResource(R.string.home_manual_nutrition_value),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Medium
-            )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                NutrientField(
-                    label = stringResource(R.string.calories),
-                    value = uiState.calories,
-                    onValueChange = { input ->
-                        val filtered = filterNumericInput(
-                            input = input,
-                            maxLength = 4,
-                            maxValue = 2500
-                        )
-                        onEvent(ManualAddMealEvent.CaloriesChanged(filtered))
-                    },
-                    suffix = stringResource(R.string.calories_suffix),
-                    focusRequester = caloriesFocus,
-                    imeAction = ImeAction.Next,
-                    onImeAction = { proteinsFocus.requestFocus() },
-                    modifier = Modifier.weight(1f)
-                )
-                NutrientField(
-                    label = stringResource(R.string.proteins),
-                    value = uiState.proteins,
-                    onValueChange = { input ->
-                        val filtered = filterNumericInput(
-                            input = input,
-                            maxLength = 3,
-                            maxValue = 150,
-                        )
-                        onEvent(ManualAddMealEvent.ProteinsChanged(filtered))
-                    },
-                    suffix = stringResource(R.string.weight_suffix),
-                    focusRequester = proteinsFocus,
-                    imeAction = ImeAction.Next,
-                    onImeAction = { fatsFocus.requestFocus() },
-                    modifier = Modifier.weight(1f)
-                )
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                NutrientField(
-                    label = stringResource(R.string.fats),
-                    value = uiState.fats,
-                    onValueChange = { input ->
-                        val filtered = filterNumericInput(
-                            input = input,
-                            maxLength = 3,
-                            maxValue = 150,
-                        )
-                        onEvent(ManualAddMealEvent.FatsChanged(filtered))
-                    },
-                    suffix = stringResource(R.string.weight_suffix),
-                    focusRequester = fatsFocus,
-                    imeAction = ImeAction.Next,
-                    onImeAction = { carbsFocus.requestFocus() },
-                    modifier = Modifier.weight(1f)
-                )
-                NutrientField(
-                    label = stringResource(R.string.carbs),
-                    value = uiState.carbs,
-                    onValueChange = { input ->
-                        val filtered = filterNumericInput(
-                            input = input,
-                            maxLength = 3,
-                            maxValue = 300,
-                        )
-                        onEvent(ManualAddMealEvent.CarbsChanged(filtered))
-                    },
-                    suffix = stringResource(R.string.weight_suffix),
-                    focusRequester = carbsFocus,
-                    imeAction = ImeAction.Done,
-                    onImeAction = { focusManager.clearFocus(force = true) },
-                    modifier = Modifier.weight(1f)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Button(
-                onClick = {
-                    focusManager.clearFocus(force = true)
-                    onEvent(ManualAddMealEvent.OnSaveClick)
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp),
-                shape = RoundedCornerShape(16.dp),
-                enabled = uiState.mealName.isNotBlank()
-                    && uiState.calories.isNotBlank()
-                    && uiState.proteins.isNotBlank()
-                    && uiState.fats.isNotBlank()
-                    && uiState.carbs.isNotBlank()
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = stringResource(R.string.save),
+                    text = stringResource(R.string.home_manual_field_product_name),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.SemiBold
+                )
+
+                OutlinedTextField(
+                    value = uiState.mealName,
+                    onValueChange = { input ->
+                        if (input.length <= 36) {
+                            onEvent(ManualAddMealEvent.MealNameChanged(input))
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                        focusedContainerColor = MaterialTheme.colorScheme.surface,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f),
+                        focusedBorderColor = MaterialTheme.colorScheme.primary
+                    ),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
+                    trailingIcon = {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_edit),
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    },
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.review_meal_ingredients),
                     style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Bold
+                )
+                val count = uiState.ingredients.size
+                Text(
+                    text = pluralStringResource(R.plurals.home_manual_ingredient_count, count, count),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), RoundedCornerShape(50))
+                        .padding(horizontal = 8.dp, vertical = 3.dp)
+                )
+            }
+
+            Spacer(Modifier.height(10.dp))
+
+            ProductSearch(
+                onClick = { onEvent(ManualAddMealEvent.OnSearchClick) },
+            )
+
+/*            uiState.ingredients.forEachIndexed { index, ingredient ->
+                Spacer(Modifier.height(8.dp))
+                IngredientRow(ingredient) {
+                    onEvent(ManualAddMealEvent.RemoveIngredient(index))
+                }
+            }*/
+        }
+    }
+}
+
+@Composable
+private fun IngredientRow(ingredient: Ingredient, onRemove: () -> Unit) {
+    Surface(shape = RoundedCornerShape(16.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(ingredient.name, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.home_manual_ingredient_amount, ingredient.weight),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Text(
+                stringResource(R.string.home_ai_text_calories_suffix, ingredient.calories),
+                style = MaterialTheme.typography.labelLarge
+            )
+            IconButton(onClick = onRemove) {
+                Icon(
+                    painterResource(R.drawable.ic_cancel),
+                    contentDescription = stringResource(R.string.ai_remove_ingredient),
+                    modifier = Modifier.size(20.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
     }
 }
-/*
-@Composable
-private fun ProductSearch(state: ManualAddMealUiState, onQueryChange: (String) -> Unit) {
-    val focusManager = LocalFocusManager.current
-    OutlinedTextField(
-        value = state.productQuery,
-        onValueChange = onQueryChange,
-        modifier = Modifier.fillMaxWidth(),
-        label = { Text(stringResource(R.string.home_manual_search)) },
-        singleLine = true,
-        shape = RoundedCornerShape(12.dp),
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() })
-    )
 
-    if (state.searchFailed) {
-        Text(stringResource(R.string.home_manual_search_error), color = MaterialTheme.colorScheme.error)
+@Preview(showBackground = true)
+@Composable
+private fun ManualAddMealScreenPreview() {
+    CalorieCalculatorTheme {
+        ManualAddMealScreen(
+            uiState = ManualAddMealUiState(
+                mealName = "Berry oat bowl",
+                ingredients = listOf(
+                    Ingredient("Oats", 50, 185, 6, 4, 31),
+                    Ingredient("Milk", 150, 78, 5, 4, 7),
+                    Ingredient("Blueberries", 50, 29, 0, 0, 7),
+                    Ingredient("Honey", 10, 30, 0, 0, 8)
+                )
+            ),
+            onEvent = {},
+        )
     }
-    val products = state.products ?: return
-    if (products.isEmpty()) {
-        Text(stringResource(R.string.home_manual_search_empty))
-    }
-    products.forEach { product ->
-        Column {
-            Text(
-                text = listOf(product.name, product.brand).filter { it.isNotBlank() }.joinToString(" · "),
-                style = MaterialTheme.typography.titleSmall
-            )
-            Text(
-                text = stringResource(
-                    R.string.home_manual_search_macros,
-                    product.kcal100, product.protein100, product.fat100, product.carbs100
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
-}*/
+}
