@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_version">0.1</string>
     <string name="home_title">Home</string>
     <string name="statistics_title">Statistics</string>
     <string name="profile_title">Profile</string>
@@ -15,7 +14,7 @@
     <string name="selected_count">Selected: %d</string>
     <string name="placeholder_image">Placeholder image</string>
 
-    // Home
+    <!-- Home -->
     <string name="home_dialog_cancel">Cancel</string>
     <string name="home_select_meal_type">Select meal type</string>
     <string name="home_add_meal">Add meal</string>
@@ -46,7 +45,7 @@
     <string name="home_add_meal_from_favorite_title">Add from favorite</string>
     <string name="home_add_meal_from_favorite_subtitle">Choose favorite meal</string>
 
-    // Home -> ai meal description
+    <!-- Home -> ai meal description -->
     <string name="home_ai_text_meal_entry">Meal entry</string>
     <string name="home_ai_text_describe_the_dish">Describe the dish</string>
     <string name="home_ai_text_character_count">%d characters</string>
@@ -56,7 +55,7 @@
     <string name="home_ai_text_analyzing">Analyzing…</string>
     <string name="home_ai_text_analyze">Analyze</string>
     <string name="home_ai_text_ok">OK</string>
-    <string name="home_ai_text_tips">"Tips for better recognition:"</string>
+    <string name="home_ai_text_tips">Recognition tips</string>
     <string name="home_ai_text_tip_1">Specify the weight or volume of ingredients</string>
     <string name="home_ai_text_tip_2">List all ingredients</string>
     <string name="home_ai_text_tip_3">Mention the cooking method (fried, boiled, etc.)</string>
@@ -65,21 +64,55 @@
     <string name="home_ai_text_calories_suffix">%d kcal</string>
     <string name="home_ai_text_saving">Saving…</string>
     <string name="home_ai_text_diary">Save to diary</string>
-    <string name="home_ai_add_meal">Add meal AI</string>
+    <string name="home_ai_add_meal">AI Meal</string>
     <string name="home_ai_text_analyze_error">Analyze error</string>
 
-    // Home -> Manual add meal
+    <!-- Home -> Manual add meal -->
     <string name="home_manual_back">Go back</string>
     <string name="home_manual_add_meal">Add meal</string>
+    <string name="home_manual_total_nutrition">Total nutritional value</string>
+    <string name="home_manual_remove_ingredient">Remove %1$s</string>
+    <string name="portion_title">Ingredient details</string>
+    <string name="portion_subtitle">Set a portion for this meal</string>
+    <string name="portion_weight">Portion weight</string>
+    <string name="portion_total">Nutrition for this portion</string>
+    <string name="portion_note">Nutrition updates with the portion weight. Changes apply only to this meal.</string>
+    <string name="portion_base">Nutrition per 100 g</string>
+    <string name="portion_less">Decrease weight</string>
+    <string name="portion_more">Increase weight</string>
+    <string name="portion_invalid">Enter a weight from 1 to 999 g</string>
+    <string name="portion_values_invalid">Enter 0–1000 kcal and 0–100 g for each nutrient</string>
+    <string name="ingredient_search_title">Find ingredients</string>
+    <string name="ingredient_search_hint">Search the food database</string>
+    <string name="ingredient_search_placeholder">Search foods</string>
+    <string name="ingredient_search_clear">Clear search</string>
+    <string name="ingredient_database">Food database</string>
+    <string name="ingredient_per_100">per 100 g</string>
+    <string name="ingredient_macros">%1$.0f kcal · P %2$.1f · F %3$.1f · C %4$.1f</string>
+    <string name="ingredient_done">Done</string>
+    <string name="ingredient_add_product">Add %1$s</string>
+    <string-array name="ingredient_quick_search">
+        <item>Milk</item>
+        <item>Banana</item>
+        <item>Yogurt</item>
+        <item>Oats</item>
+        <item>Strawberries</item>
+    </string-array>
+    <string name="home_manual_find_ingredient">Find and add ingredient</string>
+    <string name="home_manual_ingredient_amount">%1$d g</string>
+    <string name="home_manual_search">Product, brand or barcode</string>
+    <string name="home_manual_search_empty">No products found</string>
+    <string name="home_manual_search_error">Could not search the catalog</string>
+    <string name="home_manual_search_macros">Per 100 g or ml · %1$.1f kcal · P %2$.1f g · F %3$.1f g · C %4$.1f g</string>
     <string name="home_manual_field_product_name">Meal name</string>
     <string name="home_manual_field_product_weight">Weight</string>
     <string name="home_manual_nutrition_value">Nutritional value</string>
 
-    // Home -> Calendar section
+    <!-- Home -> Calendar section -->
     <string name="home_calendar_section_next_week">Next week</string>
     <string name="home_calendar_section_prev_week">Previous week</string>
 
-    // Home -> calories section
+    <!-- Home -> calories section -->
     <string name="kcal_left">%1$d kcal left</string>
     <string name="kcal_over">%1$d kcal over</string>
     <string name="g_left">%1$d g left</string>
@@ -87,7 +120,7 @@
     <string name="g_amount">%1$d g</string>
     <string name="g_of">of %1$d g</string>
 
-    // Home -> edit meal bottom sheet
+    <!-- Home -> edit meal bottom sheet -->
     <string name="edit_meal_bottom_sheet_remove">Remove from favorites</string>
     <string name="edit_meal_bottom_sheet_add">Add to favorites</string>
     <string name="edit_meal_bottom_sheet_remove_simple">Remove</string>
@@ -99,18 +132,22 @@
     <string name="edit_meal_bottom_sheet_cancel">Cancel</string>
     <string name="edit_meal_bottom_sheet_save">Save</string>
 
-    // Home -> review
+    <!-- Home -> review -->
     <string name="review_meal_weight">Weight:</string>
     <string name="review_meal_weight_desc">AI Rating - Can Be Changed</string>
     <string name="review_meal_ai_desc">You can add or edit information:</string>
     <string name="review_meal_ingredients">Ingredients</string>
+    <plurals name="home_manual_ingredient_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
     <string name="review_meal_retry_send">Повторить</string>
 
-    // Effects
+    <!-- Effects -->
     <string name="effect_meal_saved">"The dish is saved!"</string>
     <string name="effect_meal_save_error">"Error saving the meal"</string>
 
-    // Profile
+    <!-- Profile -->
     <string name="profile_my_parameters">My parameters</string>
     <string name="profile_edit">Edit</string>
     <string name="profile_go_to">Go to</string>
@@ -162,10 +199,13 @@
     <string name="profile_about">About app</string>
     <string name="profile_lang">Localization</string>
     <string name="profile_lang_desc">Set up app language</string>
-    <string name="profile_about_version">Version</string>
-    <string name="profile_about_dialog_text">App version: %1$s</string>
+    <string name="profile_about_version">Version %1$s</string>
+    <string name="profile_about_dialog_text">CalCalc helps you keep a food diary and use AI to estimate the calories and macronutrients in your meals.</string>
+    <string name="profile_about_github">View source code on GitHub ↗</string>
+    <string name="profile_ai_settings">AI and API</string>
+    <string name="profile_ai_settings_desc">Connection and recognition</string>
 
-    // Onboarding
+    <!-- Onboarding -->
     <string name="onboarding_back">Go back</string>
     <string name="onboarding_start">Start</string>
     <string name="onboarding_next">Next</string>
@@ -218,7 +258,7 @@
     <string name="meal_type_dinner">Dinner</string>
     <string name="meal_type_snack">Snack</string>
 
-    // Detail screen
+    <!-- Detail screen -->
     <string name="detail_title">Detail info</string>
     <string name="detail_back">Go back</string>
     <string name="detail_consumed_meals">Meals eaten today</string>
@@ -231,19 +271,79 @@
     <string name="detail_macro_percentage_format">%1$d%% of daily goal</string>
     <string name="detail_no_ingredients">No ingredients now</string>
 
-    // Meal card
+    <!-- Meal card -->
     <string name="macro_protein_short">P</string>
     <string name="macro_fat_short">F</string>
     <string name="macro_carbs_short">C</string>
     <string name="macro_weight_format">%1$dg</string>
 
-    // Favorites
+    <!-- Favorites -->
     <string name="favorites_title">Favorites</string>
     <string name="favorites_remove">Remove from favorites</string>
     <string name="favorites_no_meals">No favorite meals</string>
 
-    // Language
+    <!-- Language -->
     <string name="language_russian">Russian</string>
     <string name="language_english">English</string>
 
+    <string name="ai_status_not_connected">Not connected</string>
+    <string name="ai_status_not_connected_desc">Choose a provider and add an API token.</string>
+    <string name="ai_provider">Provider</string>
+    <string name="ai_provider_yandex">Yandex</string>
+    <string name="ai_provider_compatible">OpenAI-compatible</string>
+    <string name="ai_api_token">API token</string>
+    <string name="ai_show_token">Show token</string>
+    <string name="ai_hide_token">Hide token</string>
+    <string name="ai_token_security_hint">Your tokens is stored securely on this device. Do not share it.</string>
+    <string name="ai_base_url">Server address</string>
+    <string name="ai_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="ai_check_connection">Check connection</string>
+    <string name="ai_checking_connection">Checking connection…</string>
+    <string name="ai_status_connected">Connected</string>
+    <string name="ai_status_connected_desc">API token is saved and ready to use</string>
+    <string name="ai_connection_success">Connection successful. The API is responding.</string>
+    <string name="ai_connection_error_title">Could not connect</string>
+    <string name="ai_error_missing_token">Enter an API token.</string>
+    <string name="ai_error_invalid_endpoint">Enter a valid HTTPS API address.</string>
+    <string name="ai_error_invalid_token">The token is invalid or does not have access.</string>
+    <string name="ai_error_server">The API server returned an error. Try again later.</string>
+    <string name="ai_error_network">Could not reach the server. Check your internet and address.</string>
+    <string name="ai_ready_title">You can now</string>
+    <string name="ai_photo_feature">Recognize food</string>
+    <string name="ai_photo_feature_desc">From a photo</string>
+    <string name="ai_text_feature">Add food from text</string>
+    <string name="ai_text_feature_desc">For example: oatmeal with banana</string>
+    <string name="ai_screen_title">Connect AI</string>
+    <string name="ai_hint_title">Choose a model that supports images</string>
+    <string name="ai_hint_message">To recognize food from photos, use a multimodal vision model that accepts image input. Text-only models can process text prompts only.</string>
+    <string name="ai_save_tokens">Save</string>
+    <string name="ai_folder_id">Yandex Folder ID</string>
+
+    <string name="ai_description_title">Describe your meal</string>
+    <string name="ai_description_example">e.g. 120 g grilled chicken, 150 g cooked rice and 80 g steamed broccoli</string>
+    <string name="ai_description_hint">Include portions and cooking method.</string>
+    <string name="ai_error_save_token">Could not save the API token. Please try again.</string>
+    <string name="home_ai_estimate_note">AI estimates can vary. Review before saving.</string>
+    <string name="ai_rename">Edit meal name</string>
+    <string name="ai_meal_weight">%1$s · %2$d g total</string>
+    <string name="ai_estimated">Estimated nutrition</string>
+    <string name="ai_edit_nutrition">Edit</string>
+    <string name="ai_add">Add</string>
+    <string name="ai_ingredient_totals">Totals update when ingredients change.</string>
+    <string name="ai_analyze_again">Analyze again</string>
+    <string name="ai_add_ingredient">Add ingredient</string>
+    <string name="ai_edit_ingredient">Edit ingredient</string>
+    <string name="ai_ingredient_name">Ingredient name</string>
+    <string name="ai_adjust_estimate">Adjust the estimate for this meal.</string>
+    <string name="ai_scale_note">Weight changes scale nutrition per portion. Meal totals recalculate when you save.</string>
+    <string name="ai_manual_note">Manual edits update meal totals only. Ingredients stay unchanged.</string>
+    <string name="ai_save_ingredient">Save ingredient</string>
+    <string name="ai_save_changes">Save changes</string>
+    <string name="ai_remove_ingredient">Remove ingredient</string>
+    <string name="ai_clear_tokens">Delete saved credentials</string>
+    <string name="ai_model">Model</string>
+    <string name="ai_folder_id_updated">Folder ID updated</string>
+    <string name="ai_api_token_updated">API token updated</string>
+    <string name="ai_credentials_updated">API token and Folder ID updated</string>
+    <string name="effect_changes_saved">Changes saved</string>
 </resources>

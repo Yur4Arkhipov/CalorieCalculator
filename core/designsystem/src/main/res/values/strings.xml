@@ -1,6 +1,5 @@
 <resources>
-    // Version
-    <string name="app_version">0.1</string>
+    <!-- Version -->
 
     <string name="app_name">CalorieCalculator</string>
     <string name="home_title">Главное</string>
@@ -16,7 +15,7 @@
     <string name="selected_count">Выделено: %d</string>
     <string name="placeholder_image">Плейсхолдер картинка</string>
 
-    // Home
+    <!-- Home -->
     <string name="home_dialog_cancel">Отмена</string>
     <string name="home_select_meal_type">Выберите приём пищи</string>
     <string name="home_add_meal">Добавить блюдо</string>
@@ -47,7 +46,7 @@
     <string name="home_add_meal_from_favorite_title">Добавить из избранного</string>
     <string name="home_add_meal_from_favorite_subtitle">Выбрать любимое блюдо</string>
 
-    // Home -> ai meal description
+    <!-- Home -> ai meal description -->
     <string name="home_ai_text_meal_entry">Прием пищи</string>
     <string name="home_ai_text_describe_the_dish">Описание блюда</string>
     <string name="home_ai_text_character_count">%d символов</string>
@@ -57,7 +56,7 @@
     <string name="home_ai_text_analyzing">Анализирую…</string>
     <string name="home_ai_text_analyze">Анализировать</string>
     <string name="home_ai_text_ok">ОК</string>
-    <string name="home_ai_text_tips">Советы для лучшего распознавания:</string>
+    <string name="home_ai_text_tips">Советы по распознаванию</string>
     <string name="home_ai_text_tip_1">Указывайте вес или объём продуктов</string>
     <string name="home_ai_text_tip_2">Перечисляйте ингредиенты</string>
     <string name="home_ai_text_tip_3">Упоминайте способ приготовления (жареное, варёное и т.д.)</string>
@@ -66,21 +65,55 @@
     <string name="home_ai_text_calories_suffix">%d ккал</string>
     <string name="home_ai_text_saving">Сохраняю…</string>
     <string name="home_ai_text_diary">Сохранить в дневник</string>
-    <string name="home_ai_add_meal">Добавить блюдо c ИИ</string>
+    <string name="home_ai_add_meal">Анализ еды с ИИ</string>
     <string name="home_ai_text_analyze_error">Ошибка анализа</string>
 
-    // Home -> Manual add meal
+    <!-- Home -> Manual add meal -->
     <string name="home_manual_back">Вернуться назад</string>
     <string name="home_manual_add_meal">Добавить блюдо</string>
+    <string name="home_manual_total_nutrition">Итоговая пищевая ценность</string>
+    <string name="home_manual_remove_ingredient">Удалить %1$s</string>
+    <string name="portion_title">Подробности ингредиента</string>
+    <string name="portion_subtitle">Укажите порцию для этого блюда</string>
+    <string name="portion_weight">Вес порции</string>
+    <string name="portion_total">КБЖУ порции</string>
+    <string name="portion_note">КБЖУ меняются вместе с весом. Правки действуют только для этого блюда.</string>
+    <string name="portion_base">Пищевая ценность на 100 г</string>
+    <string name="portion_less">Уменьшить вес</string>
+    <string name="portion_more">Увеличить вес</string>
+    <string name="portion_invalid">Введите вес от 1 до 999 г</string>
+    <string name="portion_values_invalid">Укажите калорийность от 0 до 1000 ккал и каждый нутриент от 0 до 100 г</string>
+    <string name="ingredient_search_title">Поиск ингредиентов</string>
+    <string name="ingredient_search_hint">Поиск по базе продуктов</string>
+    <string name="ingredient_search_placeholder">Найти продукт</string>
+    <string name="ingredient_search_clear">Очистить поиск</string>
+    <string name="ingredient_database">База продуктов</string>
+    <string name="ingredient_per_100">на 100 г</string>
+    <string name="ingredient_macros">%1$.0f ккал · Б %2$.1f · Ж %3$.1f · У %4$.1f</string>
+    <string name="ingredient_done">Готово</string>
+    <string name="ingredient_add_product">Добавить %1$s</string>
+    <string-array name="ingredient_quick_search">
+        <item>Молоко</item>
+        <item>Банан</item>
+        <item>Йогурт</item>
+        <item>Овсянка</item>
+        <item>Клубника</item>
+    </string-array>
+    <string name="home_manual_find_ingredient">Найти и добавить ингредиент</string>
+    <string name="home_manual_ingredient_amount">%1$d г</string>
+    <string name="home_manual_search">Продукт, бренд или штрихкод</string>
+    <string name="home_manual_search_empty">Продукты не найдены</string>
+    <string name="home_manual_search_error">Не удалось выполнить поиск по каталогу</string>
+    <string name="home_manual_search_macros">На 100 г или мл · %1$.1f ккал · Б %2$.1f г · Ж %3$.1f г · У %4$.1f г</string>
     <string name="home_manual_field_product_name">Название блюда</string>
     <string name="home_manual_field_product_weight">Вес</string>
     <string name="home_manual_nutrition_value">Питательная ценность</string>
     
-    // Home -> Calendar section
+    <!-- Home -> Calendar section -->
     <string name="home_calendar_section_next_week">Следующая неделя</string>
     <string name="home_calendar_section_prev_week">Предыдущая неделя</string>
 
-    // Home -> calories section
+    <!-- Home -> calories section -->
     <string name="kcal_left">Осталось %1$d ккал</string>
     <string name="kcal_over">Превышено на %1$d ккал</string>
     <string name="g_left">Осталось %1$d г</string>
@@ -88,7 +121,7 @@
     <string name="g_amount">%1$d г</string>
     <string name="g_of">из %1$d г</string>
 
-    // Home -> edit meal bottom sheet
+    <!-- Home -> edit meal bottom sheet -->
     <string name="edit_meal_bottom_sheet_remove">Убрать из избранного</string>
     <string name="edit_meal_bottom_sheet_add">В избранное</string>
     <string name="edit_meal_bottom_sheet_remove_simple">Удалить</string>
@@ -100,21 +133,25 @@
     <string name="edit_meal_bottom_sheet_cancel">Отменить</string>
     <string name="edit_meal_bottom_sheet_save">Сохранить</string>
 
-    // Home -> review
+    <!-- Home -> review -->
     <string name="review_meal_weight">Вес:</string>
     <string name="review_meal_weight_desc">Оценка ИИ — можно изменить</string>
     <string name="review_meal_ai_desc">Вы можете дополнить или исправить информацию:</string>
     <string name="review_meal_ingredients">Ингредиенты</string>
+    <plurals name="home_manual_ingredient_count">
+        <item quantity="one">%1$d шт.</item>
+        <item quantity="other">%1$d шт.</item>
+    </plurals>
     <string name="review_meal_retry_send">Повторить</string>
 
 
-    // Effects
+    <!-- Effects -->
     <string name="effect_meal_saved">"Блюдо успешно сохранено"</string>
     <string name="effect_meal_save_error">"Ошибка сохранения блюда"</string>
 
-    // Profile
+    <!-- Profile -->
     <string name="profile_my_parameters">Мои параметры</string>
-    <string name="profile_edit">Изменить</string>"
+    <string name="profile_edit">Изменить</string>
     <string name="profile_go_to">Перейти</string>
     <string name="profile_ok">ОК</string>
     <string name="profile_edit_macros_subtitle">Задайте значения вручную под свои цели</string>
@@ -164,10 +201,13 @@
     <string name="profile_about">О приложении</string>
     <string name="profile_lang">Локализация</string>
     <string name="profile_lang_desc">Настроить язык приложения</string>
-    <string name="profile_about_version">Версия</string>
-    <string name="profile_about_dialog_text">Версия приложения: %1$s</string>
+    <string name="profile_about_version">Версия %1$s</string>
+    <string name="profile_about_dialog_text">CalCalc помогает вести дневник питания и оценивать калорийность и БЖУ блюд с помощью ИИ.</string>
+    <string name="profile_about_github">Посмотреть исходный код на GitHub ↗</string>
+    <string name="profile_ai_settings">ИИ и API</string>
+    <string name="profile_ai_settings_desc">Подключение и распознавание</string>
 
-    // Onboarding
+    <!-- Onboarding -->
     <string name="onboarding_back">Назад</string>
     <string name="onboarding_start">Начать</string>
     <string name="onboarding_next">Далее</string>
@@ -220,7 +260,7 @@
     <string name="meal_type_dinner">Ужин</string>
     <string name="meal_type_snack">Перекус</string>
 
-    // Detail screen
+    <!-- Detail screen -->
     <string name="detail_title">Детальная информация</string>
     <string name="detail_back">Назад</string>
     <string name="detail_consumed_meals">Съеденные блюда за день</string>
@@ -233,19 +273,80 @@
     <string name="detail_macro_percentage_format">%1$d%% от дневной нормы</string>
     <string name="detail_no_ingredients">Ингредиентов сейчас нет</string>
 
-    // Meal card
+    <!-- Meal card -->
     <string name="macro_protein_short">Б</string>
     <string name="macro_fat_short">Ж</string>
     <string name="macro_carbs_short">У</string>
     <string name="macro_weight_format">%1$dг</string>
 
-    // Favorites
+    <!-- Favorites -->
     <string name="favorites_title">Избранное</string>
     <string name="favorites_remove">Убрать из избранного</string>
     <string name="favorites_no_meals">Нет избранных блюд</string>
 
-    // Language
+    <!-- Language -->
     <string name="language_russian">Русский</string>
     <string name="language_english">Английский</string>
 
+    <string name="ai_status_not_connected">Не подключено</string>
+    <string name="ai_status_not_connected_desc">Укажите провайдера и API-токен.</string>
+    <string name="ai_provider">Провайдер</string>
+    <string name="ai_provider_yandex">Yandex</string>
+    <string name="ai_provider_compatible">Совместимый API</string>
+    <string name="ai_api_token">API-токен</string>
+    <string name="ai_show_token">Показать токен</string>
+    <string name="ai_hide_token">Скрыть токен</string>
+    <string name="ai_token_security_hint">Токены хранится защищённо на устройстве. Не передавайте его другим.</string>
+    <string name="ai_base_url">Адрес сервера</string>
+    <string name="ai_base_url_placeholder">https://api.example.com/v1</string>
+    <string name="ai_check_connection">Проверить подключение</string>
+    <string name="ai_checking_connection">Проверяем подключение…</string>
+    <string name="ai_status_connected">Подключено</string>
+    <string name="ai_status_connected_desc">API-токен сохранён и готов к работе</string>
+    <string name="ai_connection_success">Проверка успешна. ИИ отвечает.</string>
+    <string name="ai_connection_error_title">Не удалось подключиться</string>
+    <string name="ai_error_missing_token">Введите API-токен.</string>
+    <string name="ai_error_invalid_endpoint">Укажите корректный HTTPS-адрес API.</string>
+    <string name="ai_error_invalid_token">Токен недействителен или не имеет доступа.</string>
+    <string name="ai_error_server">Сервер API вернул ошибку. Попробуйте позже.</string>
+    <string name="ai_error_network">Не удалось связаться с сервером. Проверьте интернет и адрес.</string>
+    <string name="ai_ready_title">Теперь можно</string>
+    <string name="ai_photo_feature">Распознать еду</string>
+    <string name="ai_photo_feature_desc">По фотографии</string>
+    <string name="ai_text_feature">Добавить по тексту</string>
+    <string name="ai_text_feature_desc">Например: овсянка с бананом</string>
+    <string name="ai_screen_title">Подключение ИИ</string>
+    <string name="ai_hint_title">Выберите модель с поддержкой изображений</string>
+    <string name="ai_hint_message">Для распознавания еды по фото нужна мультимодальная vision-модель, которая принимает изображения. Обычная текстовая модель сможет обрабатывать только текстовые запросы.</string>
+    <string name="ai_save_tokens">Сохранить</string>
+    <string name="ai_folder_id">Yandex Folder ID</string>
+
+    <string name="ai_description_title">Опишите блюдо</string>
+    <string name="ai_description_example">Например, 120 г курицы на гриле, 150 г варёного риса и 80 г брокколи на пару</string>
+    <string name="ai_description_hint">Укажите порции и способ приготовления.</string>
+    <string name="ai_description_count" translatable="false">%1$d / %2$d</string>
+    <string name="ai_error_save_token">Не удалось сохранить API-токен. Попробуйте ещё раз.</string>
+    <string name="home_ai_estimate_note">Расчёты ИИ приблизительны. Проверьте результат перед сохранением.</string>
+    <string name="ai_rename">Название блюда</string>
+    <string name="ai_meal_weight">%1$s · %2$d г всего</string>
+    <string name="ai_estimated">Расчёт КБЖУ</string>
+    <string name="ai_edit_nutrition">Изменить</string>
+    <string name="ai_add">Добавить</string>
+    <string name="ai_ingredient_totals">При изменении состава итоговые значения пересчитываются.</string>
+    <string name="ai_analyze_again">Анализировать снова</string>
+    <string name="ai_add_ingredient">Добавить ингредиент</string>
+    <string name="ai_edit_ingredient">Изменить ингредиент</string>
+    <string name="ai_ingredient_name">Название ингредиента</string>
+    <string name="ai_adjust_estimate">Уточните значения для всего блюда.</string>
+    <string name="ai_scale_note">При изменении веса КБЖУ пересчитываются на порцию. Итог блюда обновится после сохранения.</string>
+    <string name="ai_manual_note">Ручные правки меняют только КБЖУ всего блюда.</string>
+    <string name="ai_save_ingredient">Сохранить ингредиент</string>
+    <string name="ai_save_changes">Сохранить изменения</string>
+    <string name="ai_remove_ingredient">Удалить ингредиент</string>
+    <string name="ai_clear_tokens">Удалить сохранённые данные подключения</string>
+    <string name="ai_model">Модель</string>
+    <string name="ai_folder_id_updated">Folder ID обновлён</string>
+    <string name="ai_api_token_updated">API-токен обновлён</string>
+    <string name="ai_credentials_updated">API-токен и Folder ID обновлены</string>
+    <string name="effect_changes_saved">Изменения сохранены</string>
 </resources>

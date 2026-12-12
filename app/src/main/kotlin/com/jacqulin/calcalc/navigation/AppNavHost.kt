@@ -1,5 +1,6 @@
 package com.jacqulin.calcalc.navigation
 
+import com.jacqulin.caloriecalculator.BuildConfig
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
@@ -12,6 +13,7 @@ import com.jacqulin.calcalc.feature.home.navigation.navigateToManualAddMeal
 import com.jacqulin.calcalc.feature.home.navigation.navigateToMealDetail
 import com.jacqulin.calcalc.feature.home.navigation.navigateToMealReview
 import com.jacqulin.calcalc.feature.profile.navigation.profileScreen
+import com.jacqulin.calcalc.feature.profile.navigation.navigateToAiSettings
 import com.jacqulin.calcalc.feature.statistics.navigation.statisticsScreen
 import com.jacqulin.calcalc.main.AppState
 
@@ -28,6 +30,7 @@ fun AppNavHost(
         modifier = modifier
     ) {
         homeSection(
+            navController = navController,
             onNavigateToFavoriteChoose = {
                 navController.navigateToFavoriteChoose()
             },
@@ -51,6 +54,10 @@ fun AppNavHost(
 
         statisticsScreen()
 
-        profileScreen()
+        profileScreen(
+            versionName = BuildConfig.VERSION_NAME,
+            onNavigateToAiSettings = navController::navigateToAiSettings,
+            onBackClick = navController::popBackStack
+        )
     }
 }

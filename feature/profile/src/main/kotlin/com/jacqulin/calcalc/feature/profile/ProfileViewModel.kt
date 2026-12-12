@@ -7,63 +7,31 @@ import com.jacqulin.calcalc.core.domain.model.Gender
 import com.jacqulin.calcalc.core.domain.model.Goal
 import com.jacqulin.calcalc.core.domain.model.UserProfile
 import com.jacqulin.calcalc.core.domain.repository.UserPreferencesRepository
-import com.jacqulin.calcalc.core.domain.usecase.DismissMacrosHintUseCase
-import com.jacqulin.calcalc.core.domain.usecase.ObserveMacrosHintDismissedUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.DismissProfileHintUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.GetLanguageUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.IsProfileHintDismissedUseCase
 import com.jacqulin.calcalc.core.domain.usecase.settings.SetLanguageUseCase
+import com.jacqulin.calcalc.feature.profile.model.ProfileEffect
+import com.jacqulin.calcalc.feature.profile.model.ProfileEvent
+import com.jacqulin.calcalc.feature.profile.model.ProfileUiState
 import com.jacqulin.taskmanager.core.model.AppLanguage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-data class ProfileUiState(
-    val isLoading: Boolean = true,
-    val userProfile: UserProfile = UserProfile(
-        age = 20,
-        height = 165,
-        weight = 65,
-        gender = Gender.MALE,
-        goal = Goal.MAINTAIN,
-        activityLevel = ActivityLevel.MODERATE,
-        caloriesGoal = 2000,
-        proteinGoal = 150,
-        carbsGoal = 250,
-        fatGoal = 70
-    ),
-    val isParamsSheetOpen: Boolean = false,
-    val isMacrosSheetOpen: Boolean = false,
-    val isMacrosHintDismissed: Boolean = false,
-    val lang: AppLanguage = AppLanguage.ENGLISH
-)
-
-sealed interface ProfileEvent {
-    data object OpenParamsSheet : ProfileEvent
-    data object CloseParamsSheet : ProfileEvent
-    data class SaveParams(
-        val age: Int, val height: Int, val weight: Int,
-        val gender: Gender, val goal: Goal, val activityLevel: ActivityLevel
-    ) : ProfileEvent
-    data object OpenMacrosSheet : ProfileEvent
-    data object CloseMacrosSheet : ProfileEvent
-    data class SaveMacros(
-        val calories: Int, val protein: Int,
-        val carbs: Int, val fat: Int
-    ) : ProfileEvent
-    data object DismissMacrosHint : ProfileEvent
-    data class OnLanguageSelected(val language: AppLanguage) : ProfileEvent
-}
-
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
     private val userPreferencesRepository: UserPreferencesRepository,
-    observeMacrosHintDismissedUseCase: ObserveMacrosHintDismissedUseCase,
-    private val dismissMacrosHintUseCase: DismissMacrosHintUseCase,
+    isProfileHintDismissedUseCase: IsProfileHintDismissedUseCase,
+    private val dismissProfileHintUseCase: DismissProfileHintUseCase,
     getLanguageUseCase: GetLanguageUseCase,
     private val setLanguageUseCase: SetLanguageUseCase
 ) : ViewModel() {
@@ -72,16 +40,26 @@ class ProfileViewModel @Inject constructor(
 
     private val selectedLanguage = MutableStateFlow(getLanguageUseCase())
 
+    private val _effects = Channel<ProfileEffect>(Channel.BUFFERED)
+    val effects = _effects.receiveAsFlow()
+
+    init {
+        viewModelScope.launch {
+            val isDismissed = isProfileHintDismissedUseCase()
+            localState.update {
+                it.copy(isProfileHintDismissed = isDismissed)
+            }
+        }
+    }
+
     val uiState: StateFlow<ProfileUiState> = combine(
         userPreferencesRepository.observeUserProfile(),
         localState,
-        selectedLanguage,
-        observeMacrosHintDismissedUseCase()
-    ) { profile, local, lang, hintDismissed ->
+        selectedLanguage
+    ) { profile, local, lang ->
         local.copy(
             isLoading = false,
             userProfile = profile,
-            isMacrosHintDismissed = hintDismissed,
             lang = lang
         )
     }.stateIn(
@@ -96,10 +74,22 @@ class ProfileViewModel @Inject constructor(
             ProfileEvent.CloseParamsSheet  -> localState.update { it.copy(isParamsSheetOpen = false) }
             ProfileEvent.OpenMacrosSheet   -> localState.update { it.copy(isMacrosSheetOpen = true) }
             ProfileEvent.CloseMacrosSheet  -> localState.update { it.copy(isMacrosSheetOpen = false) }
-            ProfileEvent.DismissMacrosHint -> viewModelScope.launch { dismissMacrosHintUseCase() }
+            ProfileEvent.DismissProfileHint -> {
+                localState.update {
+                    it.copy(isProfileHintDismissed = true)
+                }
+                viewModelScope.launch {
+                    dismissProfileHintUseCase()
+                }
+            }
             is ProfileEvent.SaveParams     -> saveParams(event)
             is ProfileEvent.SaveMacros     -> saveMacros(event)
             is ProfileEvent.OnLanguageSelected -> onLanguageSelected(event.language)
+            ProfileEvent.OnAiSettingsClicked -> {
+                viewModelScope.launch {
+                    _effects.send(ProfileEffect.NavigateToAiSettings)
+                }
+            }
         }
     }
 

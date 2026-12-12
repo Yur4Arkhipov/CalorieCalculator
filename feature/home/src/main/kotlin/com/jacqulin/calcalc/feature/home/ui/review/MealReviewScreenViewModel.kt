@@ -4,10 +4,8 @@ import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jacqulin.calcalc.core.domain.model.Ingredient
 import com.jacqulin.calcalc.core.domain.model.Meal
 import com.jacqulin.calcalc.core.domain.model.MealType
-import com.jacqulin.calcalc.core.domain.model.Nutrition
 import com.jacqulin.calcalc.core.domain.repository.ImageRepository
 import com.jacqulin.calcalc.core.domain.usecase.AnalyzeMealFromImageUseCase
 import com.jacqulin.calcalc.core.domain.usecase.ObserveSelectedDateUseCase
@@ -19,6 +17,8 @@ import com.jacqulin.calcalc.core.util.effects.UiEffect
 import com.jacqulin.calcalc.core.util.errors.ErrorUiMapper
 import com.jacqulin.calcalc.core.util.funtions.filterNumericInput
 import com.jacqulin.calcalc.feature.home.ui.review.mapper.toDomainIngredients
+import com.jacqulin.taskmanager.core.model.Ingredient
+import com.jacqulin.taskmanager.core.model.Nutrition
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow

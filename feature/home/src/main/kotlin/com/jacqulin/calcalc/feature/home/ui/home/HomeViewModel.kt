@@ -7,7 +7,6 @@ import androidx.lifecycle.viewModelScope
 import com.jacqulin.calcalc.core.domain.model.Meal
 import com.jacqulin.calcalc.core.domain.model.TempImage
 import com.jacqulin.calcalc.core.domain.model.UserProfile
-import com.jacqulin.calcalc.core.domain.repository.AiAccessRepository
 import com.jacqulin.calcalc.core.domain.repository.ImageRepository
 import com.jacqulin.calcalc.core.domain.usecase.DeleteMealUseCase
 import com.jacqulin.calcalc.core.domain.usecase.GenerateWeekDaysUseCase
@@ -15,6 +14,8 @@ import com.jacqulin.calcalc.core.domain.usecase.GetDayDataUseCase
 import com.jacqulin.calcalc.core.domain.usecase.ObserveSelectedDateUseCase
 import com.jacqulin.calcalc.core.domain.usecase.ObserveUserProfileUseCase
 import com.jacqulin.calcalc.core.domain.usecase.SetSelectedDateUseCase
+import com.jacqulin.calcalc.core.domain.usecase.settings.CheckAiTokensSavedUseCase
+import com.jacqulin.calcalc.core.util.Result
 import com.jacqulin.calcalc.feature.home.model.CalendarDay
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -46,7 +47,7 @@ class HomeViewModel @Inject constructor(
     private val setSelectedDateUseCase: SetSelectedDateUseCase,
     private val deleteMealUseCase: DeleteMealUseCase,
     private val imageRepository: ImageRepository,
-    aiAccessRepository: AiAccessRepository
+    private val areTokensSavedUseCase: CheckAiTokensSavedUseCase
 ) : ViewModel() {
 
     private val currentWeekIndexFlow = MutableStateFlow(0)
@@ -74,19 +75,24 @@ class HomeViewModel @Inject constructor(
         val isAiAccessAllowed: Boolean
     )
 
+    private val tokensSavedFlow = flow {
+        val result = areTokensSavedUseCase()
+        emit(result is Result.Success && result.data)
+    }
+
     @OptIn(ExperimentalCoroutinesApi::class)
     val uiState: StateFlow<HomeUiState> =
         combine(
             observeSelectedDateUseCase(),
             currentWeekIndexFlow,
             observeUserProfileUseCase(),
-            aiAccessRepository.observeAccessAllowed()
-        ) { selectedDate, weekIndex, profile, isAiAccessAllowed  ->
+            tokensSavedFlow
+        ) { selectedDate, weekIndex, profile, tokensSaved ->
             HomeInputs(
                 selectedDate = selectedDate,
                 weekIndex = weekIndex,
                 profile = profile,
-                isAiAccessAllowed = isAiAccessAllowed
+                isAiAccessAllowed = tokensSaved
             )
         }
             .flatMapLatest { inputs ->
@@ -124,13 +130,13 @@ class HomeViewModel @Inject constructor(
                             .coerceAtLeast(0),
                         isLoading = false,
                         selectedMealIds = selectedIds,
-                        isAiAccessAllowed = inputs.isAiAccessAllowed,
+                        isAiAccessAllowed = inputs.isAiAccessAllowed
                     )
                 }
             }
             .stateIn(
                 viewModelScope,
-                SharingStarted.WhileSubscribed(5000),
+                SharingStarted.WhileSubscribed(replayExpirationMillis = 0),
                 HomeUiState(isLoading = true)
             )
 

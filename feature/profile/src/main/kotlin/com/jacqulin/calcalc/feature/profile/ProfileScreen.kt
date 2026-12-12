@@ -15,6 +15,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -28,6 +29,9 @@ import com.jacqulin.calcalc.core.domain.model.ActivityLevel
 import com.jacqulin.calcalc.core.domain.model.Gender
 import com.jacqulin.calcalc.core.domain.model.Goal
 import com.jacqulin.calcalc.core.domain.model.UserProfile
+import com.jacqulin.calcalc.feature.profile.model.ProfileEffect
+import com.jacqulin.calcalc.feature.profile.model.ProfileEvent
+import com.jacqulin.calcalc.feature.profile.model.ProfileUiState
 import com.jacqulin.calcalc.feature.profile.ui.EditMacrosSheet
 import com.jacqulin.calcalc.feature.profile.ui.EditParamsSheet
 import com.jacqulin.calcalc.feature.profile.ui.NutriGoalsCard
@@ -37,12 +41,29 @@ import com.jacqulin.calcalc.feature.profile.ui.SettingsCard
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
+    versionName: String,
+    onNavigateToAiSettings: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val paramsSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val macrosSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    LaunchedEffect(Unit) {
+        viewModel.effects.collect { effect ->
+            when (effect) {
+                is ProfileEffect.ShowSnackbar ->  {
+//                    snackbarHostState.showSnackbar(
+//                        message = effect.message
+//                    )
+                }
+                is ProfileEffect.NavigateToAiSettings -> onNavigateToAiSettings()
+            }
+        }
+    }
+
     ProfileScreenContent(
+        versionName = versionName,
         uiState = uiState,
         onEvent = viewModel::onEvent,
         paramsSheetState = paramsSheetState,
@@ -53,6 +74,7 @@ fun ProfileScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreenContent(
+    versionName: String,
     uiState: ProfileUiState,
     onEvent: (ProfileEvent) -> Unit,
     paramsSheetState: SheetState,
@@ -90,15 +112,19 @@ fun ProfileScreenContent(
                     NutriGoalsCard(
                         profile = uiState.userProfile,
                         onEditClick = { onEvent(ProfileEvent.OpenMacrosSheet) },
-                        isHintDismissed = uiState.isMacrosHintDismissed,
-                        onDismissHint = { onEvent(ProfileEvent.DismissMacrosHint) }
+                        isHintDismissed = uiState.isProfileHintDismissed,
+                        onDismissHint = { onEvent(ProfileEvent.DismissProfileHint) }
                     )
                 }
                 item {
                     SettingsCard(
+                        versionName = versionName,
                         selectedLanguage = uiState.lang,
                         onLanguageSelected = { language ->
                             onEvent(ProfileEvent.OnLanguageSelected(language))
+                        },
+                        onAiSettingsClicked = {
+                            onEvent(ProfileEvent.OnAiSettingsClicked)
                         }
                     )
                 }
@@ -156,6 +182,7 @@ private fun ProfileScreenContentPreview() {
         val paramsSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         val macrosSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         ProfileScreenContent(
+            versionName = "—",
             uiState = ProfileUiState(
                 isLoading = false,
                 userProfile = UserProfile(

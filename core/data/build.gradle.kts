@@ -44,13 +44,16 @@ dependencies {
     implementation(project(":core:util"))
     implementation(project(":core:model"))
     implementation(project(":core:platform"))
+    implementation(project(":core:datastore"))
+    implementation(project(":core:network"))
+    implementation(project(":core:database"))
 
     // Dagger hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
 
-    //Datastore
-    implementation(libs.androidx.datastore.preferences)
+    // Datastore (TODO: need remove)
+    implementation(libs.datastore.preferences)
 
     // Room
     implementation(libs.room.runtime)
@@ -59,10 +62,6 @@ dependencies {
 
     // Serialization
     implementation(libs.kotlinx.serialization.json)
-
-    // Retrofit
-    implementation(libs.retrofit)
-    implementation(libs.retrofit2.converter.gson)
 
     // Okhttp
     implementation(libs.okhttp.logging.interceptor)

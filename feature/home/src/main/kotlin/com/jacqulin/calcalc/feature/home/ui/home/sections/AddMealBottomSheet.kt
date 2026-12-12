@@ -103,7 +103,7 @@ fun AddMealBottomSheet(
                     onClick = onAiDescription
                 )
 
-                AddMealOptionCard(
+                /*AddMealOptionCard(
                     isAiAccessAllowed = isAiAccessAllowed,
                     icon = painterResource(R.drawable.ic_camera_alt),
                     text = stringResource(R.string.home_add_meal_camera_title),
@@ -117,7 +117,7 @@ fun AddMealBottomSheet(
                     text = stringResource(R.string.home_add_meal_gallery_title),
                     subtitle = stringResource(R.string.home_add_meal_gallery_subtitle),
                     onClick = onGallery
-                )
+                )*/
             }
         }
     }
@@ -134,9 +134,6 @@ private fun AddMealOptionCard(
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
-//        colors = CardDefaults.cardColors(
-//            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.9f)
-//        ),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(
                 alpha = 0.9f
@@ -156,7 +153,6 @@ private fun AddMealOptionCard(
 
             Surface(
                 shape = RoundedCornerShape(12.dp),
-//                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
                 color = if (isAiAccessAllowed) {
                     MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
                 } else {
@@ -166,7 +162,6 @@ private fun AddMealOptionCard(
                 Icon(
                     painter = icon,
                     contentDescription = null,
-//                    tint = MaterialTheme.colorScheme.primary,
                     tint = if (isAiAccessAllowed) {
                         MaterialTheme.colorScheme.primary
                     } else {
@@ -192,21 +187,9 @@ private fun AddMealOptionCard(
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = if (isAiAccessAllowed) {
-                        subtitle
-                    } else {
-                        "Бесплатный лимит на сегодня исчерпан"
-                    },
+                    text = subtitle,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            if (!isAiAccessAllowed) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_add),
-                    contentDescription = "Заблокировано",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(20.dp)
                 )
             }
         }

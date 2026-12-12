@@ -1,5 +1,7 @@
 package com.jacqulin.calcalc.core.domain.model
 
+import com.jacqulin.taskmanager.core.model.Ingredient
+
 data class Meal(
     val id: Int = 0,
     val name: String,

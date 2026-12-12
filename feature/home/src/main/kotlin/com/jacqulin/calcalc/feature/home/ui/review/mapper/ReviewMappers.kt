@@ -1,7 +1,7 @@
 package com.jacqulin.calcalc.feature.home.ui.review.mapper
 
-import com.jacqulin.calcalc.core.domain.model.Ingredient
 import com.jacqulin.calcalc.feature.home.ui.review.IngredientUi
+import com.jacqulin.taskmanager.core.model.Ingredient
 
 fun List<IngredientUi>.toDomainIngredients(): List<Ingredient> =
     mapNotNull { ui ->
