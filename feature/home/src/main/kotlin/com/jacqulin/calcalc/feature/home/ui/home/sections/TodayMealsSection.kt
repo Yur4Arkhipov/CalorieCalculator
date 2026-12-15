@@ -16,7 +16,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,8 +29,6 @@ import com.jacqulin.calcalc.core.designsystem.component.MealCard
 import com.jacqulin.calcalc.core.designsystem.theme.SelectedToRemoveLightRed
 import com.jacqulin.calcalc.core.designsystem.theme.White
 import com.jacqulin.calcalc.core.domain.model.Meal
-import kotlin.collections.forEach
-
 
 @Composable
 fun TodayMealsSection(
@@ -88,11 +85,13 @@ fun TodayMealsSection(
                     }
                 }
             } else {
+                /*
                 TextButton(
                     onClick = onDetailClick
                 ) {
                     Text(stringResource(R.string.home_more_details))
                 }
+                */
             }
         }
 
