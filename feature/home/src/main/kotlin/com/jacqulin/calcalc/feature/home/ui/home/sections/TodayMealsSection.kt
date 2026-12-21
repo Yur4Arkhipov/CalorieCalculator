@@ -23,12 +23,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.component.MealCard
+import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
 import com.jacqulin.calcalc.core.designsystem.theme.SelectedToRemoveLightRed
 import com.jacqulin.calcalc.core.designsystem.theme.White
 import com.jacqulin.calcalc.core.domain.model.Meal
+import com.jacqulin.calcalc.core.domain.model.MealType
 
 @Composable
 fun TodayMealsSection(
@@ -134,5 +137,40 @@ fun TodayMealsSection(
                 }
             }
         }
+    }
+}
+
+@Preview(name = "Приёмы пищи", locale = "ru", showBackground = true, widthDp = 360)
+@Composable
+private fun TodayMealsSectionPreview() {
+    CalorieCalculatorTheme {
+        TodayMealsSection(
+            meals = listOf(
+                Meal(
+                    id = 1,
+                    name = "Овсяная каша с ягодами",
+                    calories = 320,
+                    proteins = 12,
+                    fats = 8,
+                    carbs = 50,
+                    weight = 250,
+                    time = "08:30",
+                    type = MealType.BREAKFAST
+                ),
+                Meal(
+                    id = 2,
+                    name = "Курица с рисом и овощами",
+                    calories = 480,
+                    proteins = 36,
+                    fats = 12,
+                    carbs = 57,
+                    weight = 350,
+                    time = "13:15",
+                    type = MealType.LUNCH
+                )
+            ),
+            selectedMealIds = emptySet(),
+            onNavigateToMealDetail = {}
+        )
     }
 }

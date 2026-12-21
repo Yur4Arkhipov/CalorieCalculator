@@ -1,6 +1,5 @@
 package com.jacqulin.calcalc.core.designsystem.component
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,15 +24,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.extensions.displayName
 import com.jacqulin.calcalc.core.designsystem.theme.AppColors
@@ -44,7 +40,6 @@ import com.jacqulin.calcalc.core.designsystem.theme.TextTertiary
 import com.jacqulin.calcalc.core.designsystem.theme.White
 import com.jacqulin.calcalc.core.domain.model.Meal
 import com.jacqulin.calcalc.core.domain.model.MealType
-import java.io.File
 
 @Composable
 fun MealCard(
@@ -83,7 +78,7 @@ fun MealCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (meal.imageUri != null) {
+/*            if (meal.imageUri != null) {
                 AsyncImage(
                     model = File(meal.imageUri!!),
                     contentDescription = meal.name,
@@ -101,7 +96,7 @@ fun MealCard(
                         .size(80.dp)
                         .clip(RoundedCornerShape(12.dp))
                 )
-            }
+            }*/
 
             Column(
                 modifier = Modifier.weight(1f),

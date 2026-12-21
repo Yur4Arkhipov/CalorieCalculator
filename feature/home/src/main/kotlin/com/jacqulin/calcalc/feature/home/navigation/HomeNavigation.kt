@@ -24,7 +24,7 @@ import com.jacqulin.calcalc.feature.home.ui.manual.model.MealPortion
 import com.jacqulin.calcalc.feature.home.ui.manual.ManualAddMealScreenViewModel
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.jacqulin.calcalc.feature.home.ui.mealdetail.MealDetailScreen
+import com.jacqulin.calcalc.feature.home.ui.mealdetail.MealDetailRoute
 
 @Serializable
 data object HomeRoute
@@ -164,7 +164,7 @@ fun NavGraphBuilder.homeSection(
         }
 
         composable<MealDetailRoute> {
-            MealDetailScreen(
+            MealDetailRoute(
                 onBackClick = onBackClick
             )
         }
