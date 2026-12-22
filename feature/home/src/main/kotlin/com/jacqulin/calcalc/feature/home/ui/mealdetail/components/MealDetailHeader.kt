@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.jacqulin.calcalc.core.designsystem.R
@@ -32,7 +33,8 @@ fun MealDetailHeader(
     onBackClick: () -> Unit,
     isFavorite: Boolean,
     onFavoriteClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    savedTime: String? = null
 ) {
     Row(
         modifier = modifier
@@ -62,8 +64,19 @@ fun MealDetailHeader(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f)
+            )
+        }
+
+        if (savedTime != null) {
+            Text(
+                text = stringResource(R.string.detail_saved_at, savedTime),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 8.dp)
             )
         }
 
@@ -72,24 +85,23 @@ fun MealDetailHeader(
             onCheckedChange = { onFavoriteClick() }
         ) {
             Icon(
-                painter = painterResource(
-                    if (isFavorite) R.drawable.ic_favorite_filled else R.drawable.ic_heart
-                ),
+                painter = painterResource(R.drawable.ic_heart),
                 contentDescription = stringResource(R.string.favorites_title),
                 tint = if (isFavorite) Favorite else MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(24.dp)
             )
         }
     }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, widthDp = 360)
 @Composable
 private fun MealDetailHeaderPreview() {
     var isFavorite by remember { mutableStateOf(false) }
     CalorieCalculatorTheme {
         MealDetailHeader(
             title = "Meal details",
+            savedTime = "14:32",
             onBackClick = {},
             isFavorite = isFavorite,
             onFavoriteClick = { isFavorite = !isFavorite }
