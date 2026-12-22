@@ -5,9 +5,9 @@ import com.jacqulin.calcalc.core.domain.model.MealType
 import com.jacqulin.calcalc.feature.home.ui.review.IngredientUi
 
 data class MealDetailUiState(
-    val isLoading: Boolean = false,
+    val isSavingPhoto: Boolean = false,
+    val lastSavedAtMillis: Long? = null,
     val isError: Boolean = false,
-    val isSaveIconEnable: Boolean = false,
     val meal: Meal? = null,
     val name: String = "",
     val calories: String = "",

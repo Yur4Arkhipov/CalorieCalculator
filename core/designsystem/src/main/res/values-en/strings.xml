@@ -269,7 +269,13 @@
     <string name="detail_goal">Goal</string>
     <string name="detail_macro_progress_format">%1$d / %2$d g</string>
     <string name="detail_macro_percentage_format">%1$d%% of daily goal</string>
+    <string name="detail_add_photo">Add photo</string>
+    <string name="detail_change_photo">Change photo</string>
+    <string name="detail_saved_at">Saved at %1$s</string>
+    <string name="detail_remove_photo">Remove photo</string>
+    <string name="detail_remove_photo_confirm">Remove the photo from this meal?</string>
     <string name="detail_no_ingredients">No ingredients now</string>
+    <string name="detail_meal_title">Meal details</string>
 
     <!-- Meal card -->
     <string name="macro_protein_short">P</string>

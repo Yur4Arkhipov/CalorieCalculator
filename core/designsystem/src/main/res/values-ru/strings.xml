@@ -270,7 +270,13 @@
     <string name="detail_goal">Цель</string>
     <string name="detail_macro_progress_format">%1$d / %2$d г</string>
     <string name="detail_macro_percentage_format">%1$d%% от дневной нормы</string>
+    <string name="detail_add_photo">Добавить фото</string>
+    <string name="detail_change_photo">Заменить фото</string>
+    <string name="detail_saved_at">Сохранено в %1$s</string>
+    <string name="detail_remove_photo">Убрать фото</string>
+    <string name="detail_remove_photo_confirm">Убрать фото этого блюда?</string>
     <string name="detail_no_ingredients">Ингредиентов сейчас нет</string>
+    <string name="detail_meal_title">Детали блюда</string>
 
     <!-- Meal card -->
     <string name="macro_protein_short">Б</string>
