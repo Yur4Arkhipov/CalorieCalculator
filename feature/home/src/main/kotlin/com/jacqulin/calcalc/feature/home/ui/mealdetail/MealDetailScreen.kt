@@ -1,5 +1,7 @@
 package com.jacqulin.calcalc.feature.home.ui.mealdetail
 
+import android.Manifest
+import android.content.ActivityNotFoundException
 import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -25,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -51,6 +54,7 @@ import com.jacqulin.calcalc.feature.home.ui.review.components.MealNameField
 import com.jacqulin.taskmanager.core.model.Ingredient
 import com.jacqulin.taskmanager.core.model.Nutrition
 import java.util.Date
+import kotlinx.coroutines.launch
 
 @Composable
 fun MealDetailRoute(
@@ -65,13 +69,28 @@ fun MealDetailRoute(
     val saveError = stringResource(R.string.effect_meal_save_error)
     val changesSaved = stringResource(R.string.effect_changes_saved)
     val navigateBack by rememberUpdatedState(onBackClick)
+    val scope = rememberCoroutineScope()
+    val permissionRequired = stringResource(R.string.home_alert_dialog_access_required)
+    val cameraUnavailable = stringResource(R.string.detail_camera_unavailable)
 
     BackHandler { viewModel.onEvent(MealDetailEvent.OnBackClick) }
 
     val galleryLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.GetContent()
     ) { uri ->
-        uri?.let { viewModel.onEvent(MealDetailEvent.OnPhotoSelected(uri)) }
+        uri?.let { viewModel.onEvent(MealDetailEvent.OnPhotoSelected(it)) }
+    }
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            viewModel.onEvent(MealDetailEvent.OnCameraPermissionGranted)
+        } else {
+            scope.launch { snackbarHostState.showSnackbar(permissionRequired) }
+        }
+    }
+    val cameraLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+        viewModel.onEvent(MealDetailEvent.OnCameraResult(success))
     }
 
     LaunchedEffect(viewModel) {
@@ -87,8 +106,16 @@ fun MealDetailRoute(
                     }
                     snackbarHostState.showSnackbar(text)
                 }
-                MealDetailEffect.LaunchGallery -> {
-                    galleryLauncher.launch("image/*")
+                is MealDetailEffect.LaunchCamera -> {
+                    try {
+                        cameraLauncher.launch(effect.uri)
+                    } catch (_: ActivityNotFoundException) {
+                        viewModel.onEvent(MealDetailEvent.OnCameraResult(false))
+                        snackbarHostState.showSnackbar(cameraUnavailable)
+                    } catch (_: SecurityException) {
+                        viewModel.onEvent(MealDetailEvent.OnCameraResult(false))
+                        snackbarHostState.showSnackbar(permissionRequired)
+                    }
                 }
             }
         }
@@ -99,6 +126,8 @@ fun MealDetailRoute(
         modifier = modifier,
         onBackClick = { viewModel.onEvent(MealDetailEvent.OnBackClick) },
         onEvent = viewModel::onEvent,
+        onTakePhoto = { permissionLauncher.launch(Manifest.permission.CAMERA) },
+        onChoosePhoto = { galleryLauncher.launch("image/*") },
         onRemovePhoto = viewModel::onRemovePhoto,
         onMealTypeSelected = viewModel::onMealTypeSelected,
         snackbarHostState = snackbarHostState
@@ -110,6 +139,8 @@ fun MealDetailScreen(
     uiState: MealDetailUiState,
     onBackClick: () -> Unit,
     onEvent: (MealDetailEvent) -> Unit,
+    onTakePhoto: () -> Unit,
+    onChoosePhoto: () -> Unit,
     onRemovePhoto: () -> Unit,
     onMealTypeSelected: (MealType) -> Unit,
     modifier: Modifier = Modifier,
@@ -178,9 +209,8 @@ fun MealDetailScreen(
             MealDetailPhoto(
                 imagePath = uiState.meal?.imageUri,
                 mealName = uiState.name,
-                onPhotoClick = {
-                    onEvent(MealDetailEvent.OnPhotoClicked)
-                },
+                onTakePhoto = onTakePhoto,
+                onChoosePhoto = onChoosePhoto,
                 onRemovePhoto = onRemovePhoto,
                 enabled = !uiState.isSavingPhoto,
             )
@@ -227,6 +257,8 @@ private fun MealDetailScreenPreview() {
             ),
             onBackClick = {},
             onEvent = {},
+            onTakePhoto = {},
+            onChoosePhoto = {},
             onRemovePhoto = {},
             onMealTypeSelected = {},
         )

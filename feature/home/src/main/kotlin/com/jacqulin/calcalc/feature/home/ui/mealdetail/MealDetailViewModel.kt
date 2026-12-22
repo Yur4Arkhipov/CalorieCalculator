@@ -1,6 +1,5 @@
 package com.jacqulin.calcalc.feature.home.ui.mealdetail
 
-import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -37,10 +36,11 @@ import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val NAME_SAVE_DELAY_MS = 500L
+private const val CAMERA_PATH = "mealDetailCameraPath"
 
 @HiltViewModel
 class MealDetailViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val updateMealUseCase: UpdateMealUseCase,
     private val imageRepository: ImageRepository,
     private val getMealDetailUseCase: GetMealDetailUseCase
@@ -81,13 +81,11 @@ class MealDetailViewModel @Inject constructor(
             is MealDetailEvent.MealTypeSelected -> onMealTypeSelected(event.type)
             MealDetailEvent.OnBackClick -> closeAfterSaving()
 
-            is MealDetailEvent.OnPhotoSelected -> onPhotoSelected(event.uri)
-
-            MealDetailEvent.OnPhotoClicked -> {
-                viewModelScope.launch {
-                    _effect.send(MealDetailEffect.LaunchGallery)
-                }
+            is MealDetailEvent.OnPhotoSelected -> updatePhoto {
+                savePhoto(imageRepository.copyUriToTemp(event.uri).file.absolutePath)
             }
+            MealDetailEvent.OnCameraPermissionGranted -> prepareCamera()
+            is MealDetailEvent.OnCameraResult -> onCameraResult(event.success)
 
             MealDetailEvent.OnFavoriteChanged -> onFavoriteChanged()
 
@@ -98,31 +96,50 @@ class MealDetailViewModel @Inject constructor(
         }
     }
 
-    private fun onPhotoSelected(uri: Uri) {
-        updatePhoto(uri)
-    }
-
-    fun onRemovePhoto() {
-        updatePhoto(null)
-    }
-
-    private suspend fun savePhoto(uri: Uri): String {
-        val temp = imageRepository.copyUriToTemp(uri)
-        try {
-            val bytes = checkNotNull(imageRepository.readImageBytesFromFile(temp.file.absolutePath))
-            return checkNotNull(imageRepository.saveImage(bytes))
-        } finally {
-            withContext(NonCancellable) { imageRepository.deleteTempImage(temp.file.absolutePath) }
+    private fun prepareCamera() {
+        if (closing || uiState.value.isSavingPhoto || savedStateHandle.contains(CAMERA_PATH)) return
+        viewModelScope.launch {
+            try {
+                val temp = imageRepository.createTempImage()
+                savedStateHandle[CAMERA_PATH] = temp.file.absolutePath
+                _effect.send(MealDetailEffect.LaunchCamera(temp.uri))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                _effect.send(MealDetailEffect.ShowSnackbar(SnackbarMessageCode.MEAL_SAVE_ERROR, isError = true))
+            }
         }
     }
 
-    private fun updatePhoto(uri: Uri?) {
+    private fun onCameraResult(success: Boolean) {
+        val path = savedStateHandle.remove<String>(CAMERA_PATH) ?: return
+        if (success && !closing && !uiState.value.isSavingPhoto) {
+            updatePhoto { savePhoto(path) }
+        } else {
+            viewModelScope.launch { imageRepository.deleteTempImage(path) }
+        }
+    }
+
+    fun onRemovePhoto() {
+        updatePhoto { null }
+    }
+
+    private suspend fun savePhoto(tempPath: String): String {
+        try {
+            val bytes = checkNotNull(imageRepository.readImageBytesFromFile(tempPath))
+            return checkNotNull(imageRepository.saveImage(bytes))
+        } finally {
+            withContext(NonCancellable) { imageRepository.deleteTempImage(tempPath) }
+        }
+    }
+
+    private fun updatePhoto(newPath: suspend () -> String?) {
         if (closing || uiState.value.isSavingPhoto) return
         _uiState.update { it.copy(isSavingPhoto = true) }
         enqueueSave {
             try {
                 // Other meals added from favorites may still reference the old file.
-                val path = uri?.let { savePhoto(it) }
+                val path = newPath()
                 // Save only the photo, keeping other edits in the form.
                 persistMeal(getMealDetailUseCase(route.mealId).copy(imageUri = path))
             } finally {

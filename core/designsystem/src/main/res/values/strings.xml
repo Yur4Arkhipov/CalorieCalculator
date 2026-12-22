@@ -272,6 +272,13 @@
     <string name="detail_macro_progress_format">%1$d / %2$d г</string>
     <string name="detail_macro_percentage_format">%1$d%% от дневной нормы</string>
     <string name="detail_add_photo">Добавить фото</string>
+    <string name="detail_photo_title">Фото блюда</string>
+    <string name="detail_photo_add_hint">Выберите, как добавить фото блюда.</string>
+    <string name="detail_photo_edit_hint">Замените или уберите фото этого блюда.</string>
+    <string name="detail_photo_camera_hint">Используйте камеру</string>
+    <string name="detail_photo_gallery_hint">Выберите фото на устройстве</string>
+    <string name="detail_photo_remove_hint">Блюдо останется в дневнике без фото</string>
+    <string name="detail_camera_unavailable">Не удалось открыть камеру</string>
     <string name="detail_change_photo">Заменить фото</string>
     <string name="detail_saved_at">Сохранено в %1$s</string>
     <string name="detail_remove_photo">Убрать фото</string>

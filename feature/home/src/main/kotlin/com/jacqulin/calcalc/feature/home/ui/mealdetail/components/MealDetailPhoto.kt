@@ -1,10 +1,8 @@
 package com.jacqulin.calcalc.feature.home.ui.mealdetail.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -43,16 +42,43 @@ import java.io.File
 internal fun MealDetailPhoto(
     imagePath: String?,
     mealName: String,
-    onPhotoClick: () -> Unit,
+    onTakePhoto: () -> Unit,
+    onChoosePhoto: () -> Unit,
     onRemovePhoto: () -> Unit,
     enabled: Boolean,
     modifier: Modifier = Modifier
 ) {
     var loadFailed by remember(imagePath) { mutableStateOf(false) }
+    var showOptions by rememberSaveable(imagePath) { mutableStateOf(false) }
+    var confirmRemoval by rememberSaveable(imagePath) { mutableStateOf(false) }
+    val focusManager = LocalFocusManager.current
+    val openOptions = {
+        focusManager.clearFocus()
+        showOptions = true
+    }
+
+    if (showOptions) {
+        MealPhotoSheet(
+            hasPhoto = !imagePath.isNullOrBlank() && !loadFailed,
+            onDismiss = { showOptions = false },
+            onTakePhoto = {
+                showOptions = false
+                onTakePhoto()
+            },
+            onChoosePhoto = {
+                showOptions = false
+                onChoosePhoto()
+            },
+            onRemovePhoto = {
+                showOptions = false
+                confirmRemoval = true
+            }
+        )
+    }
 
     if (imagePath.isNullOrBlank() || loadFailed) {
         Button(
-            onClick = onPhotoClick,
+            onClick = openOptions,
             enabled = enabled,
             modifier = modifier,
             shape = RoundedCornerShape(16.dp),
@@ -76,7 +102,6 @@ internal fun MealDetailPhoto(
             )
         }
     } else {
-        var confirmRemoval by rememberSaveable(imagePath) { mutableStateOf(false) }
         if (confirmRemoval) {
             AlertDialog(
                 onDismissRequest = { confirmRemoval = false },
@@ -115,36 +140,20 @@ internal fun MealDetailPhoto(
                 modifier = Modifier.matchParentSize()
             )
 
-            Row(
+            IconButton(
+                onClick = openOptions,
+                enabled = enabled,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(10.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    .padding(10.dp)
+                    .background(MaterialTheme.colorScheme.surface, CircleShape)
             ) {
-                IconButton(
-                    onClick = { confirmRemoval = true },
-                    enabled = enabled,
-                    modifier = Modifier.background(MaterialTheme.colorScheme.surface, CircleShape)
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_remove),
-                        contentDescription = stringResource(R.string.detail_remove_photo),
-                        tint = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-                IconButton(
-                    onClick = onPhotoClick,
-                    enabled = enabled,
-                    modifier = Modifier.background(MaterialTheme.colorScheme.surface, CircleShape)
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_camera_outline),
-                        contentDescription = stringResource(R.string.detail_change_photo),
-                        tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(22.dp)
-                    )
-                }
+                Icon(
+                    painter = painterResource(R.drawable.ic_camera_outline),
+                    contentDescription = stringResource(R.string.detail_photo_title),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(22.dp)
+                )
             }
         }
     }

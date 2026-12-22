@@ -11,7 +11,9 @@ sealed interface MealDetailEvent {
 
     data class OnPhotoSelected(val uri: Uri) : MealDetailEvent
 
-    data object OnPhotoClicked : MealDetailEvent
+    data object OnCameraPermissionGranted : MealDetailEvent
+
+    data class OnCameraResult(val success: Boolean) : MealDetailEvent
 
     data class OnNameChanged(val field: String) : MealDetailEvent
 
