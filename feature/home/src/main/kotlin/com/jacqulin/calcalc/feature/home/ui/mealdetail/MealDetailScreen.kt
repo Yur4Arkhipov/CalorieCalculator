@@ -46,8 +46,10 @@ import com.jacqulin.calcalc.feature.home.ui.mealdetail.components.MealDetailHead
 import com.jacqulin.calcalc.feature.home.ui.mealdetail.components.MealDetailPhoto
 import com.jacqulin.calcalc.feature.home.ui.mealdetail.model.MealDetailEffect
 import com.jacqulin.calcalc.feature.home.ui.mealdetail.model.MealDetailEvent
-import com.jacqulin.calcalc.feature.home.ui.review.IngredientUi
+import com.jacqulin.calcalc.feature.home.ui.mealdetail.components.MealDetailNutrition
 import com.jacqulin.calcalc.feature.home.ui.review.components.MealNameField
+import com.jacqulin.taskmanager.core.model.Ingredient
+import com.jacqulin.taskmanager.core.model.Nutrition
 import java.util.Date
 
 @Composable
@@ -99,11 +101,6 @@ fun MealDetailRoute(
         onEvent = viewModel::onEvent,
         onRemovePhoto = viewModel::onRemovePhoto,
         onMealTypeSelected = viewModel::onMealTypeSelected,
-        onWeightChanged = viewModel::onWeightChanged,
-        onCaloriesChanged = viewModel::onCaloriesChanged,
-        onProteinsChanged = viewModel::onProteinsChanged,
-        onFatsChanged = viewModel::onFatsChanged,
-        onCarbsChanged = viewModel::onCarbsChanged,
         snackbarHostState = snackbarHostState
     )
 }
@@ -115,11 +112,6 @@ fun MealDetailScreen(
     onEvent: (MealDetailEvent) -> Unit,
     onRemovePhoto: () -> Unit,
     onMealTypeSelected: (MealType) -> Unit,
-    onWeightChanged: (String) -> Unit,
-    onCaloriesChanged: (String) -> Unit,
-    onProteinsChanged: (String) -> Unit,
-    onFatsChanged: (String) -> Unit,
-    onCarbsChanged: (String) -> Unit,
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
 ) {
@@ -198,178 +190,15 @@ fun MealDetailScreen(
                 onMealTypeSelected = onMealTypeSelected,
                 modifier = Modifier.padding(top = 12.dp)
             )
-        }
-        /*Box(
-            modifier = Modifier.fillMaxSize()
-        ) {
-            Column(
-                modifier = modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .focusable()
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) { focusManager.clearFocus() }
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(imageHeight)
-                        .clip(RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
-                ) {
-                    val imageUri = uiState.meal?.imageUri
-                    if (imageUri != null) {
-                        AsyncImage(
-                            model = File(imageUri),
-                            contentDescription = uiState.name,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.matchParentSize()
-                        )
-                    } else {
-                        Image(
-                            painter = painterResource(R.drawable.ic_food),
-                            contentDescription = stringResource(R.string.placeholder_image),
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.matchParentSize()
-                        )
-                    }
 
-                    TopOverlay(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                top = paddingValues.calculateTopPadding() + 16.dp,
-                                start = paddingValues.calculateStartPadding(LocalLayoutDirection.current) + 12.dp,
-                                end = paddingValues.calculateEndPadding(LocalLayoutDirection.current) + 12.dp
-                            )
-                            .align(Alignment.TopCenter),
-                        isError = false,
-                        isFavorite = uiState.isFavoriteMeal,
-                        showFavoriteButton = true,
-                        onFavoriteClick = onFavoriteChanged,
-                        onBackClick = onBackClick
-                    )
-
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .fillMaxWidth()
-                            .height(20.dp)
-                            .background(
-                                Brush.verticalGradient(
-                                    colors = listOf(
-                                        Color.Transparent,
-                                        MaterialTheme.colorScheme.background.copy(alpha = 0.9f),
-                                        MaterialTheme.colorScheme.background.copy(alpha = 0.95f)
-                                    )
-                                )
-                            )
-                    )
-                }
-
-                Column(
-                    modifier = Modifier
-                        .padding(
-                            top = 24.dp,
-                            bottom = paddingValues.calculateBottomPadding(),
-                            start = paddingValues.calculateStartPadding(LocalLayoutDirection.current) + 12.dp,
-                            end = paddingValues.calculateEndPadding(LocalLayoutDirection.current) + 12.dp
-                        )
-                        .fillMaxWidth()
-                ) {
-                    if (uiState.isLoading) {
-//                        MealReviewLoading(color = reviewLoadingColor)
-                    } else if(uiState.isError) {
-//                        TODO: add screen elements for error
-                    } else {
-                        MealNameField(
-                            value = uiState.name,
-                            onValueChanged = onNameChange,
-                            focusManager = focusManager,
-                            nameFocusRequester = nameFocusRequester,
-                            keyboardController = keyboardController
-                        )
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        Box(
-                            modifier = Modifier.fillMaxWidth(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Row(
-                                modifier = Modifier.widthIn(max = 360.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                MealType.entries.forEach { mealType ->
-                                    MealTypeCard(
-                                        mealType = mealType,
-                                        isSelected = uiState.selectedMealType == mealType,
-                                        onClick = {
-                                            focusManager.clearFocus(force = true)
-                                            onMealTypeSelected(mealType)
-                                        },
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                }
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        MealWeightField(
-                            weight = uiState.weight,
-                            onWeightChange = onWeightChanged
-                        )
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        NutrientsGrid(
-                            calories = uiState.calories,
-                            protein = uiState.proteins,
-                            fat = uiState.fats,
-                            carbs = uiState.carbs,
-                            onCaloriesChange = onCaloriesChanged,
-                            onProteinChange = onProteinsChanged,
-                            onFatChange = onFatsChanged,
-                            onCarbsChange = onCarbsChanged
-                        )
-
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        Text(text = stringResource(R.string.review_meal_ingredients))
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        if (uiState.ingredients.isNotEmpty()) {
-                            Column(
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                uiState.ingredients.forEach { ingredient ->
-                                    IngredientCard(ingredient)
-                                }
-                            }
-                        } else {
-                            Text(
-                                text = stringResource(R.string.detail_no_ingredients),
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                        }
-                    }
-                }
-            }
-
-            if (uiState.isSaveIconEnable) {
-                FloatingActionButton(
-                    icon = painterResource(R.drawable.ic_check),
-                    contentDescription = stringResource(R.string.save),
-                    onClick = onSaveUpdatedMeal,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(16.dp)
+            uiState.nutrition?.let { nutrition ->
+                MealDetailNutrition(
+                    nutrition = nutrition,
+                    onWeightChange = { onEvent(MealDetailEvent.PortionWeightChanged(it)) },
+                    onApply = { onEvent(MealDetailEvent.NutritionChanged(it)) }
                 )
             }
-        }*/
+        }
     }
 }
 
@@ -382,14 +211,17 @@ private fun MealDetailScreenPreview() {
                 name = "Гречка с курицей",
                 lastSavedAtMillis = System.currentTimeMillis(),
                 selectedMealType = MealType.LUNCH,
-                weight = "350",
-                calories = "468",
-                proteins = "53",
-                fats = "8",
-                carbs = "42",
-                ingredients = listOf(
-                    IngredientUi("Гречка", "200", "220", "7", "2", "42"),
-                    IngredientUi("Куриная грудка", "150", "248", "46", "6", "0")
+                nutrition = Nutrition(
+                    name = "Гречка с курицей",
+                    weight = 350,
+                    calories = 468,
+                    protein = 53,
+                    fat = 8,
+                    carb = 42,
+                    ingredient = listOf(
+                        Ingredient("Гречка", 200, 220, 7, 2, 42),
+                        Ingredient("Куриная грудка", 150, 248, 46, 6, 0)
+                    )
                 ),
                 isFavoriteMeal = true,
             ),
@@ -397,11 +229,6 @@ private fun MealDetailScreenPreview() {
             onEvent = {},
             onRemovePhoto = {},
             onMealTypeSelected = {},
-            onWeightChanged = {},
-            onCaloriesChanged = {},
-            onProteinsChanged = {},
-            onFatsChanged = {},
-            onCarbsChanged = {},
         )
     }
 }

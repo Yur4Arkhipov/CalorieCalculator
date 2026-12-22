@@ -276,6 +276,10 @@
     <string name="detail_remove_photo_confirm">Remove the photo from this meal?</string>
     <string name="detail_no_ingredients">No ingredients now</string>
     <string name="detail_meal_title">Meal details</string>
+    <string name="detail_total_weight">Total meal weight</string>
+    <string name="detail_nutrition">Nutrition</string>
+    <string name="detail_portion_hint">Enter values for the full %1$d g portion.</string>
+    <string name="detail_apply_nutrition">Apply nutrition</string>
 
     <!-- Meal card -->
     <string name="macro_protein_short">P</string>

@@ -40,6 +40,16 @@ interface MealDao {
     @Update
     suspend fun updateMeal(meal: MealEntity)
 
+    @Query("DELETE FROM ingredient WHERE mealId = :mealId")
+    suspend fun deleteIngredients(mealId: Int)
+
+    @Transaction
+    suspend fun updateMealWithIngredients(meal: MealEntity, ingredients: List<IngredientEntity>) {
+        updateMeal(meal)
+        deleteIngredients(meal.id)
+        if (ingredients.isNotEmpty()) insertIngredients(ingredients)
+    }
+
     @Delete
     suspend fun deleteMeal(meal: MealEntity)
 

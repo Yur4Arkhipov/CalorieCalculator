@@ -74,9 +74,13 @@ class MealRepositoryImpl @Inject constructor(
             date = dateKey,
             imageUri = meal.imageUri
         )
-        val ingredientEntities = meal.ingredient.map { ing ->
+        mealDao.insertMealWithIngredients(mealEntity, meal.ingredientEntities())
+    }
+
+    private fun Meal.ingredientEntities() =
+        ingredient.map { ing ->
             IngredientEntity(
-                mealId = 0,
+                mealId = id,
                 name = ing.name,
                 weight = ing.weight,
                 calories = ing.calories,
@@ -85,24 +89,25 @@ class MealRepositoryImpl @Inject constructor(
                 fat = ing.fat
             )
         }
-        mealDao.insertMealWithIngredients(mealEntity, ingredientEntities)
-    }
 
-    override suspend fun updateMeal(meal: Meal) {
+    override suspend fun updateMeal(meal: Meal, replaceIngredients: Boolean) {
         val existing = mealDao.getMealById(meal.id)
-        mealDao.updateMeal(
-            existing.copy(
-                name = meal.name,
-                weight = meal.weight,
-                calories = meal.calories,
-                protein = meal.proteins,
-                fat = meal.fats,
-                carbs = meal.carbs,
-                imageUri = meal.imageUri,
-                isFavorite = meal.isFavorite,
-                type = meal.type
-            )
+        val updated = existing.copy(
+            name = meal.name,
+            weight = meal.weight,
+            calories = meal.calories,
+            protein = meal.proteins,
+            fat = meal.fats,
+            carbs = meal.carbs,
+            imageUri = meal.imageUri,
+            isFavorite = meal.isFavorite,
+            type = meal.type
         )
+        if (replaceIngredients) {
+            mealDao.updateMealWithIngredients(updated, meal.ingredientEntities())
+        } else {
+            mealDao.updateMeal(updated)
+        }
     }
 
     override suspend fun deleteMeal(meal: Meal) {

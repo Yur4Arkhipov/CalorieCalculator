@@ -11,11 +11,13 @@ import com.jacqulin.calcalc.core.domain.repository.ImageRepository
 import com.jacqulin.calcalc.core.domain.usecase.GetMealDetailUseCase
 import com.jacqulin.calcalc.core.domain.usecase.UpdateMealUseCase
 import com.jacqulin.calcalc.core.util.effects.SnackbarMessageCode
-import com.jacqulin.calcalc.core.util.funtions.filterNumericInput
 import com.jacqulin.calcalc.feature.home.navigation.MealDetailRoute
 import com.jacqulin.calcalc.feature.home.ui.mealdetail.model.MealDetailEffect
 import com.jacqulin.calcalc.feature.home.ui.mealdetail.model.MealDetailEvent
-import com.jacqulin.calcalc.feature.home.ui.review.IngredientUi
+import com.jacqulin.calcalc.feature.home.ui.mealdetail.model.forPortion
+import com.jacqulin.calcalc.feature.home.ui.mealdetail.model.toNutrition
+import com.jacqulin.calcalc.feature.home.ui.mealdetail.model.withNutrition
+import com.jacqulin.taskmanager.core.model.Nutrition
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -48,6 +50,8 @@ class MealDetailViewModel @Inject constructor(
 
     private val saveMutex = Mutex()
     private var nameSaveDelay: Job? = null
+    // Keep the unrounded starting values across successive portion changes.
+    private var portionBase: Nutrition? = null
     private var closing = false
 
     private val _uiState = MutableStateFlow(MealDetailUiState())
@@ -64,21 +68,7 @@ class MealDetailViewModel @Inject constructor(
                 it.copy(
                     meal = meal,
                     name = meal.name,
-                    calories = meal.calories.toString(),
-                    carbs = meal.carbs.toString(),
-                    fats = meal.fats.toString(),
-                    proteins = meal.proteins.toString(),
-                    weight = meal.weight.toString(),
-                    ingredients = meal.ingredient.map {
-                        IngredientUi(
-                            name = it.name,
-                            weight = it.weight.toString(),
-                            calories = it.calories.toString(),
-                            protein = it.protein.toString(),
-                            fat = it.fat.toString(),
-                            carb = it.carb.toString()
-                        )
-                    },
+                    nutrition = meal.toNutrition(),
                     selectedMealType = meal.type,
                     isFavoriteMeal = meal.isFavorite
                 )
@@ -103,7 +93,8 @@ class MealDetailViewModel @Inject constructor(
 
             is MealDetailEvent.OnNameChanged -> onNameChange(event.field)
 
-//            is MealDetailEvent.PortionWeightChanged -> TODO()
+            is MealDetailEvent.PortionWeightChanged -> changePortion(event.grams)
+            is MealDetailEvent.NutritionChanged -> updateNutrition(event.nutrition)
         }
     }
 
@@ -165,68 +156,32 @@ class MealDetailViewModel @Inject constructor(
         }
     }
 
-    fun onWeightChanged(newValue: String) {
-        val filtered = filterNumericInput(
-            input = newValue,
-            maxLength = 4,
-            maxValue = 2000
-        )
-        _uiState.update {
-            it.copy(
-                weight = filtered,
-            )
-        }
+    private fun changePortion(grams: Int) {
+        val current = uiState.value.nutrition ?: return
+        if (closing || grams <= 0 || grams == current.weight) return
+        val base = portionBase ?: current.also { portionBase = it }
+        updateNutrition(base.forPortion(grams), keepBase = true)
     }
 
-    fun onCaloriesChanged(newValue: String) {
-        val filtered = filterNumericInput(
-            input = newValue,
-            maxLength = 4,
-            maxValue = 2500
-        )
-        _uiState.update {
-            it.copy(
-                calories = filtered,
-            )
-        }
-    }
-
-    fun onCarbsChanged(newValue: String) {
-        val filtered = filterNumericInput(
-            input = newValue,
-            maxLength = 3,
-            maxValue = 300
-        )
-        _uiState.update {
-            it.copy(
-                carbs = filtered,
-            )
-        }
-    }
-
-    fun onProteinsChanged(newValue: String) {
-        val filtered = filterNumericInput(
-            input = newValue,
-            maxLength = 3,
-            maxValue = 150
-        )
-        _uiState.update {
-            it.copy(
-                proteins = filtered,
-            )
-        }
-    }
-
-    fun onFatsChanged(newValue: String) {
-        val filtered = filterNumericInput(
-            input = newValue,
-            maxLength = 3,
-            maxValue = 150
-        )
-        _uiState.update {
-            it.copy(
-                fats = filtered,
-            )
+    private fun updateNutrition(value: Nutrition, keepBase: Boolean = false) {
+        if (closing || uiState.value.meal == null || uiState.value.nutrition == value) return
+        if (!keepBase) portionBase = null
+        _uiState.update { it.copy(nutrition = value) }
+        enqueueSave {
+            val state = uiState.value
+            if (state.nutrition != value) return@enqueueSave
+            val saved = checkNotNull(state.meal)
+            val updated = saved.withNutrition(value)
+            if (updated == saved) return@enqueueSave
+            try {
+                persistMeal(updated)
+            } catch (e: Exception) {
+                if (uiState.value.nutrition == value) {
+                    portionBase = null
+                    _uiState.update { it.copy(nutrition = saved.toNutrition()) }
+                }
+                throw e
+            }
         }
     }
 
@@ -263,7 +218,7 @@ class MealDetailViewModel @Inject constructor(
     }
 
     private suspend fun persistMeal(meal: Meal) {
-        updateMealUseCase(meal)
+        updateMealUseCase(meal, replaceIngredients = meal.ingredient != uiState.value.meal?.ingredient)
         val savedAt = System.currentTimeMillis()
         _uiState.update { it.copy(meal = meal, lastSavedAtMillis = savedAt) }
     }
