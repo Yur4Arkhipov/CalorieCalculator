@@ -2,7 +2,6 @@ package com.jacqulin.calcalc.feature.home.ui.mealdetail.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,10 +40,11 @@ internal fun MealPhotoSheet(
     onRemovePhoto: () -> Unit
 ) {
     ModalBottomSheet(
+        containerColor = MaterialTheme.colorScheme.surface,
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = MaterialTheme.colorScheme.surface,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        sheetGesturesEnabled = false,
         dragHandle = null
     ) {
         MealPhotoOptions(hasPhoto, onDismiss, onTakePhoto, onChoosePhoto, onRemovePhoto)
@@ -67,11 +67,6 @@ private fun MealPhotoOptions(
             .padding(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 18.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Box(
-            Modifier.align(Alignment.CenterHorizontally)
-                .size(width = 36.dp, height = 4.dp)
-                .background(colors.onSurfaceVariant.copy(alpha = 0.4f), CircleShape)
-        )
         Row(
             modifier = Modifier.padding(top = 6.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically
