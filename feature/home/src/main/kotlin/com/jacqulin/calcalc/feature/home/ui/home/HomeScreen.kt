@@ -24,13 +24,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.jacqulin.calcalc.core.designsystem.R
-import com.jacqulin.calcalc.core.designsystem.component.FloatingActionButton
 import com.jacqulin.calcalc.core.designsystem.component.FloatingBottomBarScrollPadding
 import com.jacqulin.calcalc.core.domain.model.TempImage
 import com.jacqulin.calcalc.feature.home.ui.components.rememberCameraPermissionRequest
@@ -105,15 +101,8 @@ fun HomeScreen(
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        floatingActionButton = {
-            FloatingActionButton(
-                icon = painterResource(R.drawable.ic_add),
-                contentDescription = stringResource(R.string.home_add_meal),
-                onClick = { showAddFoodSheet = true },
-                modifier = Modifier.padding(bottom = 40.dp)
-            )
-        }
     ) { paddingValues ->
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -154,7 +143,8 @@ fun HomeScreen(
                         onMealClick = viewModel::onMealClick,
                         onMealLongClick = viewModel::onMealLongClick,
                         onDeleteClick = viewModel::deleteSelected,
-                        onNavigateToMealDetail = onNavigateToMealDetail
+                        onNavigateToMealDetail = onNavigateToMealDetail,
+                        onAddMealClick = { showAddFoodSheet = true }
                     )
                 }
             }

@@ -18,6 +18,7 @@
     <string name="home_dialog_cancel">Cancel</string>
     <string name="home_select_meal_type">Select meal type</string>
     <string name="home_add_meal">Add meal</string>
+    <string name="home_add_meal_simple">Add</string>
     <string name="home_add_meal_manual_title">Add manually</string>
     <string name="home_add_meal_manual_subtitle">Specify calories and macros</string>
     <string name="home_add_meal_ai_title">Describe to AI</string>

@@ -17,6 +17,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,7 +43,8 @@ fun TodayMealsSection(
     onDeleteClick: () -> Unit = {},
     onMealClick: (Meal) -> Unit = {},
     onMealLongClick: (Meal) -> Unit = {},
-    onNavigateToMealDetail: (Int) -> Unit
+    onNavigateToMealDetail: (Int) -> Unit,
+    onAddMealClick: () -> Unit
 ) {
     val isSelectionMode = selectedMealIds.isNotEmpty()
 
@@ -50,7 +52,7 @@ fun TodayMealsSection(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = if (isSelectionMode) 16.dp else 0.dp),
+                .height(48.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -89,13 +91,11 @@ fun TodayMealsSection(
                     }
                 }
             } else {
-                /*
                 TextButton(
-                    onClick = onDetailClick
+                    onClick = onAddMealClick
                 ) {
-                    Text(stringResource(R.string.home_more_details))
+                    Text(stringResource(R.string.home_add_meal_simple))
                 }
-                */
             }
         }
 
@@ -173,7 +173,8 @@ private fun TodayMealsSectionPreview() {
                 )
             ),
             selectedMealIds = emptySet(),
-            onNavigateToMealDetail = {}
+            onNavigateToMealDetail = {},
+            onAddMealClick = {}
         )
     }
 }
