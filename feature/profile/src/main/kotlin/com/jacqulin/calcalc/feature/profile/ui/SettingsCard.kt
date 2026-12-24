@@ -131,7 +131,7 @@ private fun AboutAppDialog(versionLabel: String, onDismiss: () -> Unit) {
         title = { Text(stringResource(R.string.profile_about)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("CalCalc - $versionLabel", style = MaterialTheme.typography.titleMedium)
+                Text("${stringResource(R.string.app_name)} - $versionLabel", style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.profile_about_dialog_text))
                 val linkLabel = stringResource(R.string.profile_about_github)
                 val linkStyle = TextLinkStyles(SpanStyle(
