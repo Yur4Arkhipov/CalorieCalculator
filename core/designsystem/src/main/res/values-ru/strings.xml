@@ -52,7 +52,7 @@
     <string name="home_ai_text_character_count">%d символов</string>
     <string name="home_ai_text_how_does_it_work">Как это работает?</string>
     <string name="home_ai_text_how_work_description">Опишите блюдо — ИИ определит калорийность.</string>
-    <string name="home_ai_text_how_work_example">"Например: «Куриная грудка 200г, рис 150г…»"</string>
+    <string name="home_ai_text_how_work_example">Например: «Куриная грудка 200 г, рис 150 г…»</string>
     <string name="home_ai_text_analyzing">Анализирую…</string>
     <string name="home_ai_text_analyze">Анализировать</string>
     <string name="home_ai_text_ok">ОК</string>
@@ -147,6 +147,7 @@
 
     <!-- Effects -->
     <string name="effect_meal_saved">"Блюдо успешно сохранено"</string>
+    <string name="effect_photo_save_error">Не удалось сохранить фото</string>
     <string name="effect_meal_save_error">"Ошибка сохранения блюда"</string>
 
     <!-- Profile -->
@@ -199,7 +200,7 @@
     <string name="profile_notifications">Уведомления</string>
     <string name="profile_notifications_desc">Настроить напоминания</string>
     <string name="profile_about">О приложении</string>
-    <string name="profile_lang">Локализация</string>
+    <string name="profile_lang">Язык приложения</string>
     <string name="profile_lang_desc">Настроить язык приложения</string>
     <string name="profile_about_version">Версия %1$s</string>
     <string name="profile_about_dialog_text">MeaLytics помогает вести дневник питания и оценивать калорийность и БЖУ блюд с помощью ИИ.</string>
@@ -283,7 +284,7 @@
     <string name="detail_saved_at">Сохранено в %1$s</string>
     <string name="detail_remove_photo">Убрать фото</string>
     <string name="detail_remove_photo_confirm">Убрать фото этого блюда?</string>
-    <string name="detail_no_ingredients">Ингредиентов сейчас нет</string>
+    <string name="detail_no_ingredients">Ингредиентов пока нет</string>
     <string name="detail_meal_title">Детали блюда</string>
     <string name="detail_total_weight">Общий вес блюда</string>
     <string name="detail_nutrition">КБЖУ</string>
@@ -309,11 +310,11 @@
     <string name="ai_status_not_connected_desc">Укажите провайдера и API-токен.</string>
     <string name="ai_provider">Провайдер</string>
     <string name="ai_provider_yandex">Yandex</string>
-    <string name="ai_provider_compatible">Совместимый API</string>
+    <string name="ai_provider_compatible">API, совместимый с OpenAI</string>
     <string name="ai_api_token">API-токен</string>
     <string name="ai_show_token">Показать токен</string>
     <string name="ai_hide_token">Скрыть токен</string>
-    <string name="ai_token_security_hint">Токены хранится защищённо на устройстве. Не передавайте его другим.</string>
+    <string name="ai_token_security_hint">Токен хранится на этом устройстве. Не передавайте его другим.</string>
     <string name="ai_base_url">Адрес сервера</string>
     <string name="ai_base_url_placeholder">https://api.example.com/v1</string>
     <string name="ai_check_connection">Проверить подключение</string>
@@ -334,9 +335,9 @@
     <string name="ai_text_feature_desc">Например: овсянка с бананом</string>
     <string name="ai_screen_title">Подключение ИИ</string>
     <string name="ai_hint_title">Выберите модель с поддержкой изображений</string>
-    <string name="ai_hint_message">Для распознавания еды по фото нужна мультимодальная vision-модель, которая принимает изображения. Обычная текстовая модель сможет обрабатывать только текстовые запросы.</string>
+    <string name="ai_hint_message">Для распознавания еды по фото нужна мультимодальная модель, которая принимает изображения. Обычная текстовая модель сможет обрабатывать только текстовые запросы.</string>
     <string name="ai_save_tokens">Сохранить</string>
-    <string name="ai_folder_id">"Yandex Folder ID "</string>
+    <string name="ai_folder_id">Yandex Folder ID</string>
 
     <string name="ai_description_title">Опишите блюдо</string>
     <string name="ai_description_example">Например, 120 г курицы на гриле, 150 г варёного риса и 80 г брокколи на пару</string>
@@ -365,4 +366,36 @@
     <string name="ai_api_token_updated">API-токен обновлён</string>
     <string name="ai_credentials_updated">API-токен и Folder ID обновлены</string>
     <string name="effect_changes_saved">Изменения сохранены</string>
+
+    <string name="meal_type_label">Приём пищи</string>
+    <string name="meal_delete_title">Удалить блюдо?</string>
+    <string name="meal_delete_message">«%1$s» будет удалено из дневника.</string>
+    <string name="review_meal_default_name">Блюдо</string>
+    <string name="review_meal_analysis_failed">Не удалось проанализировать блюдо</string>
+    <string name="error_bad_request">Проверьте данные запроса и попробуйте ещё раз.</string>
+    <string name="error_account_exists">Этот аккаунт уже существует.</string>
+    <string name="error_invalid_code">Неверный код.</string>
+    <string name="error_sign_up">Не удалось зарегистрироваться.</string>
+    <string name="error_payment_required">Для доступа к сервису требуется оплата.</string>
+    <string name="error_not_found">Запрошенный ресурс не найден.</string>
+    <string name="error_method_not_allowed">Сервис не поддерживает этот способ запроса.</string>
+    <string name="error_not_acceptable">Сервис не поддерживает запрошенный формат ответа.</string>
+    <string name="error_proxy_auth">Требуется авторизация на прокси-сервере.</string>
+    <string name="error_timeout">Время ожидания ответа истекло. Попробуйте ещё раз.</string>
+    <string name="error_conflict">Данные изменились. Повторите запрос.</string>
+    <string name="error_gone">Запрошенный ресурс больше недоступен.</string>
+    <string name="error_length_required">Серверу нужно указать размер запроса.</string>
+    <string name="error_precondition">Условия выполнения запроса не соблюдены.</string>
+    <string name="error_payload_large">Слишком большой объём данных. Уменьшите размер запроса.</string>
+    <string name="error_uri_long">Адрес запроса слишком длинный.</string>
+    <string name="error_media_type">Сервис не поддерживает этот формат данных.</string>
+    <string name="error_range">Запрошенный диапазон данных недоступен.</string>
+    <string name="error_expectation">Сервер не может выполнить требования запроса.</string>
+    <string name="error_locked">Запрошенный ресурс заблокирован.</string>
+    <string name="error_rate_limit">Достигнут лимит запросов к ИИ. Попробуйте позже.</string>
+    <string name="error_offline">Нет подключения к интернету.</string>
+    <string name="error_connection_lost">Соединение прервано. Попробуйте ещё раз.</string>
+    <string name="error_serialization">Не удалось обработать данные.</string>
+    <string name="error_not_food">Не удалось распознать еду.</string>
+    <string name="error_unknown">Произошла ошибка. Попробуйте ещё раз.</string>
 </resources>

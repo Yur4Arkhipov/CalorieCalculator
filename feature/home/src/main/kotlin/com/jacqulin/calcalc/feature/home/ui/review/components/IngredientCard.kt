@@ -99,7 +99,7 @@ fun IngredientCard(ingredient: IngredientUi, onEdit: (() -> Unit)? = null) {
                 Spacer(Modifier.width(8.dp))
 
                 Text(
-                    text = "${ingredient.weight} г",
+                    text = "${ingredient.weight} ${stringResource(R.string.weight_suffix)}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.Gray
                 )
@@ -115,7 +115,7 @@ fun IngredientCard(ingredient: IngredientUi, onEdit: (() -> Unit)? = null) {
                 IngredientMacros(ingredient)
                 Row {
                     Text(
-                        text = "${ingredient.calories} kcal",
+                        text = "${ingredient.calories} ${stringResource(R.string.calories_suffix)}",
                         style = MaterialTheme.typography.bodyMedium,
                         color = Color.Gray
                     )

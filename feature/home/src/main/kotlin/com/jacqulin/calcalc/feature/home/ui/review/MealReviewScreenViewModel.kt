@@ -14,7 +14,6 @@ import com.jacqulin.calcalc.core.domain.usecase.SaveManualAddMealDBUseCase
 import com.jacqulin.calcalc.core.util.Result
 import com.jacqulin.calcalc.core.util.effects.SnackbarMessageCode
 import com.jacqulin.calcalc.core.util.effects.UiEffect
-import com.jacqulin.calcalc.core.util.errors.ErrorUiMapper
 import com.jacqulin.calcalc.core.util.funtions.filterNumericInput
 import com.jacqulin.calcalc.feature.home.ui.review.mapper.toDomainIngredients
 import com.jacqulin.taskmanager.core.model.Ingredient
@@ -78,7 +77,7 @@ class MealReviewScreenViewModel @Inject constructor(
                         _uiState.update { it ->
                             it.copy(
                                 isLoading = false,
-                                name = result.data.name.ifBlank { "Meal" },
+                                name = result.data.name.takeIf { it.isNotBlank() },
                                 calories = result.data.calories.toString(),
                                 proteins = result.data.protein.toString(),
                                 fats = result.data.fat.toString(),
@@ -98,12 +97,11 @@ class MealReviewScreenViewModel @Inject constructor(
                         }
                     }
                     is Result.Error -> {
-                        val message = ErrorUiMapper.toMessage(result.error)
                         _uiState.update {
                             it.copy(
                                 isLoading = false,
                                 isError = true,
-                                errorText = message
+                                error = result.error
                             )
                         }
                     }
@@ -114,7 +112,7 @@ class MealReviewScreenViewModel @Inject constructor(
                     it.copy(
                         isLoading = false,
                         isError = true,
-                        errorText =  "Ошибка анализа: ${e.message}"
+                        error = null
                     )
                 }
                 Log.d("Error", "Error: $e")
@@ -172,7 +170,7 @@ class MealReviewScreenViewModel @Inject constructor(
         }
     }
 
-    fun saveMeal() {
+    fun saveMeal(defaultName: String) {
         viewModelScope.launch {
             try {
                 val currentState = _uiState.value
@@ -180,10 +178,9 @@ class MealReviewScreenViewModel @Inject constructor(
                 val savedPath = bytes?.let {
                     imageRepository.saveImage(it)
                 } ?: run {
-                    _uiState.update { it.copy(errorText = "Не удалось сохранить изображение") }
                     _effect.send(
                         UiEffect.ShowSnackbar(
-                            messageCode = SnackbarMessageCode.MEAL_SAVE_ERROR,
+                            messageCode = SnackbarMessageCode.PHOTO_SAVE_ERROR,
                             isError = true
                         )
                     )
@@ -208,7 +205,7 @@ class MealReviewScreenViewModel @Inject constructor(
                 }
 
                 val meal = Meal(
-                    name = currentState.name,
+                    name = currentState.name ?: defaultName,
                     weight = currentState.weight.toIntOrNull() ?: 0,
                     calories = currentState.calories.toIntOrNull() ?: 0,
                     proteins = currentState.proteins.toIntOrNull() ?: 0,
@@ -301,7 +298,7 @@ class MealReviewScreenViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(description = description)
     }
 
-    fun onAnalyzeDescription() {
+    fun onAnalyzeDescription(defaultName: String) {
         viewModelScope.launch {
             _uiState.update {
                 it.copy(
@@ -312,7 +309,7 @@ class MealReviewScreenViewModel @Inject constructor(
                 )
             }
 
-            val currentMeal = uiState.value.toNutrition()
+            val currentMeal = uiState.value.toNutrition(defaultName)
 
             when(
                 val result = refineMealUseCase(
@@ -324,7 +321,7 @@ class MealReviewScreenViewModel @Inject constructor(
                     it.copy(
                         isProcessingDescription = false,
                         isLoading = false,
-                        name = result.data.name,
+                        name = result.data.name.takeIf { it.isNotBlank() },
                         calories = result.data.calories.toString(),
                         proteins = result.data.protein.toString(),
                         fats = result.data.fat.toString(),
@@ -344,12 +341,11 @@ class MealReviewScreenViewModel @Inject constructor(
                     )
                 }
                 is Result.Error -> {
-                    val message = ErrorUiMapper.toMessage(result.error)
                     _uiState.update {
                         it.copy(
                             isLoading = false,
                             isErrorRefine = true,
-                            errorText = message
+                            error = result.error
                         )
                     }
                 }
@@ -357,9 +353,9 @@ class MealReviewScreenViewModel @Inject constructor(
         }
     }
 
-    private fun MealReviewUiState.toNutrition(): Nutrition {
+    private fun MealReviewUiState.toNutrition(defaultName: String): Nutrition {
         return Nutrition(
-            name = name,
+            name = name ?: defaultName,
             weight = weight.toIntOrNull() ?: 0,
             calories = calories.toIntOrNull() ?: 0,
             protein = proteins.toIntOrNull() ?: 0,
@@ -387,7 +383,7 @@ class MealReviewScreenViewModel @Inject constructor(
             it.copy(
                 isLoading = false,
                 isError = false,
-                errorText = null
+                error = null
             )
         }
         analyzeImage()

@@ -31,16 +31,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.jacqulin.calcalc.core.designsystem.ErrorUiMapper
 import com.jacqulin.calcalc.core.designsystem.R
+import com.jacqulin.calcalc.core.designsystem.component.messageRes
 import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
 import com.jacqulin.calcalc.core.domain.model.MealType
-import com.jacqulin.calcalc.core.util.effects.SnackbarMessageCode
 import com.jacqulin.calcalc.core.util.effects.UiEffect
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiDescriptionSection
 import com.jacqulin.calcalc.feature.home.ui.aitext.components.AiMealAnalyzeButton
@@ -68,21 +70,15 @@ fun AiMealDescriptionRoute(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
-    val mealSaved = stringResource(R.string.effect_meal_saved)
-    val saveError = stringResource(R.string.effect_meal_save_error)
-    val changesSaved = stringResource(R.string.effect_changes_saved)
+    val resources = LocalResources.current
     val navigateBack by rememberUpdatedState(onBackClick)
 
-    LaunchedEffect(viewModel, mealSaved, saveError, changesSaved) {
+    LaunchedEffect(viewModel, resources) {
         viewModel.effect.collectLatest { effect ->
             when (effect) {
                 UiEffect.CloseScreen -> navigateBack()
                 is UiEffect.ShowSnackbar -> {
-                    val text = when (effect.messageCode) {
-                        SnackbarMessageCode.MEAL_SAVED -> mealSaved
-                        SnackbarMessageCode.MEAL_SAVE_ERROR -> saveError
-                        SnackbarMessageCode.CHANGES_SAVED -> changesSaved
-                    }
+                    val text = resources.getString(effect.messageCode.messageRes)
                     snackbarHostState.showSnackbar(text)
                 }
             }
@@ -246,7 +242,7 @@ fun AiMealDescriptionScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = error,
+                            text = stringResource(ErrorUiMapper.messageRes(error)),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onErrorContainer,
                             modifier = Modifier.weight(1f)

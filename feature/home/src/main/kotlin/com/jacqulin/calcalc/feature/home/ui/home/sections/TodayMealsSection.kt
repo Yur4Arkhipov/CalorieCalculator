@@ -58,7 +58,7 @@ fun TodayMealsSection(
         ) {
             Text(
                 text =  if (isSelectionMode) {
-                    "Выделено: ${selectedMealIds.size}"
+                    stringResource(R.string.selected_count, selectedMealIds.size)
                 } else {
                     stringResource(R.string.home_meals)
                 },
@@ -84,7 +84,7 @@ fun TodayMealsSection(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_remove),
-                            contentDescription = "Удалить",
+                            contentDescription = stringResource(R.string.edit_meal_bottom_sheet_remove_simple),
                             tint = White,
                             modifier = Modifier.height(12.dp)
                         )

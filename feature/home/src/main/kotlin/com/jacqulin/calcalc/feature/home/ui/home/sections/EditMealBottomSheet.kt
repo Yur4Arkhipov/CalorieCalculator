@@ -274,8 +274,8 @@ fun EditMealBottomSheet(
     if (showDeleteConfirm) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            title = { Text("Удалить блюдо?") },
-            text = { Text("«${meal.name}» будет удалено из дневника.") },
+            title = { Text(stringResource(R.string.meal_delete_title)) },
+            text = { Text(stringResource(R.string.meal_delete_message, meal.name)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -283,12 +283,12 @@ fun EditMealBottomSheet(
                         onDelete(meal)
                     }
                 ) {
-                    Text("Удалить", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.edit_meal_bottom_sheet_remove_simple), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteConfirm = false }) {
-                    Text("Отмена")
+                    Text(stringResource(R.string.home_dialog_cancel))
                 }
             },
             containerColor = White
