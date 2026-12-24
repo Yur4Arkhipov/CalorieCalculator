@@ -24,7 +24,7 @@
             android:name="com.jacqulin.calcalc.MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.CalorieCalculator"
+            android:theme="@style/Theme.MeaLytics.Starting"
             android:configChanges="locale|layoutDirection">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
