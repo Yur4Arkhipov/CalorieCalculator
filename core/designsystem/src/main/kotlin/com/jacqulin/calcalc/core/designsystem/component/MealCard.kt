@@ -1,6 +1,5 @@
 package com.jacqulin.calcalc.core.designsystem.component
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -87,15 +85,6 @@ fun MealCard(
                 AsyncImage(
                     model = File(meal.imageUri!!),
                     contentDescription = meal.name,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .size(100.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                )
-            } else {
-                Image(
-                    painter = painterResource(R.drawable.ic_food),
-                    contentDescription = "Placeholder",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(80.dp)

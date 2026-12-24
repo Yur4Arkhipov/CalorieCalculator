@@ -29,15 +29,17 @@ internal fun MealResultEditor(
     meal: Nutrition,
     index: Int?,
     onDismiss: () -> Unit,
+    mealDetails: Boolean = false,
     onSave: (Nutrition) -> Unit
 ) {
     ModalBottomSheet(
+        containerColor = MaterialTheme.colorScheme.surface,
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         sheetGesturesEnabled = false,
         dragHandle = null
     ) {
-        MealResultEditorContent(mode, meal, index, onDismiss, onSave)
+        MealResultEditorContent(mode, meal, index, onDismiss, onSave, mealDetails)
     }
 }
 
@@ -47,7 +49,8 @@ private fun MealResultEditorContent(
     meal: Nutrition,
     index: Int?,
     onDismiss: () -> Unit,
-    onSave: (Nutrition) -> Unit
+    onSave: (Nutrition) -> Unit,
+    mealDetails: Boolean = false
 ) {
     val ingredientMode = mode == MealEditor.Ingredient
     val item = if (ingredientMode && index != null) meal.ingredient[index] else null
@@ -115,7 +118,31 @@ private fun MealResultEditorContent(
             )
         }
 
-        if (mode != MealEditor.Name) {
+        if (mealDetails && mode == MealEditor.Nutrition) {
+            if (meal.weight > 0) {
+                Text(
+                    stringResource(R.string.detail_portion_hint, meal.weight),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                NumberInput(R.string.calories, calories, R.string.calories_suffix, Modifier.weight(1f)) {
+                    calories = it
+                }
+                NumberInput(R.string.proteins, protein, R.string.weight_suffix, Modifier.weight(1f)) {
+                    protein = it
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                NumberInput(R.string.carbs, carbs, R.string.weight_suffix, Modifier.weight(1f)) {
+                    carbs = it
+                }
+                NumberInput(R.string.fats, fat, R.string.weight_suffix, Modifier.weight(1f)) {
+                    fat = it
+                }
+            }
+        } else if (mode != MealEditor.Name) {
             if (!ingredientMode) Text(stringResource(R.string.ai_adjust_estimate))
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -208,7 +235,12 @@ private fun MealResultEditorContent(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(14.dp)
         ) {
-            Text(stringResource(if (ingredientMode) R.string.ai_save_ingredient else R.string.ai_save_changes))
+            val label = when {
+                ingredientMode -> R.string.ai_save_ingredient
+                mealDetails && mode == MealEditor.Nutrition -> R.string.detail_apply_nutrition
+                else -> R.string.ai_save_changes
+            }
+            Text(stringResource(label))
         }
 
         if (ingredientMode && index != null) {
@@ -230,7 +262,7 @@ private fun MealResultEditorContent(
 }
 
 @Composable
-private fun NumberInput(
+internal fun NumberInput(
     label: Int,
     value: String,
     unit: Int,
@@ -262,7 +294,7 @@ private fun NumberInput(
 }
 
 @Composable
-private fun EditorPreview(mode: MealEditor, index: Int? = null) {
+private fun EditorPreview(mode: MealEditor, index: Int? = null, mealDetails: Boolean = false) {
     CalorieCalculatorTheme {
         Surface {
             MealResultEditorContent(
@@ -282,6 +314,7 @@ private fun EditorPreview(mode: MealEditor, index: Int? = null) {
                 ),
                 index = index,
                 onDismiss = {},
+                mealDetails = mealDetails,
                 onSave = {}
             )
         }
@@ -295,6 +328,10 @@ private fun MealNameEditorPreview() = EditorPreview(MealEditor.Name)
 @Preview(name = "КБЖУ блюда", locale = "ru", widthDp = 390)
 @Composable
 private fun NutritionEditorPreview() = EditorPreview(MealEditor.Nutrition)
+
+@Preview(name = "Edit nutrition", locale = "en", widthDp = 390)
+@Composable
+private fun MealDetailEditorPreview() = EditorPreview(MealEditor.Nutrition, mealDetails = true)
 
 @Preview(name = "Редактирование ингредиента", locale = "ru", widthDp = 390)
 @Composable

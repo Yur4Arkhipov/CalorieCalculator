@@ -1,5 +1,6 @@
 package com.jacqulin.calcalc.core.designsystem.component
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -19,13 +20,22 @@ import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.util.effects.SnackbarMessageCode
 
 
+@get:StringRes
+val SnackbarMessageCode.messageRes: Int
+    get() = when (this) {
+        SnackbarMessageCode.MEAL_SAVED -> R.string.effect_meal_saved
+        SnackbarMessageCode.MEAL_SAVE_ERROR -> R.string.effect_meal_save_error
+        SnackbarMessageCode.PHOTO_SAVE_ERROR -> R.string.effect_photo_save_error
+        SnackbarMessageCode.CHANGES_SAVED -> R.string.effect_changes_saved
+    }
+
 @Composable
 fun AddMealSnackbar(
     message: String,
     type: SnackbarMessageCode,
     modifier: Modifier = Modifier
 ) {
-    val isError = type == SnackbarMessageCode.MEAL_SAVE_ERROR
+    val isError = type == SnackbarMessageCode.MEAL_SAVE_ERROR || type == SnackbarMessageCode.PHOTO_SAVE_ERROR
 
     Card(
         modifier = modifier,

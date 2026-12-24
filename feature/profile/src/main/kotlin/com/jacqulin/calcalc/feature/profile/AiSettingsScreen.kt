@@ -26,17 +26,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.jacqulin.calcalc.core.designsystem.ErrorUiMapper
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsEffect
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsMessage
-import com.jacqulin.calcalc.core.util.errors.ErrorUiMapper
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsEvent
 import com.jacqulin.calcalc.feature.profile.model.AiSettingsUiState
 import com.jacqulin.calcalc.feature.profile.ui.ai.AiApiConfigurationCard
@@ -53,11 +54,12 @@ fun AiSettingsScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
+    val resources = LocalResources.current
     val apiTokenUpdated = stringResource(R.string.ai_api_token_updated)
     val folderIdUpdated = stringResource(R.string.ai_folder_id_updated)
     val credentialsUpdated = stringResource(R.string.ai_credentials_updated)
 
-    LaunchedEffect(viewModel, apiTokenUpdated, folderIdUpdated, credentialsUpdated) {
+    LaunchedEffect(viewModel, resources, apiTokenUpdated, folderIdUpdated, credentialsUpdated) {
         viewModel.effects.collect { effect ->
             when (effect) {
                 is AiSettingsEffect.ShowSnackbar -> {
@@ -65,7 +67,7 @@ fun AiSettingsScreen(
                         AiSettingsMessage.ApiTokenUpdated -> apiTokenUpdated
                         AiSettingsMessage.FolderIdUpdated -> folderIdUpdated
                         AiSettingsMessage.CredentialsUpdated -> credentialsUpdated
-                        is AiSettingsMessage.Error -> ErrorUiMapper.toMessage(message.cause)
+                        is AiSettingsMessage.Error -> resources.getString(ErrorUiMapper.messageRes(message.cause))
                     }
                     snackbarHostState.showSnackbar(text)
                 }
@@ -112,7 +114,10 @@ fun AiSettingsScreenContent(
             .pointerInput(focusManager) {
                 detectTapGestures(onTap = { focusManager.clearFocus() })
             }
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(
+                state = rememberScrollState(),
+                overscrollEffect = null
+            )
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {

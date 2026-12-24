@@ -1,14 +1,15 @@
 package com.jacqulin.calcalc.feature.home.ui.review
 
 import com.jacqulin.calcalc.core.domain.model.MealType
+import com.jacqulin.calcalc.core.util.RootError
 
 data class MealReviewUiState(
     val isLoading: Boolean = false,
     val isError: Boolean = false,
     val isErrorRefine: Boolean = false,
-    val errorText: String? = null,
+    val error: RootError? = null,
     val isSaved: Boolean = false,
-    val name: String = "",
+    val name: String? = null,
     val calories: String = "",
     val proteins: String = "",
     val fats: String = "",

@@ -46,6 +46,7 @@ fun AddMealBottomSheet(
     )
 
     ModalBottomSheet(
+        containerColor = MaterialTheme.colorScheme.surface,
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         sheetGesturesEnabled = false,

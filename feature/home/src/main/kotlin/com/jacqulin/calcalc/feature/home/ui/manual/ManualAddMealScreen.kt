@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -53,8 +54,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jacqulin.calcalc.core.designsystem.R
+import com.jacqulin.calcalc.core.designsystem.component.messageRes
 import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
-import com.jacqulin.calcalc.core.util.effects.SnackbarMessageCode
 import com.jacqulin.calcalc.feature.home.ui.components.CreateMealHeader
 import com.jacqulin.calcalc.feature.home.ui.components.MealTypeSelector
 import com.jacqulin.calcalc.feature.home.ui.components.NutritionSummary
@@ -75,22 +76,16 @@ fun ManualAddMealRoute(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
-    val mealSaved = stringResource(R.string.effect_meal_saved)
-    val saveError = stringResource(R.string.effect_meal_save_error)
-    val changesSaved = stringResource(R.string.effect_changes_saved)
+    val resources = LocalResources.current
     val navigateBack by rememberUpdatedState(onBackClick)
 
-    LaunchedEffect(viewModel) {
+    LaunchedEffect(viewModel, resources) {
         viewModel.effect.collect { effect ->
             when (effect) {
                 is ManualAddMealEffect.CloseScreen -> navigateBack()
                 is ManualAddMealEffect.NavigateToSearch -> onSearchClick()
                 is ManualAddMealEffect.ShowSnackbar -> {
-                    val text = when (effect.messageCode) {
-                        SnackbarMessageCode.MEAL_SAVED -> mealSaved
-                        SnackbarMessageCode.MEAL_SAVE_ERROR -> saveError
-                        SnackbarMessageCode.CHANGES_SAVED -> changesSaved
-                    }
+                    val text = resources.getString(effect.messageCode.messageRes)
                     snackbarHostState.showSnackbar(text)
                 }
             }
@@ -184,7 +179,7 @@ internal fun ManualAddMealScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "Meal type",
+                    text = stringResource(R.string.meal_type_label),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.SemiBold

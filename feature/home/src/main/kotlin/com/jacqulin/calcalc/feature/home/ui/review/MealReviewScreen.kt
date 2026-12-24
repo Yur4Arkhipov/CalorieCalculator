@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.jacqulin.calcalc.core.designsystem.ErrorUiMapper
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.component.AddMealSnackbar
 import com.jacqulin.calcalc.core.designsystem.component.AiDescriptionTextField
@@ -65,6 +66,7 @@ import com.jacqulin.calcalc.core.designsystem.component.TopOverlay
 import com.jacqulin.calcalc.core.designsystem.theme.Red
 import com.jacqulin.calcalc.core.designsystem.theme.reviewLoadingColor
 import com.jacqulin.calcalc.core.domain.model.MealType
+import com.jacqulin.calcalc.core.designsystem.component.messageRes
 import com.jacqulin.calcalc.core.util.effects.SnackbarMessageCode
 import com.jacqulin.calcalc.core.util.effects.UiEffect
 import com.jacqulin.calcalc.feature.home.ui.review.components.IngredientCard
@@ -88,6 +90,8 @@ fun MealReviewScreen(
     onBackClick: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val defaultName = stringResource(R.string.review_meal_default_name)
+    val errorRes = uiState.error?.let { ErrorUiMapper.messageRes(it) } ?: R.string.home_analyze_error
     val file = remember(filePath) { File(filePath) }
 
     val focusManager = LocalFocusManager.current
@@ -97,8 +101,7 @@ fun MealReviewScreen(
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
     val imageHeight = screenHeight * 0.35f
 
-    var snackbarMessage by remember { mutableStateOf<String?>(null) }
-    var snackbarIsError by remember { mutableStateOf(false) }
+    var snackbarCode by remember { mutableStateOf<SnackbarMessageCode?>(null) }
     var snackbarVisible by remember { mutableStateOf(false) }
     var snackbarJob by remember { mutableStateOf<Job?>(null) }
 
@@ -109,12 +112,7 @@ fun MealReviewScreen(
                 is UiEffect.ShowSnackbar -> {
                     snackbarJob?.cancel()
 
-                    snackbarMessage = when (effect.messageCode) {
-                        SnackbarMessageCode.MEAL_SAVED -> "Блюдо успешно сохранено!"
-                        SnackbarMessageCode.MEAL_SAVE_ERROR -> "Ошибка сохранения"
-                        SnackbarMessageCode.CHANGES_SAVED -> "Изменения сохранены"
-                    }
-                    snackbarIsError = effect.isError
+                    snackbarCode = effect.messageCode
                     snackbarVisible = true
 
                     snackbarJob = launch {
@@ -145,11 +143,10 @@ fun MealReviewScreen(
                     enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
                     exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
                 ) {
-                    snackbarMessage?.let { msg ->
+                    snackbarCode?.let { code ->
                         AddMealSnackbar(
-                            message = msg,
-                            type = if (snackbarIsError) SnackbarMessageCode.MEAL_SAVE_ERROR
-                            else SnackbarMessageCode.MEAL_SAVED
+                            message = stringResource(code.messageRes),
+                            type = code
                         )
                     }
                 }
@@ -193,7 +190,7 @@ fun MealReviewScreen(
                             )
                             .align(Alignment.TopCenter),
                         isError = uiState.isError,
-                        onSaveClick = { viewModel.saveMeal() },
+                        onSaveClick = { viewModel.saveMeal(defaultName) },
                         onBackClick = onBackClick
                     )
 
@@ -228,12 +225,12 @@ fun MealReviewScreen(
                         MealReviewLoading(color = reviewLoadingColor)
                     } else if(uiState.isError) {
                         MealReviewError(
-                            message = uiState.errorText ?: stringResource(R.string.home_analyze_error),
+                            message = stringResource(errorRes),
                             onRetryClick = viewModel::onRetryClick
                         )
                     } else {
                         MealNameField(
-                            value = uiState.name,
+                            value = uiState.name ?: defaultName,
                             onValueChanged = viewModel::onNameChange,
                             focusManager = focusManager,
                             nameFocusRequester = nameFocusRequester,
@@ -296,13 +293,13 @@ fun MealReviewScreen(
 
                         if (uiState.isErrorRefine) {
                             Text(
-                                text = uiState.errorText ?: stringResource(R.string.home_analyze_error),
+                                text = stringResource(errorRes),
                                 color = Red
                             )
                         }
 
                         Button(
-                            onClick = { viewModel.onAnalyzeDescription() },
+                            onClick = { viewModel.onAnalyzeDescription(defaultName) },
                             modifier = Modifier.fillMaxWidth(),
                             enabled = uiState.description.isNotBlank(),
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)

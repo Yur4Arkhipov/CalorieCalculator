@@ -3,6 +3,8 @@ package com.jacqulin.calcalc.core.data.repository
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import androidx.exifinterface.media.ExifInterface
 import android.net.Uri
 import android.util.Base64
 import androidx.core.content.FileProvider
@@ -14,6 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -25,56 +28,63 @@ class ImageRepositoryImpl @Inject constructor(
     override suspend fun saveImage(imageBytes: ByteArray): String? =
         withContext(Dispatchers.IO) {
             try {
-                val bitmap = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
                 val imagesDir = File(context.filesDir, "meal_images").also { it.mkdirs() }
                 val file = File(imagesDir, "meal_${System.currentTimeMillis()}.jpg")
-                val scaled = scaleBitmap(bitmap, maxDim = 800)
-                file.outputStream().use { out ->
-                    scaled.compress(Bitmap.CompressFormat.JPEG, 75, out)
+                val bitmap = decodePhoto(imageBytes, maxDim = 800)
+                try {
+                    file.outputStream().use { out ->
+                        check(bitmap.compress(Bitmap.CompressFormat.JPEG, 75, out))
+                    }
+                    file.absolutePath
+                } finally {
+                    bitmap.recycle()
                 }
-                if (scaled !== bitmap) scaled.recycle()
-                bitmap.recycle()
-                file.absolutePath
             } catch (_: Exception) { null }
         }
 
     override suspend fun encodeForAi(imageBytes: ByteArray): String =
         withContext(Dispatchers.IO) {
 
-            // Получаем размеры
-            val bounds = BitmapFactory.Options().apply {
-                inJustDecodeBounds = true
+            val bitmap = decodePhoto(imageBytes, maxDim = 1024)
+            try {
+                val resultBytes = ByteArrayOutputStream().use { stream ->
+                    check(bitmap.compress(Bitmap.CompressFormat.JPEG, 80, stream))
+                    stream.toByteArray()
+                }
+                Base64.encodeToString(resultBytes, Base64.NO_WRAP)
+            } finally {
+                bitmap.recycle()
             }
-            BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size, bounds)
-
-            val maxDim = 1024
-            var sampleSize = 1
-
-            while (maxOf(bounds.outWidth, bounds.outHeight) / sampleSize > maxDim) {
-                sampleSize *= 2
-            }
-
-            // Декодируем с уменьшением
-            val options = BitmapFactory.Options().apply {
-                inSampleSize = sampleSize
-            }
-
-            val bitmap = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size, options)
-                ?: throw IllegalStateException("Bitmap decode failed")
-
-            // Дополнительный scale
-            val scaled = scaleBitmap(bitmap, maxDim)
-
-            val resultBytes = ByteArrayOutputStream().use { stream ->
-                scaled.compress(Bitmap.CompressFormat.JPEG, 80, stream)
-                stream.toByteArray()
-            }
-
-            if (scaled !== bitmap) scaled.recycle()
-            bitmap.recycle()
-
-            Base64.encodeToString(resultBytes, Base64.NO_WRAP)
         }
+
+    private fun decodePhoto(bytes: ByteArray, maxDim: Int): Bitmap {
+        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+        val longestSide = maxOf(options.outWidth, options.outHeight)
+        options.inJustDecodeBounds = false
+        options.inSampleSize = 1
+        while (longestSide / options.inSampleSize >= maxDim * 2) {
+            options.inSampleSize *= 2
+        }
+        val bitmap = checkNotNull(BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options))
+        val scaled = scaleBitmap(bitmap, maxDim)
+        if (scaled !== bitmap) bitmap.recycle()
+
+        // Bitmap.compress drops EXIF, so apply the orientation to the pixels first.
+        val exif = try {
+            bytes.inputStream().use { ExifInterface(it) }
+        } catch (_: IOException) {
+            return scaled
+        }
+        if (!exif.isFlipped && exif.rotationDegrees == 0) return scaled
+        val transform = Matrix().apply {
+            if (exif.isFlipped) setScale(-1f, 1f)
+            postRotate(exif.rotationDegrees.toFloat())
+        }
+        val oriented = Bitmap.createBitmap(scaled, 0, 0, scaled.width, scaled.height, transform, true)
+        if (oriented !== scaled) scaled.recycle()
+        return oriented
+    }
 
     override suspend fun deleteImage(path: String): Unit =
         withContext(Dispatchers.IO) {

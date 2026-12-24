@@ -1,10 +1,5 @@
 package com.jacqulin.calcalc.feature.home.ui.home
 
-import android.Manifest
-import android.content.Intent
-import android.net.Uri
-import android.provider.Settings
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -17,12 +12,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -31,19 +23,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.app.ActivityCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.jacqulin.calcalc.core.designsystem.R
-import com.jacqulin.calcalc.core.designsystem.component.FloatingActionButton
 import com.jacqulin.calcalc.core.designsystem.component.FloatingBottomBarScrollPadding
-import com.jacqulin.calcalc.core.designsystem.theme.White
 import com.jacqulin.calcalc.core.domain.model.TempImage
+import com.jacqulin.calcalc.feature.home.ui.components.rememberCameraPermissionRequest
 import com.jacqulin.calcalc.feature.home.ui.home.sections.AddMealBottomSheet
 import com.jacqulin.calcalc.feature.home.ui.home.sections.CalendarSection
 import com.jacqulin.calcalc.feature.home.ui.home.sections.CaloriesSection
@@ -64,11 +50,6 @@ fun HomeScreen(
     var showAddFoodSheet by remember { mutableStateOf(false) }
     val lazyListState = rememberLazyListState()
     var cameraSession by remember { mutableStateOf<TempImage?>(null) }
-    var showRationaleDialog by remember { mutableStateOf(false) }
-    var showPermanentDeniedDialog by remember { mutableStateOf(false) }
-
-    val context = LocalContext.current
-    val activity = context as? ComponentActivity
 
     DisposableEffect(Unit) {
         onDispose {
@@ -86,22 +67,8 @@ fun HomeScreen(
         cameraSession = null
     }
 
-    val cameraPermissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        if (granted) {
-            viewModel.onCameraPermissionResult(granted = true)
-        } else {
-            val shouldShow = activity?.let {
-                ActivityCompat.shouldShowRequestPermissionRationale(it, Manifest.permission.CAMERA)
-            } ?: false
-
-            if (shouldShow) {
-                showRationaleDialog = true
-            } else {
-                showPermanentDeniedDialog = true
-            }
-        }
+    val requestCameraPermission = rememberCameraPermissionRequest {
+        viewModel.onCameraPermissionResult(granted = true)
     }
 
     val galleryLauncher = rememberLauncherForActivityResult(
@@ -120,7 +87,7 @@ fun HomeScreen(
                     cameraLauncher.launch(event.tempImage.uri)
                 }
                 is HomeUiEvent.RequestCameraPermission -> {
-                    cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                    requestCameraPermission()
                 }
                 is HomeUiEvent.LaunchGallery -> {
                     galleryLauncher.launch("image/*")
@@ -132,60 +99,10 @@ fun HomeScreen(
         }
     }
 
-    if (showRationaleDialog) {
-        AlertDialog(
-            onDismissRequest = { showRationaleDialog = false },
-            title = { Text(stringResource(R.string.home_alert_dialog_access_required)) },
-            text = { Text(stringResource(R.string.home_alert_dialog_description)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    showRationaleDialog = false
-                    cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
-                }) { Text(stringResource(R.string.home_alert_dialog_try_again)) }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    showRationaleDialog = false
-                }) { Text(stringResource(R.string.home_dialog_cancel)) }
-            },
-            containerColor = White
-        )
-    }
-
-    if (showPermanentDeniedDialog) {
-        AlertDialog(
-            onDismissRequest = { showPermanentDeniedDialog = false },
-            title = { Text(stringResource(R.string.home_alert_dialog_access_block)) },
-            text = { Text(stringResource(R.string.home_alert_dialog_access_description)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    showPermanentDeniedDialog = false
-                    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                        data = Uri.fromParts("package", context.packageName, null)
-                    }
-                    context.startActivity(intent)
-                }) { Text(stringResource(R.string.home_alert_dialog_open_settings)) }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    showPermanentDeniedDialog = false
-                }) { Text(stringResource(R.string.home_alert_dialog_close)) }
-            },
-            containerColor = White
-        )
-    }
-
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        floatingActionButton = {
-            FloatingActionButton(
-                icon = painterResource(R.drawable.ic_add),
-                contentDescription = stringResource(R.string.home_add_meal),
-                onClick = { showAddFoodSheet = true },
-                modifier = Modifier.padding(bottom = 40.dp)
-            )
-        }
     ) { paddingValues ->
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -226,7 +143,8 @@ fun HomeScreen(
                         onMealClick = viewModel::onMealClick,
                         onMealLongClick = viewModel::onMealLongClick,
                         onDeleteClick = viewModel::deleteSelected,
-                        onNavigateToMealDetail = onNavigateToMealDetail
+                        onNavigateToMealDetail = onNavigateToMealDetail,
+                        onAddMealClick = { showAddFoodSheet = true }
                     )
                 }
             }

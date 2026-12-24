@@ -32,6 +32,8 @@ object DatabaseModule {
     fun provideProductDatabase(@ApplicationContext context: Context): ProductDatabase =
         Room.databaseBuilder(context, ProductDatabase::class.java, "products_ru.db")
             .createFromAsset("databases/products_ru.db")
+            // Only the read-only product catalog is replaced. User meals live in meal_db.
+            .fallbackToDestructiveMigrationFrom(true, 1)
             .build()
 
     @Provides

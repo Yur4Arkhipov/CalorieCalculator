@@ -51,6 +51,7 @@ dependencies {
     // Dagger hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
+    implementation(libs.androidx.exifinterface)
 
     // Datastore (TODO: need remove)
     implementation(libs.datastore.preferences)

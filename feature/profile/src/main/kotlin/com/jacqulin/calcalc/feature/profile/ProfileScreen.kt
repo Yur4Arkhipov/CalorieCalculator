@@ -132,6 +132,7 @@ fun ProfileScreenContent(
         }
         if (uiState.isParamsSheetOpen) {
             ModalBottomSheet(
+                containerColor = MaterialTheme.colorScheme.surface,
                 onDismissRequest = { onEvent(ProfileEvent.CloseParamsSheet) },
                 sheetState = paramsSheetState,
                 sheetGesturesEnabled = false,
@@ -157,6 +158,7 @@ fun ProfileScreenContent(
         }
         if (uiState.isMacrosSheetOpen) {
             ModalBottomSheet(
+                containerColor = MaterialTheme.colorScheme.surface,
                 onDismissRequest = { onEvent(ProfileEvent.CloseMacrosSheet) },
                 sheetState = macrosSheetState,
                 sheetGesturesEnabled = false,

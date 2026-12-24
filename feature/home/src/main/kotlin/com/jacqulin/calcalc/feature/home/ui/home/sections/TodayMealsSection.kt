@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -24,14 +25,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.jacqulin.calcalc.core.designsystem.R
 import com.jacqulin.calcalc.core.designsystem.component.MealCard
+import com.jacqulin.calcalc.core.designsystem.theme.CalorieCalculatorTheme
 import com.jacqulin.calcalc.core.designsystem.theme.SelectedToRemoveLightRed
 import com.jacqulin.calcalc.core.designsystem.theme.White
 import com.jacqulin.calcalc.core.domain.model.Meal
-import kotlin.collections.forEach
-
+import com.jacqulin.calcalc.core.domain.model.MealType
 
 @Composable
 fun TodayMealsSection(
@@ -41,7 +43,8 @@ fun TodayMealsSection(
     onDeleteClick: () -> Unit = {},
     onMealClick: (Meal) -> Unit = {},
     onMealLongClick: (Meal) -> Unit = {},
-    onNavigateToMealDetail: (Int) -> Unit
+    onNavigateToMealDetail: (Int) -> Unit,
+    onAddMealClick: () -> Unit
 ) {
     val isSelectionMode = selectedMealIds.isNotEmpty()
 
@@ -49,13 +52,13 @@ fun TodayMealsSection(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = if (isSelectionMode) 16.dp else 0.dp),
+                .height(48.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text =  if (isSelectionMode) {
-                    "Выделено: ${selectedMealIds.size}"
+                    stringResource(R.string.selected_count, selectedMealIds.size)
                 } else {
                     stringResource(R.string.home_meals)
                 },
@@ -81,7 +84,7 @@ fun TodayMealsSection(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_remove),
-                            contentDescription = "Удалить",
+                            contentDescription = stringResource(R.string.edit_meal_bottom_sheet_remove_simple),
                             tint = White,
                             modifier = Modifier.height(12.dp)
                         )
@@ -89,12 +92,17 @@ fun TodayMealsSection(
                 }
             } else {
                 TextButton(
-                    onClick = onDetailClick
+                    onClick = onAddMealClick
                 ) {
-                    Text(stringResource(R.string.home_more_details))
+                    Text(
+                        text = stringResource(R.string.home_add_meal_simple),
+                        color = MaterialTheme.colorScheme.primary
+                    )
                 }
             }
         }
+
+        Spacer(Modifier.height(8.dp))
 
         if (meals.isEmpty()) {
             Card(
@@ -135,5 +143,41 @@ fun TodayMealsSection(
                 }
             }
         }
+    }
+}
+
+@Preview(name = "Приёмы пищи", locale = "ru", showBackground = true, widthDp = 360)
+@Composable
+private fun TodayMealsSectionPreview() {
+    CalorieCalculatorTheme {
+        TodayMealsSection(
+            meals = listOf(
+                Meal(
+                    id = 1,
+                    name = "Овсяная каша с ягодами",
+                    calories = 320,
+                    proteins = 12,
+                    fats = 8,
+                    carbs = 50,
+                    weight = 250,
+                    time = "08:30",
+                    type = MealType.BREAKFAST
+                ),
+                Meal(
+                    id = 2,
+                    name = "Курица с рисом и овощами",
+                    calories = 480,
+                    proteins = 36,
+                    fats = 12,
+                    carbs = 57,
+                    weight = 350,
+                    time = "13:15",
+                    type = MealType.LUNCH
+                )
+            ),
+            selectedMealIds = emptySet(),
+            onNavigateToMealDetail = {},
+            onAddMealClick = {}
+        )
     }
 }

@@ -34,4 +34,6 @@ sealed interface RootUiState {
     data object Loading : RootUiState
     data object Onboarding : RootUiState
     data object Main : RootUiState
+
+    fun shouldKeepSplashScreen(): Boolean = this is Loading
 }

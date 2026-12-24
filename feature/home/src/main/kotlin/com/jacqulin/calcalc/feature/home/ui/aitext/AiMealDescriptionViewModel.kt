@@ -10,7 +10,7 @@ import com.jacqulin.calcalc.core.domain.usecase.SaveManualAddMealDBUseCase
 import com.jacqulin.calcalc.core.util.Result
 import com.jacqulin.calcalc.core.util.effects.SnackbarMessageCode
 import com.jacqulin.calcalc.core.util.effects.UiEffect
-import com.jacqulin.calcalc.core.util.errors.ErrorUiMapper
+import com.jacqulin.calcalc.core.util.RootError
 import com.jacqulin.taskmanager.core.model.Nutrition
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -31,7 +31,7 @@ data class AiMealDescriptionUiState(
     val selectedMealType: MealType = MealType.BREAKFAST,
     val isProcessing: Boolean = false,
     val isSaving: Boolean = false,
-    val error: String? = null,
+    val error: RootError? = null,
     val result: Nutrition? = null
 )
 
@@ -68,10 +68,9 @@ class AiMealDescriptionViewModel @Inject constructor(
                     _uiState.value = _uiState.value.copy(isProcessing = false, result = result.data)
                 }
                 is Result.Error -> {
-                    val message = ErrorUiMapper.toMessage(result.error)
                     _uiState.value = _uiState.value.copy(
                         isProcessing = false,
-                        error = message
+                        error = result.error
                     )
                 }
             }

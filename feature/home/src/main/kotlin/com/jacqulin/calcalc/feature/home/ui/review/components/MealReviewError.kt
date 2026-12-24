@@ -38,7 +38,7 @@ fun MealReviewError(
         Spacer(Modifier.height(16.dp))
 
         Text(
-            text = "Не удалось проанализировать блюдо",
+            text = stringResource(R.string.review_meal_analysis_failed),
             style = MaterialTheme.typography.titleMedium
         )
 

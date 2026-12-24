@@ -9,7 +9,7 @@ interface MealRepository {
     fun observeDayData(date: Date): Flow<DayData>
     fun observeFavoriteMeals(): Flow<List<Meal>>
     suspend fun addMeal(date: Date, meal: Meal)
-    suspend fun updateMeal(meal: Meal)
+    suspend fun updateMeal(meal: Meal, replaceIngredients: Boolean = false)
     suspend fun deleteMeal(meal: Meal)
     suspend fun removeFromFavorites(ids: List<Int>)
     suspend fun getMealDetail(mealId: Int): Meal

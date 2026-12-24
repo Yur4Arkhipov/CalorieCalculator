@@ -151,4 +151,7 @@ dependencies {
 
     // For lang setup
     implementation(libs.androidx.appcompat)
+
+    // Splash screen
+    implementation(libs.androidx.core.splashscreen)
 }

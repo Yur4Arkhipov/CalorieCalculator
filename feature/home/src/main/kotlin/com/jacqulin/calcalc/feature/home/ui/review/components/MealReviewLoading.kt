@@ -13,7 +13,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.jacqulin.calcalc.core.designsystem.R
 
 @Composable
 fun MealReviewLoading(
@@ -21,7 +23,7 @@ fun MealReviewLoading(
     color: Color
 ) {
     Column(modifier = modifier) {
-        Text("Анализирую...")
+        Text(stringResource(R.string.home_analyzing))
         Box(
             modifier = Modifier
                 .fillMaxWidth(0.6f)
