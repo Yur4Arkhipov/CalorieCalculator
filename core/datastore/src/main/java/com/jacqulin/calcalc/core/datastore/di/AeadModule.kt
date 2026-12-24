@@ -14,7 +14,6 @@ import dagger.hilt.components.SingletonComponent
 import java.security.InvalidKeyException
 import java.security.KeyStore
 import javax.inject.Singleton
-import androidx.core.content.edit
 
 private const val AI_TOKENS_KEYSET_NAME = "ai_tokens_keyset"
 private const val AI_TOKENS_KEYSET_PREFS_FILE = "ai_tokens_keyset_prefs"
@@ -40,7 +39,8 @@ object AeadModule {
             }
 
             // DataStore's corruption handler resets the unreadable token file on first read.
-            if (!prefs.edit(commit = true) { remove(AI_TOKENS_KEYSET_NAME) }) throw error
+            val removed = prefs.edit().remove(AI_TOKENS_KEYSET_NAME).commit()
+            if (!removed) throw error
             openAead(context)
         }
     }
