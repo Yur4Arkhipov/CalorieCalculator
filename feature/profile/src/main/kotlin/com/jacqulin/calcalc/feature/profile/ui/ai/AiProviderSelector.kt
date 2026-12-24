@@ -46,13 +46,13 @@ fun AiProviderSelector(
                 onClick = { onProviderSelected(AiApiProvider.YANDEX) },
                 modifier = Modifier.weight(1f)
             )
-            AiSelectorOption(
+/*            AiSelectorOption(
                 label = stringResource(R.string.ai_provider_compatible),
                 selected = selectedProvider == AiApiProvider.OPENAI_COMPATIBLE,
                 onClick = { onProviderSelected(AiApiProvider.OPENAI_COMPATIBLE) },
                 enabled = false,
                 modifier = Modifier.weight(1f)
-            )
+            )*/
         }
     }
 }

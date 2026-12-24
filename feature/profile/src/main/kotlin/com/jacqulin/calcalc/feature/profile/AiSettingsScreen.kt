@@ -112,7 +112,10 @@ fun AiSettingsScreenContent(
             .pointerInput(focusManager) {
                 detectTapGestures(onTap = { focusManager.clearFocus() })
             }
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(
+                state = rememberScrollState(),
+                overscrollEffect = null
+            )
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
