@@ -9,7 +9,7 @@ import com.jacqulin.calcalc.core.database.entity.ProductEntity
     entities = [
         ProductEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class ProductDatabase : RoomDatabase() {
