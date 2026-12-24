@@ -65,7 +65,7 @@
     <string name="home_ai_text_result">Результат анализа</string>
     <string name="home_ai_text_calories_suffix">%d ккал</string>
     <string name="home_ai_text_saving">Сохраняю…</string>
-    <string name="home_ai_text_diary">Сохранить в дневник</string>
+    <string name="home_ai_text_diary">Сохранить</string>
     <string name="home_ai_add_meal">Анализ еды с ИИ</string>
     <string name="home_ai_text_analyze_error">Ошибка анализа</string>
 
@@ -352,15 +352,15 @@
     <string name="ai_add">Добавить</string>
     <string name="ai_ingredient_totals">При изменении состава итоговые значения пересчитываются.</string>
     <string name="ai_analyze_again">Анализировать снова</string>
-    <string name="ai_add_ingredient">Добавить ингредиент</string>
-    <string name="ai_edit_ingredient">Изменить ингредиент</string>
+    <string name="ai_add_ingredient">Добавить</string>
+    <string name="ai_edit_ingredient">Изменить</string>
     <string name="ai_ingredient_name">Название ингредиента</string>
     <string name="ai_adjust_estimate">Уточните значения для всего блюда.</string>
     <string name="ai_scale_note">При изменении веса КБЖУ пересчитываются на порцию. Итог блюда обновится после сохранения.</string>
     <string name="ai_manual_note">Ручные правки меняют только КБЖУ всего блюда.</string>
     <string name="ai_save_ingredient">Сохранить ингредиент</string>
     <string name="ai_save_changes">Сохранить изменения</string>
-    <string name="ai_remove_ingredient">Удалить ингредиент</string>
+    <string name="ai_remove_ingredient">Удалить</string>
     <string name="ai_clear_tokens">Удалить сохранённые данные подключения</string>
     <string name="ai_model">Модель</string>
     <string name="ai_folder_id_updated">Folder ID обновлён</string>

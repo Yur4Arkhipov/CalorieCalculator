@@ -94,7 +94,10 @@ fun TodayMealsSection(
                 TextButton(
                     onClick = onAddMealClick
                 ) {
-                    Text(stringResource(R.string.home_add_meal_simple))
+                    Text(
+                        text = stringResource(R.string.home_add_meal_simple),
+                        color = MaterialTheme.colorScheme.primary
+                    )
                 }
             }
         }

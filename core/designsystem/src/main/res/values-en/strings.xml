@@ -64,7 +64,7 @@
     <string name="home_ai_text_result">Analysis result</string>
     <string name="home_ai_text_calories_suffix">%d kcal</string>
     <string name="home_ai_text_saving">Saving…</string>
-    <string name="home_ai_text_diary">Save to diary</string>
+    <string name="home_ai_text_diary">Save</string>
     <string name="home_ai_add_meal">AI Meal</string>
     <string name="home_ai_text_analyze_error">Analyze error</string>
 
@@ -349,15 +349,15 @@
     <string name="ai_add">Add</string>
     <string name="ai_ingredient_totals">Totals update when ingredients change.</string>
     <string name="ai_analyze_again">Analyze again</string>
-    <string name="ai_add_ingredient">Add ingredient</string>
-    <string name="ai_edit_ingredient">Edit ingredient</string>
+    <string name="ai_add_ingredient">Add</string>
+    <string name="ai_edit_ingredient">Edit</string>
     <string name="ai_ingredient_name">Ingredient name</string>
     <string name="ai_adjust_estimate">Adjust the estimate for this meal.</string>
     <string name="ai_scale_note">Weight changes scale nutrition per portion. Meal totals recalculate when you save.</string>
     <string name="ai_manual_note">Manual edits update meal totals only. Ingredients stay unchanged.</string>
     <string name="ai_save_ingredient">Save ingredient</string>
     <string name="ai_save_changes">Save changes</string>
-    <string name="ai_remove_ingredient">Remove ingredient</string>
+    <string name="ai_remove_ingredient">Remove</string>
     <string name="ai_clear_tokens">Delete saved credentials</string>
     <string name="ai_model">Model</string>
     <string name="ai_folder_id_updated">Folder ID updated</string>

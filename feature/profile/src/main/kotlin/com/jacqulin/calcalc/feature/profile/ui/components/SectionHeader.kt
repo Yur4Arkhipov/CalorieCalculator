@@ -1,7 +1,6 @@
 package com.jacqulin.calcalc.feature.profile.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -39,8 +38,7 @@ internal fun SectionHeader(
 
         if (isEditable) {
             TextButton(
-                onClick = onEditClick,
-                contentPadding = PaddingValues(horizontal = 4.dp)
+                onClick = onEditClick
             ) {
                 Text(
                     text = stringResource(R.string.profile_edit),
